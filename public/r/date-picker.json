@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker",
+  "title": "Date picker",
+  "description": "Pick one date. It drops open like fabric.",
+  "registryDependencies": [
+    "http://localhost:3000/r/theme.json",
+    "http://localhost:3000/r/mount.json",
+    "http://localhost:3000/r/cloth-drop.json",
+    "http://localhost:3000/r/dither.json",
+    "http://localhost:3000/r/calendar.json"
+  ],
+  "files": [
+    {
+      "path": "components/fabricui/date-picker.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { Calendar, type CalendarPreset } from \"./calendar\";\n\nexport type DatePickerProps = {\n  /** The date (controlled); null for none yet. */\n  value?: Date | null;\n  /** The starting date when uncontrolled (none, if left out). */\n  defaultValue?: Date | null;\n  /** Called with the picked date. */\n  onValueChange?: (value: Date) => void;\n  /** What the trigger says while no date is picked. */\n  placeholder?: string;\n  /** Quick picks above the month. */\n  presets?: CalendarPreset[];\n  /** The panel's accessible name. */\n  panelLabel?: string;\n  /** Ids of what names the field (its label): the trigger reads as \"<label> <date>\". */\n  \"aria-labelledby\"?: string;\n  className?: string;\n};\n\nconst PRESETS: CalendarPreset[] = [\n  { label: \"Today\", days: 0 },\n  { label: \"Tomorrow\", days: 1 },\n  { label: \"Next week\", days: 7 },\n];\n\n/**\n * Date picker. One date, with quick presets (Today, Tomorrow, Next week):\n * the Calendar in single mode. It drops open like fabric; a click picks the\n * date and it closes.\n */\nexport function DatePicker({ presets = PRESETS, placeholder = \"Pick a date\", ...props }: DatePickerProps) {\n  return <Calendar mode=\"single\" presets={presets} placeholder={placeholder} {...props} />;\n}\n",
+      "type": "registry:ui",
+      "target": "components/fabricui/date-picker.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

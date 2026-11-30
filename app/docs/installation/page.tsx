@@ -1,0 +1,43 @@
+import { CodeBlock } from "@/components/docs/code-block";
+import { AddCommand } from "@/components/docs/install";
+import { SITE_URL } from "@/lib/docs";
+
+export const metadata = { title: "Installation" };
+
+export default function Installation() {
+  return (
+    <article>
+      <h1 className="m-0 text-[22px] font-medium tracking-[-0.01em]">Installation</h1>
+      <p className="doc-p mt-2">
+        Fabric UI components are copied into your project with the shadcn CLI, so the code is yours to read and change.
+        They need React 18+, and work with Next.js, Vite or anything else that supports CSS Modules.
+      </p>
+
+      <h2 className="doc-h2">1. Set up shadcn (once)</h2>
+      <p className="doc-p mb-5">If your project doesn&apos;t have a <span className="inline-code">components.json</span> yet:</p>
+      <CodeBlock code="npx shadcn@latest init" lang="bash" title="Terminal" />
+
+      <h2 className="doc-h2">2. Add the theme (once)</h2>
+      <p className="doc-p mb-5">
+        Every colour, radius, focus ring and curve Fabric UI uses, as <span className="inline-code">--fabric-*</span> variables. They&apos;re
+        prefixed, so they never clash with your own theme. The CLI adds them to your global CSS.
+      </p>
+      <AddCommand target={`${SITE_URL}/r/theme.json`} />
+
+      <h2 className="doc-h2">3. Add components</h2>
+      <p className="doc-p mb-5">Each component page has its command. For example:</p>
+      <AddCommand target={`${SITE_URL}/r/goo-slider.json`} />
+
+      <h2 className="doc-h2">Optional: the @fabricui name</h2>
+      <p className="doc-p mb-5">
+        Add the registry to your <span className="inline-code">components.json</span> and you can install by name, like{" "}
+        <span className="inline-code">npx shadcn@latest add @fabricui/goo-slider</span>.
+      </p>
+      <CodeBlock
+        code={`{\n  "registries": {\n    "@fabricui": "${SITE_URL}/r/{name}.json"\n  }\n}`}
+        lang="json"
+        title="components.json"
+      />
+    </article>
+  );
+}

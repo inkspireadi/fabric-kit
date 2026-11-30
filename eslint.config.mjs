@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // unfinished ports, parked (see wip/README.md)
+    "wip/**",
   ]),
 ]);
 

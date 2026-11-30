@@ -1,0 +1,740 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "fabricui",
+  "homepage": "http://localhost:3000",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Fabric UI theme",
+      "description": "Every colour, radius, focus ring and curve Fabric UI uses, as --fabric-* variables.",
+      "css": {
+        ":root": {
+          "--fabric-page": "#111111",
+          "--fabric-surface": "#191919",
+          "--fabric-panel": "#202020",
+          "--fabric-raised": "#2a2a2a",
+          "--fabric-raised-hi": "#343434",
+          "--fabric-preview": "#252525",
+          "--fabric-text": "#e0e0e0",
+          "--fabric-text-mid": "rgb(224 224 224 / 0.6)",
+          "--fabric-text-dim": "rgb(224 224 224 / 0.38)",
+          "--fabric-text-faint": "rgb(224 224 224 / 0.2)",
+          "--fabric-icon": "rgb(224 224 224 / 0.55)",
+          "--fabric-danger": "#ff7a7a",
+          "--fabric-success": "#74d39b",
+          "--fabric-text-rgb": "224 224 224",
+          "--fabric-danger-rgb": "255 122 122",
+          "--fabric-success-rgb": "116 211 155",
+          "--fabric-on-danger": "#2b0f0f",
+          "--fabric-line": "#4a4a4a",
+          "--fabric-line-hi": "#5a5a5a",
+          "--fabric-raised-press": "#3c3c3c",
+          "--fabric-neutral": "#8c8c8c",
+          "--fabric-muted": "#6e6e6e",
+          "--fabric-edge": "inset 0 0 1.5px rgb(255 255 255 / 0.08)",
+          "--fabric-ring": "0 0 0 1.5px rgb(255 255 255 / 0.45)",
+          "--fabric-focus": "1.5px solid rgb(255 255 255 / 0.45)",
+          "--fabric-shadow": "none",
+          "--fabric-panel-edge": "none",
+          "--fabric-radius": "15px",
+          "--fabric-cell-radius": "10px",
+          "--fabric-radius-sm": "8px",
+          "--fabric-roundness": "0.4",
+          "--fabric-tuck": "15px",
+          "--fabric-ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "--fabric-ease-out-cubic": "cubic-bezier(0.33, 1, 0.68, 1)",
+          "--fabric-ease-in": "cubic-bezier(0.5, 0, 0.75, 0)",
+          "--fabric-ease-in-out": "cubic-bezier(0.45, 0, 0.55, 1)",
+          "--fabric-ease-in-out-quick": "cubic-bezier(0.45, 0, 0.3, 1)",
+          "--fabric-ease-settle": "cubic-bezier(0.3, 1.4, 0.5, 1)",
+          "--fabric-ease-spring": "cubic-bezier(0.3, 1.5, 0.5, 1)",
+          "--fabric-ease-pop": "cubic-bezier(0.3, 1.6, 0.5, 1)",
+          "--fabric-ease-chevron": "cubic-bezier(0.2, 0.9, 0.2, 1)"
+        },
+        ".fui": {
+          "font-size": "14px",
+          "line-height": "normal",
+          "color": "var(--fabric-text)",
+          "-webkit-font-smoothing": "antialiased",
+          "-moz-osx-font-smoothing": "grayscale",
+          "text-rendering": "optimizeLegibility"
+        },
+        ".fui *, .fui *::before, .fui *::after": {
+          "box-sizing": "border-box"
+        },
+        ":where(.fui) .icon": {
+          "width": "18px",
+          "height": "18px",
+          "flex": "none",
+          "display": "block",
+          "color": "var(--fabric-icon)"
+        },
+        ":where(.fui) .icon :is(path, circle, rect, line, polyline, ellipse)": {
+          "stroke": "currentColor",
+          "stroke-width": "1.6",
+          "stroke-linecap": "round",
+          "stroke-linejoin": "round",
+          "fill": "none"
+        },
+        ":where(.fui) .icon [fill=\"currentColor\"]": {
+          "fill": "currentColor"
+        },
+        ":where(.fui) .icon--sm": {
+          "width": "16px",
+          "height": "16px"
+        },
+        ":where(.fui) .cloth": {
+          "position": "absolute",
+          "left": "0",
+          "z-index": "2",
+          "display": "none",
+          "pointer-events": "none",
+          "clip-path": "inset(0 -100px -140px -100px)"
+        },
+        ":where(.fui) .cloth canvas": {
+          "position": "absolute",
+          "pointer-events": "none"
+        }
+      }
+    },
+    {
+      "name": "mount",
+      "type": "registry:lib",
+      "title": "mount",
+      "description": "Fabric UI's shared mount engine.",
+      "files": [
+        {
+          "path": "lib/fabricui/mount.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/mount.js"
+        }
+      ]
+    },
+    {
+      "name": "cloth-drop",
+      "type": "registry:lib",
+      "title": "cloth-drop",
+      "description": "Fabric UI's shared cloth-drop engine.",
+      "registryDependencies": [
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "lib/fabricui/cloth-drop.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/cloth-drop.js"
+        }
+      ]
+    },
+    {
+      "name": "dither",
+      "type": "registry:lib",
+      "title": "dither",
+      "description": "Fabric UI's shared dither engine.",
+      "files": [
+        {
+          "path": "lib/fabricui/dither.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/dither.js"
+        }
+      ]
+    },
+    {
+      "name": "goo",
+      "type": "registry:lib",
+      "title": "goo",
+      "description": "Fabric UI's shared goo engine.",
+      "files": [
+        {
+          "path": "lib/fabricui/goo.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/goo.js"
+        }
+      ]
+    },
+    {
+      "name": "cloth-sheet",
+      "type": "registry:lib",
+      "title": "cloth-sheet",
+      "description": "Fabric UI's shared cloth-sheet engine.",
+      "registryDependencies": [
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "lib/fabricui/cloth-sheet.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/cloth-sheet.js"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Answers that unfold as cloth.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/accordion.tsx"
+        },
+        {
+          "path": "components/fabricui/accordion.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/accordion.css"
+        },
+        {
+          "path": "lib/fabricui/accordion.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/accordion.js"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "One button in three sizes and four looks. It squeezes a little when pressed.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/button.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/button.tsx"
+        },
+        {
+          "path": "components/fabricui/button.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/button.css"
+        }
+      ]
+    },
+    {
+      "name": "calendar",
+      "type": "registry:ui",
+      "title": "Calendar",
+      "description": "A range picker that drops open like fabric.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/calendar.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/calendar.tsx"
+        },
+        {
+          "path": "components/fabricui/calendar.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/calendar.css"
+        },
+        {
+          "path": "lib/fabricui/calendar.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/calendar.js"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Area, bar and line. Hover a chart, or focus it and use the arrow keys.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/chart.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/chart.tsx"
+        },
+        {
+          "path": "components/fabricui/chart.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/chart.css"
+        },
+        {
+          "path": "lib/fabricui/chart.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/chart.js"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "type": "registry:ui",
+      "title": "Command menu",
+      "description": "Search everything. Press ⌘K.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/command.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/command.tsx"
+        },
+        {
+          "path": "components/fabricui/command.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/command.css"
+        },
+        {
+          "path": "lib/fabricui/command.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/command.js"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "Right-click for actions. It drops from the pointer like cloth.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/context-menu.tsx"
+        },
+        {
+          "path": "components/fabricui/context-menu.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/context-menu.css"
+        },
+        {
+          "path": "lib/fabricui/context-menu.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/context-menu.js"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Pick one date. It drops open like fabric.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json",
+        "http://localhost:3000/r/calendar.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "A confirmation that pops in with a ripple.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json",
+        "http://localhost:3000/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/dialog.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/dialog.tsx"
+        },
+        {
+          "path": "components/fabricui/dialog.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/dialog.css"
+        },
+        {
+          "path": "lib/fabricui/dialog.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/dialog.js"
+        }
+      ]
+    },
+    {
+      "name": "dropdown",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "Actions, with a submenu that opens at once.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json",
+        "http://localhost:3000/r/context-menu.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/dropdown.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/dropdown.tsx"
+        },
+        {
+          "path": "components/fabricui/dropdown.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/dropdown.css"
+        },
+        {
+          "path": "lib/fabricui/dropdown.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/dropdown.js"
+        }
+      ]
+    },
+    {
+      "name": "goo-slider",
+      "type": "registry:ui",
+      "title": "Goo Slider",
+      "description": "Press the knob and a drop of goo pulls up out of it with the value, then drips back in.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/goo.json",
+        "http://localhost:3000/r/mount.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/goo-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/goo-slider.tsx"
+        },
+        {
+          "path": "components/fabricui/goo-slider.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/goo-slider.css"
+        },
+        {
+          "path": "lib/fabricui/goo-slider-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/goo-slider-engine.js"
+        },
+        {
+          "path": "components/fabricui/goo-range.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/goo-range.tsx"
+        },
+        {
+          "path": "components/fabricui/goo-range.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/goo-range.css"
+        },
+        {
+          "path": "lib/fabricui/goo-range.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/goo-range.js"
+        },
+        {
+          "path": "components/fabricui/goo-steps.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/goo-steps.tsx"
+        },
+        {
+          "path": "components/fabricui/goo-steps.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/goo-steps.css"
+        },
+        {
+          "path": "lib/fabricui/goo-steps.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/goo-steps.js"
+        },
+        {
+          "path": "components/fabricui/goo-liquid.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/goo-liquid.tsx"
+        },
+        {
+          "path": "components/fabricui/goo-liquid.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/goo-liquid.css"
+        },
+        {
+          "path": "lib/fabricui/goo-liquid.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/goo-liquid.js"
+        }
+      ]
+    },
+    {
+      "name": "hold-to-delete",
+      "type": "registry:ui",
+      "title": "Hold to delete",
+      "description": "Hold to confirm: a cloth is drawn over the row, or across the button.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-sheet.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/hold-to-delete.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/hold-to-delete.tsx"
+        },
+        {
+          "path": "components/fabricui/hold-to-delete.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/hold-to-delete.css"
+        },
+        {
+          "path": "lib/fabricui/holddelete.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/holddelete.js"
+        },
+        {
+          "path": "lib/fabricui/holdbutton.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/holdbutton.js"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "A field with a label, a hint, and cloth for errors.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/input.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/input.tsx"
+        },
+        {
+          "path": "components/fabricui/input.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/input.css"
+        }
+      ]
+    },
+    {
+      "name": "map",
+      "type": "registry:ui",
+      "title": "Map",
+      "description": "A cloth map of San Francisco. Hold it to fold it, drag the pin to a place.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/map.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/map.tsx"
+        },
+        {
+          "path": "components/fabricui/map.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/map.css"
+        },
+        {
+          "path": "lib/fabricui/map.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/map.js"
+        }
+      ]
+    },
+    {
+      "name": "secret-reveal",
+      "type": "registry:ui",
+      "title": "Secret Reveal",
+      "description": "A sheer knit veil over something secret. Pull it off, or click it.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/secret-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/secret-reveal.tsx"
+        },
+        {
+          "path": "components/fabricui/secret-reveal.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/secret-reveal.css"
+        },
+        {
+          "path": "lib/fabricui/veil.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/veil.js"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A list that hangs from its field.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/select.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/select.tsx"
+        },
+        {
+          "path": "components/fabricui/select.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/select.css"
+        },
+        {
+          "path": "lib/fabricui/select.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/select.js"
+        }
+      ]
+    },
+    {
+      "name": "sortable",
+      "type": "registry:ui",
+      "title": "Sortable list",
+      "description": "Pick a row up and drag it. It moves like fabric.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/sortable.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/sortable.tsx"
+        },
+        {
+          "path": "components/fabricui/sortable.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/sortable.css"
+        },
+        {
+          "path": "lib/fabricui/sortable.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/sortable.js"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "A knob that leans into the move.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/switch.tsx"
+        },
+        {
+          "path": "components/fabricui/switch.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/switch.css"
+        },
+        {
+          "path": "lib/fabricui/switch.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/switch.js"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Room to write: it grows, it counts, and it shakes on errors.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/textarea.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/textarea.tsx"
+        },
+        {
+          "path": "lib/fabricui/textarea-grip.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/textarea-grip.js"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Notes that drop in from the top, and ones that follow an agent's work.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json",
+        "http://localhost:3000/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/toast.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/toast.tsx"
+        },
+        {
+          "path": "components/fabricui/toast.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/toast.css"
+        },
+        {
+          "path": "lib/fabricui/toast.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/toast.js"
+        }
+      ]
+    }
+  ]
+}

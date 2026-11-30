@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fabric UI
 
-## Getting Started
+Components made of cloth, goo and dither, distributed like shadcn/ui: people copy
+them into their project with the shadcn CLI and own the code from then on.
 
-First, run the development server:
+## How it fits together
+
+| Where | What |
+| --- | --- |
+| `components/fabricui/*` | The components (React, TSX) and their CSS (`fui-` classes). This is what gets installed. |
+| `lib/fabricui/*` | The engines: `goo.js`, `dither.js` (shared), and each effect's motion (`goo-slider-engine.js`, `veil.js`). Framework-free. |
+| `styles/fabric.css` | The theme: every token as a `--fabric-*` variable. Installed as the `theme` registry item. |
+| `lib/docs.ts` | One entry per component: title, description, its files, the shared engines it uses, usage, props. Drives the docs pages **and** the registry. |
+| `demos/*` | The live preview shown on each docs page. |
+| `scripts/build-registry.mjs` | Writes `registry.json` from `lib/docs.ts`, then `shadcn build` → `public/r/<name>.json`. |
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run dev        # the docs site at http://localhost:3000
+npm run registry   # rebuild public/r/*.json
+npm run build      # registry + production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`NEXT_PUBLIC_SITE_URL` sets the address the registry and install commands point at
+(default `http://localhost:3000`). Set it to the real domain when it's deployed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Adding a component
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Put the component in `components/fabricui/` (and its engine, if any, in `lib/fabricui/`).
+2. Add an entry to `lib/docs.ts`.
+3. Add a demo in `demos/` and register it in `demos/index.ts`.
+4. `npm run registry`.
 
-## Learn More
+## Installing (what users do)
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx shadcn@latest add <site>/r/theme.json        # once
+npx shadcn@latest add <site>/r/goo-slider.json
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Or, with `"registries": { "@fabricui": "<site>/r/{name}.json" }` in their
+`components.json`: `npx shadcn@latest add @fabricui/goo-slider`.

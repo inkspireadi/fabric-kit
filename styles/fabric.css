@@ -1,0 +1,88 @@
+/*
+ * fabric.css — Fabric UI's theme: every colour, radius, ring and curve the
+ * components use, as --fabric-* variables (prefixed, so they never clash
+ * with your own shadcn theme). Installed by `shadcn add @fabricui/theme`
+ * (it lands in your global CSS) — or import this file once, globally.
+ * Fabric UI is dark by design.
+ */
+:root {
+  --fabric-page: #111111;
+  --fabric-surface: #191919;      /* triggers, recessed tiles */
+  --fabric-panel: #202020;        /* open panels */
+  --fabric-raised: #2a2a2a;       /* hover, range band */
+  --fabric-raised-hi: #343434;    /* hover inside a band */
+  --fabric-preview: #252525;      /* soft preview fills */
+  --fabric-text: #e0e0e0;
+  --fabric-text-mid: rgb(224 224 224 / 0.6);
+  --fabric-text-dim: rgb(224 224 224 / 0.38);
+  --fabric-text-faint: rgb(224 224 224 / 0.2);
+  --fabric-icon: rgb(224 224 224 / 0.55);
+  --fabric-danger: #ff7a7a;       /* destructive actions */
+  --fabric-success: #74d39b;        /* the one green: success and "strong" */
+  --fabric-text-rgb: 224 224 224;   /* for tints: rgb(var(--fabric-text-rgb) / 0.1) */
+  --fabric-danger-rgb: 255 122 122;
+  --fabric-success-rgb: 116 211 155;
+  --fabric-on-danger: #2b0f0f;      /* text on a danger fill */
+  --fabric-line: #4a4a4a;           /* control outlines (an empty checkbox, a radio ring) */
+  --fabric-line-hi: #5a5a5a;        /* … hovered */
+  --fabric-raised-press: #3c3c3c;   /* pressed, or hovered past raised */
+  --fabric-neutral: #8c8c8c;        /* a neutral mark (away status, untagged) */
+  --fabric-muted: #6e6e6e;          /* a comparison series in a chart */
+  --fabric-edge: inset 0 0 1.5px rgb(255 255 255 / 0.08);
+  /* Keyboard focus: one ring everywhere. --ring where it's drawn as a shadow,
+     --focus where it's drawn as an outline; they look the same. */
+  --fabric-ring: 0 0 0 1.5px rgb(255 255 255 / 0.45);
+  --fabric-focus: 1.5px solid rgb(255 255 255 / 0.45);
+  --fabric-shadow: none;
+  --fabric-panel-edge: none;
+  --fabric-radius: 15px;           /* panels and cards */
+  --fabric-cell-radius: 10px;      /* cells inside a panel (days, menu rows) */
+  --fabric-radius-sm: 8px;         /* small marks: dots, steppers, chips inside rows */
+  /* Controls (buttons, fields, triggers) are all equally round: the radius
+     is 40% of the height. 38px → 15, 36px → 14.4, 34px → 13.6, 28px → 11.2.
+     Use: border-radius: calc(<height> * var(--fabric-roundness)). */
+  --fabric-roundness: 0.4;
+  --fabric-tuck: 15px;            /* how far a panel tucks up behind its trigger */
+  /* Motion: the library's curves (springs in JS use their own w / z) */
+  --fabric-ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* the default: things arriving */
+  --fabric-ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);  /* a softer arrival */
+  --fabric-ease-in: cubic-bezier(0.5, 0, 0.75, 0);          /* things leaving */
+  --fabric-ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);     /* moving from one place to another */
+  --fabric-ease-in-out-quick: cubic-bezier(0.45, 0, 0.3, 1);
+  --fabric-ease-settle: cubic-bezier(0.3, 1.4, 0.5, 1);     /* a small overshoot */
+  --fabric-ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);     /* a springy overshoot */
+  --fabric-ease-pop: cubic-bezier(0.3, 1.6, 0.5, 1);        /* a pop */
+  --fabric-ease-chevron: cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/*
+ * The scope every Fabric UI component renders inside (its root has class
+ * "fui"). Component CSS is scoped with :where(.fui-<name>, .fui-<name> *), so it never reaches
+ * the rest of your page. The components were designed at 14px.
+ */
+.fui {
+  font-size: 14px;
+  line-height: normal;
+  color: var(--fabric-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.fui *, .fui *::before, .fui *::after { box-sizing: border-box; }
+
+/* Icons: Hugeicons (stroke rounded), drawn on their 24-unit grid */
+:where(.fui) .icon { width: 18px; height: 18px; flex: none; display: block; color: var(--fabric-icon); }
+:where(.fui) .icon :is(path, circle, rect, line, polyline, ellipse) { stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+:where(.fui) .icon [fill="currentColor"] { fill: currentColor; }
+:where(.fui) .icon--sm { width: 16px; height: 16px; }
+
+/* The cloth stage (cloth-drop.js), shown only while a panel drops */
+:where(.fui) .cloth {
+  position: absolute;
+  left: 0;
+  z-index: 2;
+  display: none;
+  pointer-events: none;
+  clip-path: inset(0 -100px -140px -100px);
+}
+:where(.fui) .cloth canvas { position: absolute; pointer-events: none; }
