@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
-import { Switch as SwitchEngine } from "@/lib/fabricui/switch";
+import { Switch as SwitchEngine } from "@/lib/fabricui/switch-engine";
 import "./switch.css";
 
 // each switch's engine, for its row to ask whether a press was a drag

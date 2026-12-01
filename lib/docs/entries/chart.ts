@@ -5,7 +5,7 @@ const entry: DocEntry = {
   title: "Chart",
   group: "Display",
   description: "Area, bar and line. Hover a chart, or focus it and use the arrow keys.",
-  files: ["components/fabricui/chart.tsx", "components/fabricui/chart.css", "lib/fabricui/chart.js"],
+  files: ["components/fabricui/chart.tsx", "components/fabricui/chart.css", "lib/fabricui/chart-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/dither.js"],
   usage: `import { ChartCard, ChartHeader, ChartTitle, ChartFigure, ChartDelta, LineChart } from "@/components/fabricui/chart";
 

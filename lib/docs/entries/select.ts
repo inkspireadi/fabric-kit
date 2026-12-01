@@ -5,7 +5,7 @@ const entry: DocEntry = {
   title: "Select",
   group: "Inputs",
   description: "A list that hangs from its field.",
-  files: ["components/fabricui/select.tsx", "components/fabricui/select.css", "lib/fabricui/select.js"],
+  files: ["components/fabricui/select.tsx", "components/fabricui/select.css", "lib/fabricui/select-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
   usage: `import { Select } from "@/components/fabricui/select";
 

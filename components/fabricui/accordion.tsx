@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
-import { Accordion as AccordionEngine } from "@/lib/fabricui/accordion";
+import { Accordion as AccordionEngine } from "@/lib/fabricui/accordion-engine";
 import "./accordion.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;

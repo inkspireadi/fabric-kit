@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
-import { ContextMenu as ContextMenuEngine } from "@/lib/fabricui/context-menu";
+import { ContextMenu as ContextMenuEngine } from "@/lib/fabricui/context-menu-engine";
 import "./context-menu.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;

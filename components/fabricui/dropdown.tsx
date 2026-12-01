@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
-import { DropdownMenu as DropdownEngine } from "@/lib/fabricui/dropdown";
+import { DropdownMenu as DropdownEngine } from "@/lib/fabricui/dropdown-engine";
 import "./dropdown.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;

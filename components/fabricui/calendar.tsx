@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
-import { CalendarDropdown } from "@/lib/fabricui/calendar";
+import { CalendarDropdown } from "@/lib/fabricui/calendar-engine";
 import "./calendar.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;

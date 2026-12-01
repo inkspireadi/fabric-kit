@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
-import { Select as SelectEngine } from "@/lib/fabricui/select";
+import { Select as SelectEngine } from "@/lib/fabricui/select-engine";
 import "./select.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;

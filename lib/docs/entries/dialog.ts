@@ -5,7 +5,7 @@ const entry: DocEntry = {
   title: "Dialog",
   group: "Overlays",
   description: "A confirmation that pops in with a ripple.",
-  files: ["components/fabricui/dialog.tsx", "components/fabricui/dialog.css", "lib/fabricui/dialog.js"],
+  files: ["components/fabricui/dialog.tsx", "components/fabricui/dialog.css", "lib/fabricui/dialog-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
   uses: ["button"],
   usage: `import { Button } from "@/components/fabricui/button";

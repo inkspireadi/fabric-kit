@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
-import { LineChart as LineChartEngine, BarChart as BarChartEngine } from "@/lib/fabricui/chart";
+import { LineChart as LineChartEngine, BarChart as BarChartEngine } from "@/lib/fabricui/chart-engine";
 import "./chart.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;

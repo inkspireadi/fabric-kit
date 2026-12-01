@@ -5,7 +5,7 @@ const entry: DocEntry = {
   title: "Sortable list",
   group: "Display",
   description: "Pick a row up and drag it. It moves like fabric.",
-  files: ["components/fabricui/sortable.tsx", "components/fabricui/sortable.css", "lib/fabricui/sortable.js"],
+  files: ["components/fabricui/sortable.tsx", "components/fabricui/sortable.css", "lib/fabricui/sortable-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
   usage: `import { SortableList } from "@/components/fabricui/sortable";
 

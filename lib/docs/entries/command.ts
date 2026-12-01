@@ -5,7 +5,7 @@ const entry: DocEntry = {
   title: "Command menu",
   group: "Navigation",
   description: "Search everything. Press ⌘K.",
-  files: ["components/fabricui/command.tsx", "components/fabricui/command.css", "lib/fabricui/command.js"],
+  files: ["components/fabricui/command.tsx", "components/fabricui/command.css", "lib/fabricui/command-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
   usage: `import { CommandMenu } from "@/components/fabricui/command";
 

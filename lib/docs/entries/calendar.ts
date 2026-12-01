@@ -5,7 +5,7 @@ const entry: DocEntry = {
   title: "Calendar",
   group: "Inputs",
   description: "A range picker that drops open like fabric.",
-  files: ["components/fabricui/calendar.tsx", "components/fabricui/calendar.css", "lib/fabricui/calendar.js"],
+  files: ["components/fabricui/calendar.tsx", "components/fabricui/calendar.css", "lib/fabricui/calendar-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
   usage: `import { Calendar, type DateRange } from "@/components/fabricui/calendar";
 

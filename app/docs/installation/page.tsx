@@ -10,7 +10,8 @@ export default function Installation() {
       <h1 className="m-0 text-[22px] font-medium tracking-[-0.01em]">Installation</h1>
       <p className="doc-p mt-2">
         Fabric UI components are copied into your project with the shadcn CLI, so the code is yours to read and change.
-        They need React 18+, and work with Next.js, Vite or anything else that supports CSS Modules.
+        They need React 19, and work with the Next.js App Router, Vite, or anything else that lets a component import
+        its own .css file (the Next.js Pages Router doesn&apos;t). They take your app&apos;s font; they&apos;re designed with Geist.
       </p>
 
       <h2 className="doc-h2">1. Set up shadcn (once)</h2>

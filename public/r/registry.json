@@ -192,9 +192,9 @@
           "target": "components/fabricui/accordion.css"
         },
         {
-          "path": "lib/fabricui/accordion.js",
+          "path": "lib/fabricui/accordion-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/accordion.js"
+          "target": "lib/fabricui/accordion-engine.js"
         }
       ]
     },
@@ -242,9 +242,9 @@
           "target": "components/fabricui/calendar.css"
         },
         {
-          "path": "lib/fabricui/calendar.js",
+          "path": "lib/fabricui/calendar-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/calendar.js"
+          "target": "lib/fabricui/calendar-engine.js"
         }
       ]
     },
@@ -270,9 +270,9 @@
           "target": "components/fabricui/chart.css"
         },
         {
-          "path": "lib/fabricui/chart.js",
+          "path": "lib/fabricui/chart-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/chart.js"
+          "target": "lib/fabricui/chart-engine.js"
         }
       ]
     },
@@ -299,9 +299,9 @@
           "target": "components/fabricui/command.css"
         },
         {
-          "path": "lib/fabricui/command.js",
+          "path": "lib/fabricui/command-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/command.js"
+          "target": "lib/fabricui/command-engine.js"
         }
       ]
     },
@@ -328,9 +328,9 @@
           "target": "components/fabricui/context-menu.css"
         },
         {
-          "path": "lib/fabricui/context-menu.js",
+          "path": "lib/fabricui/context-menu-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/context-menu.js"
+          "target": "lib/fabricui/context-menu-engine.js"
         }
       ]
     },
@@ -378,9 +378,9 @@
           "target": "components/fabricui/dialog.css"
         },
         {
-          "path": "lib/fabricui/dialog.js",
+          "path": "lib/fabricui/dialog-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/dialog.js"
+          "target": "lib/fabricui/dialog-engine.js"
         }
       ]
     },
@@ -408,9 +408,9 @@
           "target": "components/fabricui/dropdown.css"
         },
         {
-          "path": "lib/fabricui/dropdown.js",
+          "path": "lib/fabricui/dropdown-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/dropdown.js"
+          "target": "lib/fabricui/dropdown-engine.js"
         }
       ]
     },
@@ -451,9 +451,9 @@
           "target": "components/fabricui/goo-range.css"
         },
         {
-          "path": "lib/fabricui/goo-range.js",
+          "path": "lib/fabricui/goo-range-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/goo-range.js"
+          "target": "lib/fabricui/goo-range-engine.js"
         },
         {
           "path": "components/fabricui/goo-steps.tsx",
@@ -466,9 +466,9 @@
           "target": "components/fabricui/goo-steps.css"
         },
         {
-          "path": "lib/fabricui/goo-steps.js",
+          "path": "lib/fabricui/goo-steps-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/goo-steps.js"
+          "target": "lib/fabricui/goo-steps-engine.js"
         },
         {
           "path": "components/fabricui/goo-liquid.tsx",
@@ -481,9 +481,9 @@
           "target": "components/fabricui/goo-liquid.css"
         },
         {
-          "path": "lib/fabricui/goo-liquid.js",
+          "path": "lib/fabricui/goo-liquid-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/goo-liquid.js"
+          "target": "lib/fabricui/goo-liquid-engine.js"
         }
       ]
     },
@@ -565,9 +565,9 @@
           "target": "components/fabricui/map.css"
         },
         {
-          "path": "lib/fabricui/map.js",
+          "path": "lib/fabricui/map-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/map.js"
+          "target": "lib/fabricui/map-engine.js"
         }
       ]
     },
@@ -621,9 +621,9 @@
           "target": "components/fabricui/select.css"
         },
         {
-          "path": "lib/fabricui/select.js",
+          "path": "lib/fabricui/select-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/select.js"
+          "target": "lib/fabricui/select-engine.js"
         }
       ]
     },
@@ -650,9 +650,9 @@
           "target": "components/fabricui/sortable.css"
         },
         {
-          "path": "lib/fabricui/sortable.js",
+          "path": "lib/fabricui/sortable-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/sortable.js"
+          "target": "lib/fabricui/sortable-engine.js"
         }
       ]
     },
@@ -677,9 +677,9 @@
           "target": "components/fabricui/switch.css"
         },
         {
-          "path": "lib/fabricui/switch.js",
+          "path": "lib/fabricui/switch-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/switch.js"
+          "target": "lib/fabricui/switch-engine.js"
         }
       ]
     },
@@ -730,9 +730,9 @@
           "target": "components/fabricui/toast.css"
         },
         {
-          "path": "lib/fabricui/toast.js",
+          "path": "lib/fabricui/toast-engine.js",
           "type": "registry:lib",
-          "target": "lib/fabricui/toast.js"
+          "target": "lib/fabricui/toast-engine.js"
         }
       ]
     }

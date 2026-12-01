@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
-import { ClothSort } from "@/lib/fabricui/sortable";
+import { ClothSort } from "@/lib/fabricui/sortable-engine";
 import "./sortable.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;

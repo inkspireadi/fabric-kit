@@ -5,7 +5,7 @@ const entry: DocEntry = {
   title: "Switch",
   group: "Inputs",
   description: "A knob that leans into the move.",
-  files: ["components/fabricui/switch.tsx", "components/fabricui/switch.css", "lib/fabricui/switch.js"],
+  files: ["components/fabricui/switch.tsx", "components/fabricui/switch.css", "lib/fabricui/switch-engine.js"],
   shared: ["lib/fabricui/mount.js"],
   usage: `import { Switch, SwitchRow } from "@/components/fabricui/switch";
 

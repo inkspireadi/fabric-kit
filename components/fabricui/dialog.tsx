@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
-import { Dialog as DialogEngine } from "@/lib/fabricui/dialog";
+import { Dialog as DialogEngine } from "@/lib/fabricui/dialog-engine";
 import "./dialog.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;

@@ -8,7 +8,7 @@ effect, timing, size, colour, icon, label or variant. If the port can't match th
 original exactly, stop and report why rather than "improving" anything.
 
 Worked example (done, and checked pixel-identical): **Switch** —
-`lib/fabricui/switch.js`, `components/fabricui/switch.{tsx,css}`,
+`lib/fabricui/switch-engine.js`, `components/fabricui/switch.{tsx,css}`,
 `demos/switch-demo.{tsx,css}`, `lib/docs/entries/switch.ts`, `app/preview/switch/page.tsx`.
 Read those first.
 
@@ -16,7 +16,7 @@ Read those first.
 
 | What | Where | How |
 |---|---|---|
-| Engine | `lib/fabricui/<name>.js` | The original `.js`, plus `import`s and `export`s (below). |
+| Engine | `lib/fabricui/<name>-engine.js` | The original `.js`, plus `import`s and `export`s (below). Never the same name as the component file: `shadcn add` rewrites `@/lib/fabricui/<x>` to `@/components/fabricui/<x>` when both exist, and the installed component then imports itself. |
 | Component CSS | `components/fabricui/<slug>.css` | `python3 scripts/scope-css.py --scope fui-<slug> "../Fabric Dev/<x>.css" > components/fabricui/<slug>.css` |
 | React component | `components/fabricui/<slug>.tsx` | Renders the original markup; starts the engine with `mount()`. |
 | Demo | `demos/<slug>-demo.tsx` (+ `demos/<slug>-demo.css`) | The original page's demo, 1:1. |
@@ -119,5 +119,5 @@ components its files import. `usage` = a short realistic example. `props` = ever
 ## Don't edit (shared)
 
 `lib/docs/index.ts`, `demos/index.ts`, `lib/docs.ts`, `components/docs/*`, `app/*` (except your own
-`app/preview/<slug>/`), `styles/fabric.css`, `scripts/*`, and `lib/fabricui/{cloth-drop,dither,goo,mount,veil,switch}.js`.
+`app/preview/<slug>/`), `styles/fabric.css`, `scripts/*`, and `lib/fabricui/{cloth-drop,dither,goo,mount,veil,switch-engine}.js`.
 If one of them needs a change, don't make it: put the exact change in your report.

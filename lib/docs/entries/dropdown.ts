@@ -5,9 +5,9 @@ const entry: DocEntry = {
   title: "Dropdown menu",
   group: "Navigation",
   description: "Actions, with a submenu that opens at once.",
-  files: ["components/fabricui/dropdown.tsx", "components/fabricui/dropdown.css", "lib/fabricui/dropdown.js"],
+  files: ["components/fabricui/dropdown.tsx", "components/fabricui/dropdown.css", "lib/fabricui/dropdown-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
-  // its engine borrows the context menu's pointer-path test (lib/fabricui/context-menu.js)
+  // its engine borrows the context menu's pointer-path test (lib/fabricui/context-menu-engine.js)
   uses: ["context-menu"],
   usage: `import { DropdownMenu } from "@/components/fabricui/dropdown";
 

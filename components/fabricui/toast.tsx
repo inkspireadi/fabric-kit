@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
-import { Toaster as ToasterEngine, agent as agentToast } from "@/lib/fabricui/toast";
+import { Toaster as ToasterEngine, agent as agentToast } from "@/lib/fabricui/toast-engine";
 import "./button.css";
 import "./toast.css";
 

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
 import { ensureGooFilters } from "@/lib/fabricui/goo";
-import { GooSteps as GooStepsEngine } from "@/lib/fabricui/goo-steps";
+import { GooSteps as GooStepsEngine } from "@/lib/fabricui/goo-steps-engine";
 import "./goo-steps.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;

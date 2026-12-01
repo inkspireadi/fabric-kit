@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
-import { CommandMenu as CommandEngine } from "@/lib/fabricui/command";
+import { CommandMenu as CommandEngine } from "@/lib/fabricui/command-engine";
 import "./command.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;

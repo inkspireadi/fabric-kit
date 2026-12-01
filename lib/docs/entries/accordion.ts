@@ -5,7 +5,7 @@ const entry: DocEntry = {
   title: "Accordion",
   group: "Navigation",
   description: "Answers that unfold as cloth.",
-  files: ["components/fabricui/accordion.tsx", "components/fabricui/accordion.css", "lib/fabricui/accordion.js"],
+  files: ["components/fabricui/accordion.tsx", "components/fabricui/accordion.css", "lib/fabricui/accordion-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
   usage: `import { Accordion, AccordionItem } from "@/components/fabricui/accordion";
 

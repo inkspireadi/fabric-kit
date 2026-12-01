@@ -3,7 +3,7 @@
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
 import { ensureGooFilters } from "@/lib/fabricui/goo";
-import { GooRange as GooRangeEngine } from "@/lib/fabricui/goo-range";
+import { GooRange as GooRangeEngine } from "@/lib/fabricui/goo-range-engine";
 import "./goo-range.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;

@@ -7,9 +7,9 @@ const entry: DocEntry = {
   description: "Press the knob and a drop of goo pulls up out of it with the value, then drips back in.",
   files: [
     "components/fabricui/goo-slider.tsx", "components/fabricui/goo-slider.css", "lib/fabricui/goo-slider-engine.js",
-    "components/fabricui/goo-range.tsx", "components/fabricui/goo-range.css", "lib/fabricui/goo-range.js",
-    "components/fabricui/goo-steps.tsx", "components/fabricui/goo-steps.css", "lib/fabricui/goo-steps.js",
-    "components/fabricui/goo-liquid.tsx", "components/fabricui/goo-liquid.css", "lib/fabricui/goo-liquid.js",
+    "components/fabricui/goo-range.tsx", "components/fabricui/goo-range.css", "lib/fabricui/goo-range-engine.js",
+    "components/fabricui/goo-steps.tsx", "components/fabricui/goo-steps.css", "lib/fabricui/goo-steps-engine.js",
+    "components/fabricui/goo-liquid.tsx", "components/fabricui/goo-liquid.css", "lib/fabricui/goo-liquid-engine.js",
   ],
   shared: ["lib/fabricui/goo.js", "lib/fabricui/mount.js"],
   usage: `import { GooSlider } from "@/components/fabricui/goo-slider";

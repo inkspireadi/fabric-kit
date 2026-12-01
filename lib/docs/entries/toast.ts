@@ -5,7 +5,7 @@ const entry: DocEntry = {
   title: "Toast",
   group: "Overlays",
   description: "Notes that drop in from the top, and ones that follow an agent's work.",
-  files: ["components/fabricui/toast.tsx", "components/fabricui/toast.css", "lib/fabricui/toast.js"],
+  files: ["components/fabricui/toast.tsx", "components/fabricui/toast.css", "lib/fabricui/toast-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
   uses: ["button"],
   usage: `import { Toaster, toast } from "@/components/fabricui/toast";

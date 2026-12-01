@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
-import { FoldMap as FoldMapEngine } from "@/lib/fabricui/map";
+import { FoldMap as FoldMapEngine } from "@/lib/fabricui/map-engine";
 import "./map.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
