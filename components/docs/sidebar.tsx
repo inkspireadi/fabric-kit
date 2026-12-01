@@ -8,7 +8,7 @@ export type NavGroup = { label: string; items: { slug: string; title: string }[]
 export function Sidebar({ groups }: { groups: NavGroup[] }) {
   const path = usePathname();
   return (
-    <nav aria-label="Components" className="fixed inset-y-0 left-0 w-[216px] overflow-y-auto px-7 py-6">
+    <nav aria-label="Components" className="fixed inset-y-0 left-0 w-[216px] overflow-y-auto px-7 py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <Link href="/docs/installation" className="mb-[30px] flex items-center gap-[9px] text-[14px] font-medium text-[var(--fabric-text)]">
         <span className="size-5 rounded-[6px] bg-[var(--fabric-text)]" aria-hidden="true" />
         Fabric UI

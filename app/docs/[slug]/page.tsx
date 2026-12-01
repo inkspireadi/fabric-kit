@@ -58,7 +58,7 @@ export default async function DocPage({ params }: Props) {
             {shared.length > 0 ? ", along with the shared engine it uses:" : "."}
           </p>
           {shared.map(s => (
-            <CodeBlock key={s.file} code={s.code} lang={lang(s.file)} title={s.file} maxHeight={360} />
+            <CodeBlock key={s.file} code={s.code} lang={lang(s.file)} title={s.file} collapseAt={14} />
           ))}
         </div>
       </Tabs>
@@ -66,7 +66,7 @@ export default async function DocPage({ params }: Props) {
       <h2 className="doc-h2">Code</h2>
       <div className="flex flex-col gap-4">
         {sources.map(s => (
-          <CodeBlock key={s.file} code={s.code} lang={lang(s.file)} title={s.file} maxHeight={520} />
+          <CodeBlock key={s.file} code={s.code} lang={lang(s.file)} title={s.file} collapseAt={14} />
         ))}
       </div>
 

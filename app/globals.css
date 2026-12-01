@@ -19,7 +19,7 @@ body {
 }
 
 /* highlighted code: the block's own background shows through */
-.code pre.shiki { background: transparent !important; margin: 0; }
+.code pre.shiki { background: transparent !important; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }   /* long lines wrap: no sideways scrolling */
 .code code { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 
 /* the docs' prose bits */
