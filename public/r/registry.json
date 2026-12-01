@@ -903,6 +903,35 @@
       ]
     },
     {
+      "name": "scrubber",
+      "type": "registry:ui",
+      "title": "Scrubber",
+      "description": "A rail of threads that swell under the pointer; each item's card drops in as cloth.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/scrubber.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/scrubber.tsx"
+        },
+        {
+          "path": "components/fabricui/scrubber.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/scrubber.css"
+        },
+        {
+          "path": "lib/fabricui/scrubber-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/scrubber-engine.js"
+        }
+      ]
+    },
+    {
       "name": "secret-reveal",
       "type": "registry:ui",
       "title": "Secret Reveal",

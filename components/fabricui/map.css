@@ -60,7 +60,10 @@
 .fmap__north:where(.fui-map, .fui-map *) { position: absolute; right: 20px; top: 18px; width: 22px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; line-height: 12px; color: var(--fabric-text-dim); }
 .fmap__north svg:where(.fui-map, .fui-map *) { width: 12px; height: 18px; }
 .fmap__scale:where(.fui-map, .fui-map *) { position: absolute; left: 22px; bottom: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 10.5px; line-height: 12px; color: var(--fabric-text-dim); }
-.fmap__scale i:where(.fui-map, .fui-map *) { display: block; width: 52px;   /* 2 km */ height: 4px; border: 1px solid rgb(var(--fabric-text-rgb) / 0.35); border-top: 0; }
+/* (the colour is set on its own, not inside the border shorthand next to border-top:
+   a var() in a shorthand that's also partly overridden is read back empty, so the
+   picture the cloth is drawn from had no line while the map moved) */
+.fmap__scale i:where(.fui-map, .fui-map *) { display: block; width: 52px;   /* 2 km */ height: 4px; color: rgb(var(--fabric-text-rgb) / 0.35); border: 1px solid currentColor; border-top: 0; }
 .fmap__scale span:where(.fui-map, .fui-map *) { display: flex; justify-content: space-between; width: 62px; margin-left: -3px; }
 
 /* places: a dot and a name */

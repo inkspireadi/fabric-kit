@@ -45,6 +45,10 @@
 /* the map: in the middle of its tile (not where its own page puts it) */
 .bento-mp:where(.demo-map, .demo-map *) { position: relative; inset: auto; width: 100%; height: 100%; }
 .bento-tile .demo-map { width: 100%; height: 100%; }
+/* the map is a fixed 600 wide, nearly the tile's width: no side padding, and centred
+   even when the tile is narrower than it (it spills evenly both sides, not to the right) */
+.bento-map .bento-zoom { padding: 24px 0; grid-template-columns: 100%; }
+.bento-map .demo-map { width: 600px; justify-self: center; }
 /* the menu hangs from near the top of its tall tile, with room to drop */
 .bento-dd .bento-zoom { place-items: start center; padding-top: 80px; }
 /* shown larger than on its page: bigger by its own sizes (the cloth measures the real layout), with room for the submenu */
@@ -75,21 +79,58 @@
   .bento-dd .frame__slot { width: 260px; }
 }
 
-/* testimonials: one row of quiet labels drifting sideways, faded at the edges; hover holds it still */
-.love-row {
-  overflow: hidden;
-  mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent);
+/* testimonials: a bento of small quote tiles in five columns drifting up and down, faded top and bottom */
+.love-wall {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+  height: 560px; overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent, black 16%, black 84%, transparent);
 }
-.love-track { display: flex; width: max-content; animation: love-drift 110s linear infinite; }
-.love-track--rev { animation-direction: reverse; }
-.love-row:hover .love-track { animation-play-state: paused; }
-@keyframes love-drift { to { transform: translateX(-50%); } }
-.love-set { display: flex; gap: 10px; margin: 0; padding: 0 10px 0 0; list-style: none; }
-/* the library's Badge, at a label size (as tall as a button, roomier inside) */
-.love-set .badge { --h: 38px; padding: 0 16px; font-size: 14px; font-weight: 400; background: var(--fabric-surface); box-shadow: var(--fabric-edge); }
+.love-col { min-width: 0; }
+.love-track { display: flex; flex-direction: column; animation: love-up var(--t, 60s) linear infinite; }
+.love-col--1 .love-track, .love-col--3 .love-track { animation-name: love-down; }
+.love-col--0 { --t: 58s; }
+.love-col--1 { --t: 70s; }
+.love-col--2 { --t: 52s; }
+.love-col--3 { --t: 64s; }
+.love-col--4 { --t: 56s; }
+.love-col:hover .love-track { animation-play-state: paused; }
+@keyframes love-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes love-down { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+.love-set { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0 0 10px; list-style: none; }
+.love-q {
+  display: flex; flex-direction: column; justify-content: space-between;
+  height: 108px; padding: 16px 18px 17px;
+  border-radius: 20px;
+  background: var(--fabric-page);
+  box-shadow: var(--fabric-edge);
+  color: var(--fabric-text);
+  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease;
+}
+.love-q--tall { height: 162px; }
+/* a playful tip toward the pointer: odd tiles lean left, even ones right */
+.love-q:hover { transform: rotate(-2deg) scale(1.03); background: var(--fabric-surface); }
+.love-q:nth-child(even):hover { transform: rotate(2deg) scale(1.03); }
+.love-q__mark { font-size: 30px; line-height: 0.8; height: 15px; color: var(--fabric-text-faint); }
+.love-q blockquote { margin: 0; text-wrap: balance; font-weight: 500; letter-spacing: -0.015em; }
+.love-q--tall blockquote, .love-q--short blockquote { font-size: 16px; line-height: 1.3; }
+.love-q--loud blockquote { font-size: 22px; line-height: 1.1; letter-spacing: -0.03em; }
+@media (max-width: 1279px) {
+  .love-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .love-col--4 { display: none; }
+}
+@media (max-width: 1023px) {
+  .love-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .love-col--3 { display: none; }
+}
+@media (max-width: 767px) {
+  .love-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); height: 540px; }
+  .love-col--2 { display: none; }
+  .love-q--tall blockquote, .love-q--short blockquote { font-size: 15px; }
+  .love-q--loud blockquote { font-size: 20px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .love-track { animation: none; }
-  .love-row { overflow-x: auto; }
+  .love-q, .love-q:hover, .love-q:nth-child(even):hover { transition: none; transform: none; }
 }
 
 
@@ -110,3 +151,30 @@
 /* the picture fills the Avatar's circle */
 .land-credit__face { overflow: hidden; }
 .land-credit__face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* entrances (components/landing/reveal.tsx): hidden only when scripts run; each comes in once, as it scrolls into view */
+[data-reveal], .rv-w {
+  --rv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 800ms var(--rv-ease), transform 900ms var(--rv-ease), filter 800ms var(--rv-ease);
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal="words"] { transition: none; }
+.rv-w { display: inline-block; transition-delay: calc(var(--d, 0ms) + var(--w) * 55ms); }
+@media (scripting: enabled) {
+  [data-reveal]:not([data-reveal="words"]):not([data-in]) { opacity: 0; }
+  [data-reveal="up"]:not([data-in]) { transform: translateY(20px); }
+  [data-reveal="blur"]:not([data-in]) { transform: translateY(12px); filter: blur(8px); }
+  [data-reveal="down"]:not([data-in]) { transform: translateY(-10px); }
+  [data-reveal="words"]:not([data-in]) .rv-w { opacity: 0; transform: translateY(0.4em); filter: blur(10px); }
+  /* a tile only fades (its cloth measures the page, so it mustn't be moving); its caption rises */
+  [data-reveal="tile"]:not([data-in]) .bento-cap { transform: translateY(14px); opacity: 0; }
+}
+.bento-cap { transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--d, 0ms) + 150ms); }
+.bento-grid > :nth-child(2), .bento-grid > :nth-child(6) { --d: 90ms; }
+.bento-grid > :nth-child(3), .bento-grid > :nth-child(7) { --d: 180ms; }
+.bento-grid > :nth-child(4), .bento-grid > :nth-child(8) { --d: 270ms; }
+.bento-grid > :nth-child(10) { --d: 90ms; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal], .rv-w, .bento-cap { transition: none; }
+}
+

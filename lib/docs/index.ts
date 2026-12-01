@@ -22,6 +22,7 @@ import map from "./entries/map";
 import popover from "./entries/popover";
 import progress from "./entries/progress";
 import radio from "./entries/radio";
+import scrubber from "./entries/scrubber";
 import secretReveal from "./entries/secret-reveal";
 import select from "./entries/select";
 import sheet from "./entries/sheet";
@@ -33,4 +34,4 @@ import textarea from "./entries/textarea";
 import toast from "./entries/toast";
 import tooltip from "./entries/tooltip";
 
-export const entries = [button, input, textarea, calendar, datePicker, select, combobox, checkbox, radio, switchEntry, gooSlider, dropzone, holdToDelete, dialog, sheet, drawer, popover, tooltip, toast, dropdown, contextMenu, command, tabs, accordion, avatar, badge, skeleton, progress, dataTable, chart, sortable, map, secretReveal];
+export const entries = [button, input, textarea, calendar, datePicker, select, combobox, checkbox, radio, switchEntry, gooSlider, dropzone, holdToDelete, dialog, sheet, drawer, popover, tooltip, toast, dropdown, contextMenu, command, tabs, scrubber, accordion, avatar, badge, skeleton, progress, dataTable, chart, sortable, map, secretReveal];

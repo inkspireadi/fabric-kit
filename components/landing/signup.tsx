@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Words } from "./reveal";
 import { Field, FieldHint, FieldError, FieldSuccess, Input } from "@/components/fabricui/input";
 import { Button } from "@/components/fabricui/button";
 
@@ -33,13 +34,13 @@ export function Signup() {
 
   return (
     <section aria-labelledby="signup-title" className="mx-auto max-w-[1400px] px-6 pb-32 text-center">
-      <h2 id="signup-title" className="m-0 text-[36px] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--fabric-text)] max-md:text-[30px]">
-        Get new components first
+      <h2 id="signup-title" data-reveal="words" className="m-0 text-[36px] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--fabric-text)] max-md:text-[30px]">
+        <Words text="Get new components first" />
       </h2>
-      <p className="mx-auto mb-0 mt-3 max-w-[440px] text-pretty text-[15px] leading-[1.55] text-[var(--fabric-text-dim)]">
+      <p data-reveal="blur" style={{ "--d": "250ms" } as React.CSSProperties} className="mx-auto mb-0 mt-3 max-w-[440px] text-pretty text-[15px] leading-[1.55] text-[var(--fabric-text-dim)]">
         One short email when a new component lands. No account, no tracking, unsubscribe in a click.
       </p>
-      <form onSubmit={submit} noValidate className="mx-auto mt-8 w-[420px] max-w-full text-left">
+      <form onSubmit={submit} noValidate data-reveal="up" style={{ "--d": "380ms" } as React.CSSProperties} className="mx-auto mt-8 w-[420px] max-w-full text-left">
         {/* the library's field (its scope styles the hint, error and success lines) */}
         <Field as="div">
           <div className="land-signup-row flex gap-2">

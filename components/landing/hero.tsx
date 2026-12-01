@@ -1,4 +1,6 @@
+import type * as React from "react";
 import Link from "next/link";
+import { Words } from "./reveal";
 import { FabricField } from "./fabric-field";
 import "@/components/fabricui/button.css";
 import { Badge } from "@/components/fabricui/badge";
@@ -20,7 +22,7 @@ const LINKS = [
 /** The top bar: the mark and name with the links beside it, and the way in. */
 export function Nav() {
   return (
-    <header className="relative z-10 flex h-14 w-full items-center justify-between px-5 md:px-6">
+    <header data-reveal="down" className="relative z-10 flex h-14 w-full items-center justify-between px-5 md:px-6">
       <div className="flex items-center gap-10">
         <Link href="/" className="flex items-center gap-2.5 text-[14.5px] font-medium text-[var(--fabric-text)]">
           <span className="size-[22px] rounded-[7px] bg-[var(--fabric-text)]" aria-hidden="true" />
@@ -54,15 +56,15 @@ export function Hero() {
       <FabricField className="pointer-events-none absolute inset-0 -z-10 h-full w-full" />
       <Nav />
       <div className="mx-auto flex max-w-[1200px] flex-col items-center px-6 pb-24 pt-28 text-center max-sm:pt-20">
-        <Badge variant="success" dot className="mb-5">33 components · Free to use</Badge>
-        <h1 className="m-0 max-w-[620px] text-balance text-[44px] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--fabric-text)] max-sm:text-[34px]">
-          Components that move like real material
+        <div data-reveal="blur" className="mb-5"><Badge>77 components &amp; variants <Link href="/docs/button" className="text-[var(--fabric-text)]">Free to use</Link></Badge></div>
+        <h1 data-reveal="words" style={{ "--d": "120ms" } as React.CSSProperties} className="m-0 max-w-[620px] text-balance text-[44px] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--fabric-text)] max-sm:text-[34px]">
+          <Words text="Components that move like real material" />
         </h1>
-        <p className="mb-0 mt-3 max-w-[520px] text-pretty text-[15px] leading-[1.5] text-[var(--fabric-text-dim)]">
+        <p data-reveal="blur" style={{ "--d": "420ms" } as React.CSSProperties} className="mb-0 mt-3 max-w-[520px] text-pretty text-[15px] leading-[1.5] text-[var(--fabric-text-dim)]">
           A React library built on three effects: <span className={lit}>fabric</span>, <span className={lit}>dither</span> and <span className={lit}>goo</span>.
           Copy any component into your project with one command. It&apos;s yours from there.
         </p>
-        <div className="mt-6 flex items-center gap-2">
+        <div data-reveal="up" style={{ "--d": "560ms" } as React.CSSProperties} className="mt-6 flex items-center gap-2">
           <Link href="/docs/button" className={btn("primary")}>Browse components</Link>
         </div>
       </div>

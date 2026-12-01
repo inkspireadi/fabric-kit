@@ -35,4 +35,5 @@ export const demos = {
   "textarea": dynamic(() => import("./textarea-demo")),
   "toast": dynamic(() => import("./toast-demo")),
   "tooltip": dynamic(() => import("./tooltip-demo")),
+  "scrubber": dynamic(() => import("./scrubber-demo")),
 } as const;

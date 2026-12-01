@@ -11,7 +11,7 @@ export function Footer() {
   const link = "text-[13.5px] text-[var(--fabric-text-mid)] transition-colors hover:text-[var(--fabric-text)]";
   return (
     <footer>
-      <div className="mx-auto flex max-w-[1400px] justify-between gap-12 px-6 pb-10 pt-16 max-md:flex-col">
+      <div data-reveal="up" className="mx-auto flex max-w-[1400px] justify-between gap-12 px-6 pb-10 pt-16 max-md:flex-col">
         <div className="max-w-[280px]">
           <Link href="/" className="flex items-center gap-2.5 text-[14.5px] font-medium text-[var(--fabric-text)]">
             <span className="size-[22px] rounded-[7px] bg-[var(--fabric-text)]" aria-hidden="true" />

@@ -1,4 +1,6 @@
+import type * as React from "react";
 import Link from "next/link";
+import { Words } from "./reveal";
 import { Accordion, AccordionItem } from "@/components/fabricui/accordion";
 import { AddCommand } from "@/components/docs/install";
 import { CodeBlock } from "@/components/docs/code-block";
@@ -29,17 +31,17 @@ const STEPS = [
 export function Install() {
   return (
     <section aria-labelledby="install-title" className="mx-auto max-w-[1400px] px-6 pb-32">
-      <div className="land-install grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 p-12 max-lg:grid-cols-1 max-lg:gap-10 max-md:p-7">
+      <div data-reveal="up" className="land-install grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 p-12 max-lg:grid-cols-1 max-lg:gap-10 max-md:p-7">
         <div className="flex flex-col">
-          <h2 id="install-title" className="m-0 text-[36px] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--fabric-text)] max-md:text-[30px]">
-            One command.<br />Then it&apos;s yours.
+          <h2 id="install-title" data-reveal="words" style={{ "--d": "150ms" } as React.CSSProperties} className="m-0 text-[36px] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--fabric-text)] max-md:text-[30px]">
+            <Words text="One command." /><br /><Words text="Then it’s yours." from={2} />
           </h2>
-          <p className="mb-0 mt-4 max-w-[400px] text-pretty text-[15px] leading-[1.55] text-[var(--fabric-text-dim)]">
+          <p data-reveal="blur" style={{ "--d": "350ms" } as React.CSSProperties} className="mb-0 mt-4 max-w-[400px] text-pretty text-[15px] leading-[1.55] text-[var(--fabric-text-dim)]">
             No package to install and keep up with. Each component is copied into your project, where you can read it, change it, and ship it.
           </p>
           <ol className="m-0 mt-10 flex list-none flex-col p-0">
             {STEPS.map(([title, text], i) => (
-              <li key={title} className="land-step">
+              <li key={title} data-reveal="up" style={{ "--d": `${450 + i * 100}ms` } as React.CSSProperties} className="land-step">
                 <span className="land-step__n">{String(i + 1).padStart(2, "0")}</span>
                 <span>
                   <span className="block text-[14.5px] font-medium text-[var(--fabric-text)]">{title}</span>
@@ -52,14 +54,14 @@ export function Install() {
             Read the installation guide
           </Link>
         </div>
-        <div className="flex min-w-0 flex-col gap-4">
+        <div data-reveal="up" style={{ "--d": "300ms" } as React.CSSProperties} className="flex min-w-0 flex-col gap-4">
           <AddCommand target={`${SITE_URL}/r/map.json`} />
           {/* the file tree takes the column's spare height, so both sides end together */}
           <div className="land-tree flex-1">
             <CodeBlock code={TREE} lang="text" title="What lands in your project" />
           </div>
           <p className="m-0 text-[13px] text-[var(--fabric-text-dim)]">
-            Swap <code className="inline-code">map</code> for any of the 33 components.
+            Swap <code className="inline-code">map</code> for any of the 34 components.
           </p>
         </div>
       </div>
@@ -102,10 +104,10 @@ const FAQ = [
 export function Faq() {
   return (
     <section aria-labelledby="faq-title" className="mx-auto max-w-[1400px] px-6 pb-32">
-      <h2 id="faq-title" className="m-0 text-center text-[36px] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--fabric-text)] max-md:text-[30px]">
-        Questions
+      <h2 id="faq-title" data-reveal="words" className="m-0 text-center text-[36px] font-medium leading-[1.08] tracking-[-0.03em] text-[var(--fabric-text)] max-md:text-[30px]">
+        <Words text="Questions" />
       </h2>
-      <div className="land-faq mx-auto mt-10 max-w-[640px]">
+      <div data-reveal="up" style={{ "--d": "150ms" } as React.CSSProperties} className="land-faq mx-auto mt-10 max-w-[640px]">
         <Accordion id="landing-faq" defaultValue={0}>
           {FAQ.map(f => (
             <AccordionItem key={f.q} title={f.q}>

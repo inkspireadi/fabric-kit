@@ -135,7 +135,7 @@ function letGo(tile: HTMLElement | null) {
 const Tile = React.forwardRef<HTMLElement, { title?: string; meta?: string; className?: string; children: React.ReactNode }>(
   function Tile({ title, meta, className = "", children }, ref) {
     return (
-      <article ref={ref} className={`bento-tile fui ${className}`}>
+      <article ref={ref} data-reveal="tile" className={`bento-tile fui ${className}`}>
         <div className="bento-stage"><div className="bento-zoom" inert>{children}</div></div>
         {title && (
           <div className="bento-cap">
@@ -181,13 +181,18 @@ function Map() {
     Object.assign(F, { liftBase: 1, lift: 0.05 });
     root.dispatchEvent(new PointerEvent("pointerdown", ev(0.9, 0.86)));
     undo(() => { window.dispatchEvent(new PointerEvent("pointerup", ev(0.9, 0.86, 0))); putBack(); });
-    for (let i = 1; i <= 26; i++) {
-      const t = i / 26, e = t * t * (3 - 2 * t);
-      window.dispatchEvent(new PointerEvent("pointermove", ev(0.9 - 0.012 * e, 0.86 - 0.015 * e)));
-      await wait(24);
-    }
-    await wait(250);
-    window.dispatchEvent(new PointerEvent("pointerup", ev(0.888, 0.845, 0)));
+    // the hand moves every frame on an eased curve (timer steps read as a jerky pull)
+    await new Promise<void>(done => {
+      const t0 = performance.now(), D = 1100;
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / D), e = t * t * t * (t * (t * 6 - 15) + 10);
+        window.dispatchEvent(new PointerEvent("pointermove", ev(0.9 - 0.016 * e, 0.86 - 0.02 * e)));
+        if (t < 1) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step);
+    });
+    await wait(350);
+    window.dispatchEvent(new PointerEvent("pointerup", ev(0.884, 0.84, 0)));
     await wait(1600);
     putBack();
     // the pin hops to Dolores Park, its card popping out as cloth (at rest: the card's cloth measures
@@ -211,7 +216,7 @@ function Map() {
     await wait(2400);
   });
   return (
-    <Tile ref={el} title="Map" meta="A walking map that unfolds like cloth; drop the pin on a place" className={`${WIDE} ${TALL}`}>
+    <Tile ref={el} title="Map" meta="A walking map that unfolds like cloth; drop the pin on a place" className={`bento-map ${WIDE} ${TALL}`}>
       <div className="demo-map">
         <div ref={stage} className="mp-stage bento-mp">
           <FoldMap
@@ -568,7 +573,7 @@ export function Bento() {
   return (
     <section aria-label="Components" className="mx-auto max-w-[1400px] px-6 pb-28 pt-16">
       {/* 4 across: Map (2×2) | Goo Slider (2) / Goo Liquid · Badge; Menu (2×2) | Textarea (2) / Avatar · Progress; Hold to delete (2) | Dropzone (2) */}
-      <div className="grid auto-rows-[380px] grid-cols-4 gap-3 max-lg:grid-cols-2 max-md:grid-cols-1">
+      <div className="bento-grid grid auto-rows-[380px] grid-cols-4 gap-3 max-lg:grid-cols-2 max-md:grid-cols-1">
         <Map />
         <Goo />
         <Liquid />
@@ -580,7 +585,7 @@ export function Bento() {
         <Files />
         <Upload />
       </div>
-      <div className="mt-10 flex justify-center">
+      <div data-reveal="up" className="mt-10 flex justify-center">
         <Link href="/docs/button" className="fui-btn fui-btn--ghost fui-btn--sm">See all components</Link>
       </div>
     </section>
