@@ -71,14 +71,14 @@
           "color": "var(--fabric-icon)"
         },
         ":where(.fui) .icon :is(path, circle, rect, line, polyline, ellipse)": {
-          "stroke": "currentColor",
+          "stroke": "rgb(from currentColor calc(r * alpha + 30 * (1 - alpha)) calc(g * alpha + 30 * (1 - alpha)) calc(b * alpha + 30 * (1 - alpha)) / 1)",
           "stroke-width": "1.6",
           "stroke-linecap": "round",
           "stroke-linejoin": "round",
           "fill": "none"
         },
         ":where(.fui) .icon [fill=\"currentColor\"]": {
-          "fill": "currentColor"
+          "fill": "rgb(from currentColor calc(r * alpha + 30 * (1 - alpha)) calc(g * alpha + 30 * (1 - alpha)) calc(b * alpha + 30 * (1 - alpha)) / 1)"
         },
         ":where(.fui) .icon--sm": {
           "width": "16px",
