@@ -45,6 +45,7 @@ export function Dialog({ trigger, title, description, children, open, onOpenChan
   const engine = React.useRef<DialogEngine | null>(null);
   const id = React.useId();
   const cbs = React.useRef({ onOpenChange, onClose });
+  const fromProp = React.useRef(false);   // opening/closing because `open` changed: not the user, so nobody's told
   useIsoLayoutEffect(() => { cbs.current = { onOpenChange, onClose }; });
 
   useIsoLayoutEffect(() => {
@@ -53,12 +54,12 @@ export function Dialog({ trigger, title, description, children, open, onOpenChan
     const m = mount(() => new DialogEngine(root.current!, {
       trigger: triggerEl,
       backdrop: backdrop.current!,
-      onClose: reason => { cbs.current.onClose?.(reason); cbs.current.onOpenChange?.(false); },
+      onClose: reason => { if (fromProp.current) return; cbs.current.onClose?.(reason); cbs.current.onOpenChange?.(false); },
     }));
     const d = m.instance;
     // tell onOpenChange when the trigger opens it
     const o = d.open.bind(d);
-    d.open = () => { const was = d.isOpen; o(); if (!was && d.isOpen) cbs.current.onOpenChange?.(true); };
+    d.open = () => { const was = d.isOpen; o(); if (!was && d.isOpen && !fromProp.current) cbs.current.onOpenChange?.(true); };
     engine.current = d;
     return () => { engine.current = null; m.dispose(); };
   }, []);
@@ -67,7 +68,8 @@ export function Dialog({ trigger, title, description, children, open, onOpenChan
   React.useEffect(() => {
     const d = engine.current;
     if (!d || open === undefined || open === d.isOpen) return;
-    if (open) d.open(); else d.close("dismiss");
+    fromProp.current = true;
+    try { if (open) d.open(); else d.close("dismiss"); } finally { fromProp.current = false; }
   }, [open]);
 
   return (

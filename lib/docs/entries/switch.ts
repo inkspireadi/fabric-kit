@@ -7,7 +7,10 @@ const entry: DocEntry = {
   description: "A knob that leans into the move.",
   files: ["components/fabricui/switch.tsx", "components/fabricui/switch.css", "lib/fabricui/switch-engine.js"],
   shared: ["lib/fabricui/mount.js"],
-  usage: `import { Switch, SwitchRow } from "@/components/fabricui/switch";
+  usage: `"use client";
+
+import * as React from "react";
+import { Switch, SwitchRow } from "@/components/fabricui/switch";
 
 export function Settings() {
   const [sound, setSound] = React.useState(true);

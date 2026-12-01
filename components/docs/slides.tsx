@@ -7,11 +7,14 @@ import { Carousel } from "./carousel-engine";
  * A component's variations, one per screen, switched by the dot tabs under
  * them (← → too, or a sideways drag). Each child is one variation.
  */
-export function Slides({ labels, children }: { labels: string[]; children: React.ReactNode[] }) {
+export function Slides({ labels, children, onChange }: { labels: string[]; children: React.ReactNode[]; onChange?: (i: number) => void }) {
   const slides = React.useRef<HTMLDivElement>(null);
   const dots = React.useRef<HTMLDivElement>(null);
+  // called when another variation shows (and as a drag begins)
+  const changed = React.useRef(onChange);
+  React.useEffect(() => { changed.current = onChange; });
   React.useEffect(() => {
-    const c = new Carousel(slides.current, dots.current);
+    const c = new Carousel(slides.current, dots.current, { onChange: (i: number) => changed.current?.(i) });
     return () => c.destroy?.();
   }, []);
   return (

@@ -28,10 +28,21 @@ export type SwitchProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "o
 export function Switch({ checked, defaultChecked = false, onCheckedChange, className, ...props }: SwitchProps) {
   const el = React.useRef<HTMLButtonElement>(null);
   const onChange = React.useRef(onCheckedChange);
-  useIsoLayoutEffect(() => { onChange.current = onCheckedChange; });
+  const controlled = React.useRef(checked);
+  useIsoLayoutEffect(() => { onChange.current = onCheckedChange; controlled.current = checked; });
 
   useIsoLayoutEffect(() => {
-    const m = mount(() => new SwitchEngine(el.current!, { onChange: on => onChange.current?.(on) }));
+    const m = mount(() => new SwitchEngine(el.current!, {
+      onChange: on => {
+        onChange.current?.(on);
+        // controlled, and the parent didn't take the change (a confirm step, a failed save):
+        // once React has had its say, the switch goes back to the value it was given
+        setTimeout(() => {
+          const want = controlled.current;
+          if (want !== undefined && want !== on && el.current) el.current.setAttribute("aria-checked", String(want));
+        });
+      },
+    }));
     engines.set(el.current!, m.instance);
     const e = el.current!;
     return () => { m.dispose(); engines.delete(e); };

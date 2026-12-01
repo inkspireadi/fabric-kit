@@ -21,9 +21,9 @@ export type SelectProps = {
   defaultValue?: string;
   /** Called with the new value when another option is picked. */
   onValueChange?: (value: string) => void;
-  /** The list's accessible name. */
+  /** The field's name (the list's, and the trigger reads as it followed by the choice). */
   label?: string;
-  /** Ids of what names the field: given to the trigger. */
+  /** Ids of what names the field, instead of label: the trigger reads as them followed by the choice. */
   "aria-labelledby"?: string;
   className?: string;
 };
@@ -69,11 +69,15 @@ export function Select({ options, value, defaultValue, onValueChange, label, cla
     engine.current.setValue(value);
   }, [value]);
 
+  // the trigger's name: the field's name, then the choice ("Plan, Pro")
+  const uid = React.useId();
+  const named = props["aria-labelledby"] ?? (label ? `${uid}-label` : undefined);
   return (
     <div ref={root} className={["fui fui-select sel", className].filter(Boolean).join(" ")}>
+      {label && !props["aria-labelledby"] && <span id={`${uid}-label`} hidden>{label}</span>}
       <div className="sel__panel">
-        <button className="sel__trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby={props["aria-labelledby"]}>
-          <span className="sel__value"><span data-value="" suppressHydrationWarning>{initialLabel}</span></span>
+        <button className="sel__trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby={named ? `${named} ${uid}-value` : undefined}>
+          <span className="sel__value"><span id={`${uid}-value`} data-value="" suppressHydrationWarning>{initialLabel}</span></span>
           <svg className="icon sel__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9" /></svg>
         </button>
         <div className="cloth sel__cloth" aria-hidden="true"><canvas /></div>

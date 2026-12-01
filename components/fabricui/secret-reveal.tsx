@@ -48,20 +48,48 @@ export function SecretReveal({
   const veil = React.useRef<Veil | null>(null);
   const [open, setOpen] = React.useState(false);
   const [standIn, setStandIn] = React.useState(true);
-  // the latest callback, for the engine to call
+  // the latest callback and value, for the engine to call and check against
   const onChange = React.useRef(onRevealedChange);
-  useIsoLayoutEffect(() => { onChange.current = onRevealedChange; });
+  const want = React.useRef(revealed);
+  useIsoLayoutEffect(() => { onChange.current = onRevealedChange; want.current = revealed; });
+  const syncing = React.useRef(false);
+
+  // controlled: show the prop (no onRevealedChange: it's the parent's own value)
+  const sync = React.useCallback(() => {
+    const v = veil.current, r = want.current;
+    if (!v || r === undefined || r === v.revealed) return;
+    syncing.current = true;
+    if (r) v.reveal(); else v.cover();
+    syncing.current = false;
+  }, []);
 
   useIsoLayoutEffect(() => {
-    const cells = [...target.current!.querySelectorAll<HTMLElement>("[data-veil-cell]")];
-    const v = new Veil(stage.current!, target.current!, {
+    const tgt = target.current!;
+    const find = () => [...tgt.querySelectorAll<HTMLElement>("[data-veil-cell]")];
+    let cells = find(), back = 0;
+    const v = new Veil(stage.current!, tgt, {
       cells,
       bleed,
       lift,
       settle,
-      onChange: (r: boolean) => { setOpen(r); onChange.current?.(r); },
+      onChange: (r: boolean) => {
+        setOpen(r);
+        if (syncing.current) return;
+        onChange.current?.(r);
+        // controlled, and the parent kept its value: back to it
+        clearTimeout(back);
+        back = window.setTimeout(sync, 0);
+      },
     });
     veil.current = v;
+    // cells that come (or go) later are blurred by the cloth too
+    const mo = new MutationObserver(() => {
+      const now = find();
+      if (now.length === cells.length && now.every((c, i) => c === cells[i])) return;
+      cells = now;
+      v.setCells(cells);
+    });
+    mo.observe(tgt, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-veil-cell"] });
     // the cloth is drawn: it takes over from the stand-in
     const el = stage.current!;
     let t: ReturnType<typeof setTimeout> | undefined;
@@ -79,16 +107,12 @@ export function SecretReveal({
         t = setTimeout(() => setStandIn(false), 320);
       }));
     }
-    if (revealed) v.reveal();
-    return () => { clearTimeout(t); v.destroy(); };
+    sync();
+    return () => { clearTimeout(t); clearTimeout(back); mo.disconnect(); v.destroy(); };
     // rebuilt only when the cloth's own settings change (revealed is synced below)
-  }, [bleed, lift, settle]);
+  }, [bleed, lift, settle, sync]);
 
-  React.useEffect(() => {
-    const v = veil.current;
-    if (!v || revealed === undefined || revealed === v.revealed) return;
-    if (revealed) v.reveal(); else v.cover();
-  }, [revealed]);
+  React.useEffect(() => { sync(); }, [revealed, sync]);
 
   return (
     <div ref={stage} className={["fui-veil", className].filter(Boolean).join(" ")} data-revealed={open ? "" : undefined}
@@ -96,11 +120,15 @@ export function SecretReveal({
       data-ssr={typeof window === "undefined" ? "" : undefined}
       suppressHydrationWarning
     >
-      <div ref={target} className="fui-veil__target">
+      <div ref={target} className="fui-veil__target" tabIndex={-1}>
         {children}
         {standIn && <Creases />}
         {!open && (
-          <button type="button" className="fui-veil__btn" aria-label={label} onClick={() => veil.current?.reveal()} />
+          <button type="button" className="fui-veil__btn" aria-label={label} onClick={() => {
+            // this button goes once it's revealed: focus moves to what it uncovered first
+            target.current?.focus({ preventScroll: true, focusVisible: false } as FocusOptions);
+            veil.current?.reveal();
+          }} />
         )}
       </div>
     </div>

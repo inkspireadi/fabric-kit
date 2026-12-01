@@ -7,9 +7,14 @@ const entry: DocEntry = {
   description: "Area, bar and line. Hover a chart, or focus it and use the arrow keys.",
   files: ["components/fabricui/chart.tsx", "components/fabricui/chart.css", "lib/fabricui/chart-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/dither.js"],
-  usage: `import { ChartCard, ChartHeader, ChartTitle, ChartFigure, ChartDelta, LineChart } from "@/components/fabricui/chart";
+  usage: `"use client";
+
+import * as React from "react";
+import { ChartCard, ChartHeader, ChartTitle, ChartFigure, ChartDelta, LineChart } from "@/components/fabricui/chart";
 
 export function Revenue({ days, values }: { days: Date[]; values: number[] }) {
+  // the same array until the data changes (a new one makes the lines glide again)
+  const series = React.useMemo(() => [{ name: "Revenue", values, color: "#338ced", area: true }], [values]);
   return (
     <ChartCard aria-labelledby="rev">
       <ChartHeader>
@@ -21,7 +26,7 @@ export function Revenue({ days, values }: { days: Date[]; values: number[] }) {
       </ChartHeader>
       <LineChart
         labels={days}
-        series={[{ name: "Revenue", values, color: "#338ced", area: true }]}
+        series={series}
         format={v => "$" + v.toLocaleString("en-US")}
         title="Revenue by day"
       />

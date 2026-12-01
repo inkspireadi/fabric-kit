@@ -32,7 +32,7 @@ export type AgentStep = {
   state?: AgentState;
   /** 0–1: how full the weave is while working. */
   progress?: number;
-  /** Small buttons on the right; look is the Button variant (soft by default). */
+  /** Small buttons on the right; look is the Button variant (soft by default). One without onClick dismisses the toast. */
   actions?: { label: string; look?: "primary" | "ghost" | "soft" | "danger"; onClick?: (h: AgentToast) => void }[];
   /** ms before it goes by itself; 0 (the default) keeps it until acted on. */
   expire?: number;

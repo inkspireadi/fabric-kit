@@ -64,32 +64,45 @@ export function CommandMenu({
   const trigger = React.useRef<HTMLButtonElement>(null);
   const backdrop = React.useRef<HTMLDivElement>(null);
   const engine = React.useRef<CommandEngine | null>(null);
-  const cb = React.useRef({ onRun, onOpenChange });
-  useIsoLayoutEffect(() => { cb.current = { onRun, onOpenChange }; });
+  const cb = React.useRef({ onRun, onOpenChange, open });
+  useIsoLayoutEffect(() => { cb.current = { onRun, onOpenChange, open }; });
+  const syncing = React.useRef(false);
+
+  // controlled: show the prop (no onOpenChange: it's the parent's own value)
+  const sync = React.useCallback(() => {
+    const e = engine.current, o = cb.current.open;
+    if (!e || o === undefined || o === e.isOpen) return;
+    syncing.current = true;
+    if (o) e.open(); else e.close();
+    syncing.current = false;
+  }, []);
   const listId = `${React.useId()}-list`;
   // rebuilt only when the commands themselves change
   const key = JSON.stringify([groups, icons ?? {}]);
 
   useIsoLayoutEffect(() => {
     const [g, i] = JSON.parse(key) as [CommandGroup[], Record<string, string>];
+    let back = 0;
     const m = mount(() => new CommandEngine(root.current!, {
       trigger: trigger.current!,
       backdrop: backdrop.current!,
       groups: g,
       icons: i,
       onRun: (it: CommandItem) => cb.current.onRun?.(it),
-      onOpenChange: (o: boolean) => cb.current.onOpenChange?.(o),
+      onOpenChange: (o: boolean) => {
+        if (syncing.current) return;
+        cb.current.onOpenChange?.(o);
+        // controlled, and the parent kept its value: back to it
+        clearTimeout(back);
+        back = window.setTimeout(sync, 0);
+      },
     }));
     engine.current = m.instance;
-    return () => { m.dispose(); engine.current = null; };
-  }, [key]);
+    return () => { clearTimeout(back); m.dispose(); engine.current = null; };
+  }, [key, sync]);
 
   // controlled: follow the prop
-  React.useEffect(() => {
-    const e = engine.current;
-    if (!e || open === undefined || open === e.isOpen) return;
-    if (open) e.open(); else e.close();
-  }, [open]);
+  React.useEffect(() => { sync(); }, [open, sync]);
 
   const cls = (c: string) => ["fui fui-command", c, className].filter(Boolean).join(" ");
   return (
@@ -100,7 +113,7 @@ export function CommandMenu({
         <span className="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
       </button>
       <div ref={backdrop} className={cls("cmd-backdrop")} data-state="closed" />
-      <div ref={root} className={cls("cmd")} role="dialog" aria-modal="true" aria-label="Command menu">
+      <div ref={root} className={cls("cmd")} aria-label="Command menu">
         <div className="cloth cmd__cloth" aria-hidden="true"><canvas /></div>
         <div className="cmd__body">
           <div className="cmd__inner" inert>

@@ -42,27 +42,46 @@ export function Accordion({ value, defaultValue = 0, onValueChange, className, c
   const [initial] = React.useState(() => value ?? defaultValue);
   const id = React.useId();
   const syncing = React.useRef(false);
+  const items = React.Children.toArray(children).filter(React.isValidElement);
+  const count = items.length;
+  // the open item as the engine has it, carried over when it's re-created
+  const openNow = React.useRef(initial);
+  const valueNow = React.useRef(value);
+  useIsoLayoutEffect(() => { valueNow.current = value; });
 
+  // controlled: show the prop's item (no onValueChange: it's the parent's own value)
+  const sync = React.useCallback(() => {
+    const e = engine.current, v = valueNow.current;
+    if (!e || v === undefined || v === e.openIndex) return;
+    syncing.current = true;
+    e.toggle(v < 0 ? e.openIndex : v);
+    syncing.current = false;
+    openNow.current = e.openIndex;
+  }, []);
+
+  // re-created when items come or go, so new ones work too
   useIsoLayoutEffect(() => {
     const el = root.current!;
+    let back = 0;
     const m = mount(() => new AccordionEngine(el, [...el.children] as HTMLElement[], {
-      open: initial,
-      onChange: i => { if (!syncing.current) onChange.current?.(i); },
+      open: openNow.current,
+      onChange: i => {
+        openNow.current = i;
+        if (syncing.current) return;
+        onChange.current?.(i);
+        // controlled, and the parent kept its value: back to it
+        clearTimeout(back);
+        back = window.setTimeout(sync, 0);
+      },
     }));
     engine.current = m.instance;
-    return () => { m.dispose(); engine.current = null; };
-  }, [initial]);
+    openNow.current = m.instance.openIndex;
+    return () => { clearTimeout(back); m.dispose(); engine.current = null; };
+  }, [initial, count, sync]);
 
   // controlled: follow the prop
-  React.useEffect(() => {
-    const e = engine.current;
-    if (!e || value === undefined || value === e.openIndex) return;
-    syncing.current = true;
-    e.toggle(value < 0 ? e.openIndex : value);
-    syncing.current = false;
-  }, [value]);
+  React.useEffect(() => { sync(); }, [value, sync]);
 
-  const items = React.Children.toArray(children).filter(React.isValidElement);
   return (
     <div ref={root} className={["fui fui-accordion acc", className].filter(Boolean).join(" ")} {...props}>
       {items.map((child, i) => (

@@ -34,8 +34,15 @@ function count(t: HTMLTextAreaElement, max: number) {
     out.toggleAttribute("data-near", n >= max * 0.9 && n <= max);
     out.toggleAttribute("data-over", n > max);
   }
-  if (n > max) t.setAttribute("aria-invalid", "true");
-  else t.removeAttribute("aria-invalid");
+  // over the limit: invalid. Back under: whatever it was before (your own aria-invalid stays)
+  if (n > max) {
+    if (!("overMax" in t.dataset)) t.dataset.overMax = t.getAttribute("aria-invalid") ?? "";
+    t.setAttribute("aria-invalid", "true");
+  } else if ("overMax" in t.dataset) {
+    const was = t.dataset.overMax;
+    delete t.dataset.overMax;
+    if (was) t.setAttribute("aria-invalid", was); else t.removeAttribute("aria-invalid");
+  }
 }
 
 export type TextareaProps = React.TextareaHTMLAttributes<HTMLTextAreaElement> & {

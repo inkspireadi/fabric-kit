@@ -59,28 +59,41 @@ export const FoldMap = React.forwardRef<FoldMapHandle, FoldMapProps>(function Fo
 ) {
   const el = React.useRef<HTMLDivElement>(null);
   const engine = React.useRef<FoldMapEngine | null>(null);
-  const cbs = React.useRef({ onOpenChange, onReady });
-  useIsoLayoutEffect(() => { cbs.current = { onOpenChange, onReady }; });
+  const cbs = React.useRef({ onOpenChange, onReady, open });
+  useIsoLayoutEffect(() => { cbs.current = { onOpenChange, onReady, open }; });
+  // keyed on what they hold, not their identity: inline arrays don't rebuild it (and fold it back up)
+  const placesJson = places && JSON.stringify(places);
+  const trailJson = trail && JSON.stringify(trail);
+
+  // controlled: show the prop
+  const sync = React.useCallback(() => {
+    const e = engine.current, o = cbs.current.open;
+    if (!e || o === undefined) return;
+    if (o) e.open(); else e.close();
+  }, []);
 
   useIsoLayoutEffect(() => {
+    let live = true, back = 0;
     const m = mount(() => new FoldMapEngine(el.current!, {
-      ...(places && { places }),
-      ...(trail && { trail }),
+      ...(placesJson && { places: JSON.parse(placesJson) }),
+      ...(trailJson && { trail: JSON.parse(trailJson) }),
       ...(title && { title }),
-      onChange: (o: boolean) => cbs.current.onOpenChange?.(o),
+      onChange: (o: boolean) => {
+        const want = cbs.current.open;
+        if (want === o) return;   // following the prop: the parent knows
+        cbs.current.onOpenChange?.(o);
+        // controlled, and the parent kept its value: back to it
+        if (want !== undefined) { clearTimeout(back); back = window.setTimeout(() => { if (live) sync(); }, 0); }
+      },
     }));
     engine.current = m.instance;
-    let live = true;
+    sync();   // (rebuilt while open: open again)
     m.instance.ready.then(() => { if (live) cbs.current.onReady?.(); });
-    return () => { live = false; m.dispose(); engine.current = null; };
-  }, [places, trail, title]);
+    return () => { live = false; clearTimeout(back); m.dispose(); engine.current = null; };
+  }, [placesJson, trailJson, title, sync]);
 
   // controlled: follow the prop
-  React.useEffect(() => {
-    const e = engine.current;
-    if (!e || open === undefined) return;
-    if (open) e.open(); else e.close();
-  }, [open]);
+  React.useEffect(() => { sync(); }, [open, sync]);
 
   React.useImperativeHandle(ref, () => ({
     open: () => engine.current?.open() ?? Promise.resolve(),

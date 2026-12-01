@@ -46,12 +46,14 @@ export function GooSlider({
   const onChange = React.useRef(onValueChange);
   React.useEffect(() => { onChange.current = onValueChange; });
   const start = value ?? defaultValue;
+  // the last value the slider itself reported: a parent catching up to it isn't a change from code
+  const reported = React.useRef<number | undefined>(undefined);
 
   React.useEffect(() => {
     ensureGooFilters();
     const e = new GooSliderEngine(
       { root: root.current!, track: track.current!, fill: fill.current!, knob: knob.current!, drop: drop.current!, num: num.current!, handle: handle.current! },
-      { min, max, value: start, onChange: (v: number) => onChange.current?.(v) },
+      { min, max, value: start, onChange: (v: number) => { reported.current = v; onChange.current?.(v); } },
     );
     engine.current = e;
     root.current!.setAttribute("data-ready", "");   // the engine draws from here on
@@ -62,7 +64,8 @@ export function GooSlider({
 
   React.useEffect(() => { engine.current?.setRange(min, max); }, [min, max]);
   React.useEffect(() => {
-    if (value !== undefined && engine.current && value !== engine.current.value) engine.current.set(value);
+    if (value === undefined || !engine.current || value === reported.current) return;
+    if (value !== engine.current.value) engine.current.set(value, { silent: true });
   }, [value]);
 
   return (

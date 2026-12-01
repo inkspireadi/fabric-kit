@@ -79,7 +79,7 @@ export function LineChart({ labels, series, format, axis, ticks = "days", readou
     e.set({ labels, series });
   }, [labels, series]);
 
-  return <div ref={el} className={cx("fui fui-chart ch-plot", className)} tabIndex={0} role="img" aria-label={title} {...props} />;
+  return <div ref={el} className={cx("fui fui-chart ch-plot", className)} tabIndex={0} role="figure" aria-label={title} {...props} />;
 }
 
 export type BarChartProps = PlotProps & {
@@ -119,7 +119,7 @@ export function BarChart({ labels, values, color = "#338ced", name = "Value", fo
     return () => m.dispose();
   }, [labels, values, color, name, title]);
 
-  return <div ref={el} className={cx("fui fui-chart ch-plot", className)} tabIndex={0} role="img" aria-label={title} {...props} />;
+  return <div ref={el} className={cx("fui fui-chart ch-plot", className)} tabIndex={0} role="figure" aria-label={title} {...props} />;
 }
 
 // ---------------------------------------------------------------- the card

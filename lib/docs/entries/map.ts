@@ -7,7 +7,10 @@ const entry: DocEntry = {
   description: "A cloth map of San Francisco. Hold it to fold it, drag the pin to a place.",
   files: ["components/fabricui/map.tsx", "components/fabricui/map.css", "lib/fabricui/map-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
-  usage: `import { FoldMap, type FoldMapHandle } from "@/components/fabricui/map";
+  usage: `"use client";
+
+import * as React from "react";
+import { FoldMap, type FoldMapHandle } from "@/components/fabricui/map";
 
 export function Walk() {
   const map = React.useRef<FoldMapHandle>(null);

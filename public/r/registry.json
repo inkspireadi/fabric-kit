@@ -141,6 +141,52 @@
       ]
     },
     {
+      "name": "goo-slide",
+      "type": "registry:lib",
+      "title": "goo-slide",
+      "description": "Fabric UI's shared goo-slide engine.",
+      "files": [
+        {
+          "path": "lib/fabricui/goo-slide.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/goo-slide.js"
+        }
+      ]
+    },
+    {
+      "name": "skeleton-engine",
+      "type": "registry:lib",
+      "title": "skeleton-engine",
+      "description": "Fabric UI's shared skeleton-engine engine.",
+      "registryDependencies": [
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "lib/fabricui/skeleton-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/skeleton-engine.js"
+        }
+      ]
+    },
+    {
+      "name": "avatar-engine",
+      "type": "registry:lib",
+      "title": "avatar-engine",
+      "description": "Fabric UI's shared avatar-engine engine.",
+      "registryDependencies": [
+        "http://localhost:3000/r/dither.json",
+        "http://localhost:3000/r/cloth-drop.json"
+      ],
+      "files": [
+        {
+          "path": "lib/fabricui/avatar-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/avatar-engine.js"
+        }
+      ]
+    },
+    {
       "name": "goo",
       "type": "registry:lib",
       "title": "goo",
@@ -195,6 +241,61 @@
           "path": "lib/fabricui/accordion-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/accordion-engine.js"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "People, small: initials or a weave made from their name.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/avatar.tsx"
+        },
+        {
+          "path": "components/fabricui/avatar.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/avatar.css"
+        },
+        {
+          "path": "lib/fabricui/avatar-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/avatar-engine.js"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Small labels for status, counts and tags.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/badge.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/badge.tsx"
+        },
+        {
+          "path": "components/fabricui/badge.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/badge.css"
+        },
+        {
+          "path": "lib/fabricui/badge-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/badge-engine.js"
         }
       ]
     },
@@ -277,6 +378,59 @@
       ]
     },
     {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Ink that fills from the centre.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/checkbox.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/checkbox.tsx"
+        },
+        {
+          "path": "components/fabricui/checkbox.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/checkbox.css"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Type to find an option, or several.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json",
+        "http://localhost:3000/r/badge.json",
+        "http://localhost:3000/r/checkbox.json",
+        "http://localhost:3000/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/combobox.tsx"
+        },
+        {
+          "path": "components/fabricui/combobox.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/combobox.css"
+        },
+        {
+          "path": "lib/fabricui/combobox-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/combobox-engine.js"
+        }
+      ]
+    },
+    {
       "name": "command",
       "type": "registry:ui",
       "title": "Command menu",
@@ -335,6 +489,43 @@
       ]
     },
     {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "Sort, search, select and page through records.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/goo-slide.json",
+        "http://localhost:3000/r/skeleton-engine.json",
+        "http://localhost:3000/r/avatar-engine.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/checkbox.json",
+        "http://localhost:3000/r/skeleton.json",
+        "http://localhost:3000/r/badge.json",
+        "http://localhost:3000/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/data-table.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/data-table.tsx"
+        },
+        {
+          "path": "components/fabricui/data-table.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/data-table.css"
+        },
+        {
+          "path": "lib/fabricui/data-table-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/data-table-engine.js"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:ui",
       "title": "Date picker",
@@ -385,6 +576,35 @@
       ]
     },
     {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "A sheet from the bottom edge you can drag, flick and snap.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/drawer.tsx"
+        },
+        {
+          "path": "components/fabricui/drawer.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/drawer.css"
+        },
+        {
+          "path": "lib/fabricui/drawer-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/drawer-engine.js"
+        }
+      ]
+    },
+    {
       "name": "dropdown",
       "type": "registry:ui",
       "title": "Dropdown menu",
@@ -411,6 +631,37 @@
           "path": "lib/fabricui/dropdown-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/dropdown-engine.js"
+        }
+      ]
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:ui",
+      "title": "Dropzone",
+      "description": "Drop files to upload. The drop area takes them like stretched fabric.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/dropzone.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/dropzone.tsx"
+        },
+        {
+          "path": "components/fabricui/dropzone.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/dropzone.css"
+        },
+        {
+          "path": "lib/fabricui/dropzone-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/dropzone-engine.js"
         }
       ]
     },
@@ -572,6 +823,86 @@
       ]
     },
     {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "A small task, hanging from its bar.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json",
+        "http://localhost:3000/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/popover.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/popover.tsx"
+        },
+        {
+          "path": "components/fabricui/popover.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/popover.css"
+        },
+        {
+          "path": "lib/fabricui/popover-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/popover-engine.js"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "How far along something is, with a dithered edge on the fill.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/progress.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/progress.tsx"
+        },
+        {
+          "path": "components/fabricui/progress.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/progress.css"
+        },
+        {
+          "path": "lib/fabricui/progress-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/progress-engine.js"
+        }
+      ]
+    },
+    {
+      "name": "radio",
+      "type": "registry:ui",
+      "title": "Radio group",
+      "description": "One choice from a few: a list, or cards.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/goo-slide.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/radio.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/radio.tsx"
+        },
+        {
+          "path": "components/fabricui/radio.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/radio.css"
+        }
+      ]
+    },
+    {
       "name": "secret-reveal",
       "type": "registry:ui",
       "title": "Secret Reveal",
@@ -624,6 +955,65 @@
           "path": "lib/fabricui/select-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/select-engine.js"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "A side panel pulled in like fabric.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json",
+        "http://localhost:3000/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/sheet.tsx"
+        },
+        {
+          "path": "components/fabricui/sheet.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/sheet.css"
+        },
+        {
+          "path": "lib/fabricui/sheet-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/sheet-engine.js"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Placeholders that shimmer with the library's dither, or ripple as fabric, while things load.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/skeleton.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/skeleton.tsx"
+        },
+        {
+          "path": "components/fabricui/skeleton.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/skeleton.css"
+        },
+        {
+          "path": "lib/fabricui/skeleton-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/skeleton-engine.js"
         }
       ]
     },
@@ -684,6 +1074,36 @@
       ]
     },
     {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Switch views with panels, or a value with one compact control.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/cloth-drop.json",
+        "http://localhost:3000/r/dither.json",
+        "http://localhost:3000/r/goo-slide.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/tabs.tsx"
+        },
+        {
+          "path": "components/fabricui/tabs.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/tabs.css"
+        },
+        {
+          "path": "lib/fabricui/tabs-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/tabs-engine.js"
+        }
+      ]
+    },
+    {
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
@@ -733,6 +1153,33 @@
           "path": "lib/fabricui/toast-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/toast-engine.js"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Instant labels; neighbours show without a wait.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/tooltip.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/tooltip.tsx"
+        },
+        {
+          "path": "components/fabricui/tooltip.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/tooltip.css"
+        },
+        {
+          "path": "lib/fabricui/tooltip-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/tooltip-engine.js"
         }
       ]
     }

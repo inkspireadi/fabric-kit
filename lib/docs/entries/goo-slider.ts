@@ -12,7 +12,11 @@ const entry: DocEntry = {
     "components/fabricui/goo-liquid.tsx", "components/fabricui/goo-liquid.css", "lib/fabricui/goo-liquid-engine.js",
   ],
   shared: ["lib/fabricui/goo.js", "lib/fabricui/mount.js"],
-  usage: `import { GooSlider } from "@/components/fabricui/goo-slider";
+  usage: `"use client";
+
+import * as React from "react";
+import { GooSlider } from "@/components/fabricui/goo-slider";
+import { GooRange } from "@/components/fabricui/goo-range";
 
 export function Volume() {
   const [value, setValue] = React.useState(64);
@@ -20,8 +24,10 @@ export function Volume() {
 }
 
 // the other three work the same way: GooRange (two knobs), GooSteps (snaps to stops), GooLiquid
-import { GooRange } from "@/components/fabricui/goo-range";
-<GooRange min={0} max={1000} step={10} defaultValue={[180, 640]} onValueChange={setRange} />`,
+export function Budget() {
+  const [range, setRange] = React.useState<[number, number]>([180, 640]);
+  return <GooRange min={0} max={1000} step={10} value={range} onValueChange={setRange} />;
+}`,
   props: [
     { name: "value", type: "number", description: "The value, if you control it." },
     { name: "defaultValue", type: "number", default: "50", description: "The starting value when you don't." },
