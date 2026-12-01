@@ -8,6 +8,7 @@ import { Preview } from "@/components/docs/preview";
 import { CodeBlock } from "@/components/docs/code-block";
 import { Tabs } from "@/components/docs/tabs";
 import { AddCommand } from "@/components/docs/install";
+import { ManualSteps } from "@/components/docs/manual-steps";
 
 export function generateStaticParams() {
   return docs.map(d => ({ slug: d.slug }));
@@ -30,7 +31,6 @@ export default async function DocPage({ params }: Props) {
   if (!doc) notFound();
   const Demo = demos[slug as keyof typeof demos];
   const sources = await Promise.all(doc.files.map(async f => ({ file: f, code: await read(f) })));
-  const shared = await Promise.all(doc.shared.map(async f => ({ file: f, code: await read(f) })));
 
   return (
     <article>
@@ -52,14 +52,8 @@ export default async function DocPage({ params }: Props) {
             <Link className="underline decoration-white/20 underline-offset-4 hover:decoration-white/60" href="/docs/installation">Installation</Link>.
           </p>
         </div>
-        <div className="flex flex-col gap-5">
-          <p className="doc-p m-0">
-            Make sure the Fabric UI theme is in your global CSS (see Installation), then copy the files under Code below into your project, at the same paths
-            {shared.length > 0 ? ", along with the shared engine it uses:" : "."}
-          </p>
-          {shared.map(s => (
-            <CodeBlock key={s.file} code={s.code} lang={lang(s.file)} title={s.file} collapseAt={14} />
-          ))}
+        <div className="pt-2">
+          <ManualSteps slug={slug} />
         </div>
       </Tabs>
 
@@ -70,7 +64,7 @@ export default async function DocPage({ params }: Props) {
         ))}
       </div>
 
-      <h2 className="doc-h2">Usage</h2>
+      <h2 className="doc-h2 scroll-mt-8" id="usage">Usage</h2>
       <CodeBlock code={doc.usage} lang="tsx" title="Usage" />
 
       <h2 className="doc-h2">Props</h2>
