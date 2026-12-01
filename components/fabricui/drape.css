@@ -1,0 +1,11 @@
+/*
+ * drape.css — Drape (drape-engine.js). The cloth is drawn on its canvas in the
+ * element's text colour; set `color` on it (or a parent) to tint it.
+ */
+.drape:where(.fui-drape, .fui-drape *) {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  color: var(--fabric-text);
+}
+.drape > canvas:where(.fui-drape, .fui-drape *) { display: block; }

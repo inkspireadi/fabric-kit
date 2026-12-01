@@ -49,35 +49,19 @@
    even when the tile is narrower than it (it spills evenly both sides, not to the right) */
 .bento-map .bento-zoom { padding: 24px 0; grid-template-columns: 100%; }
 .bento-map .demo-map { width: 600px; justify-self: center; }
-/* the menu hangs from near the top of its tall tile, with room to drop */
-.bento-dd .bento-zoom { place-items: start center; padding-top: 80px; }
-/* shown larger than on its page: bigger by its own sizes (the cloth measures the real layout), with room for the submenu */
-.bento-dd .frame__slot { width: 572px; height: 440px; }   /* the menu centred; the camera slides right to bring its submenu in */
-.bento-dd .dd { width: 324px; height: 46px; font-size: 15px; }   /* the text size on the menu itself: the cloth's picture of it inherits from here too */
-.bento-dd .dd__avatar { width: 26px; height: 26px; font-size: 13px; }
-.bento-dd .dd__item { height: 42px; padding: 0 12px; gap: 12px; }
-.bento-dd .dd__item .icon { width: 18px; height: 18px; }
-.bento-dd .dd__kbd { font-size: 13px; }
-.bento-dd .dd__sub { width: 240px; }
-/* in a narrower tile, a smaller menu, so the menu and its submenu always fit side by side */
-.bento-dd { container-type: inline-size; }
-@container (max-width: 640px) {
-  .bento-dd .frame__slot { width: 516px; }
-  .bento-dd .dd { width: 296px; font-size: 14px; }
-  .bento-dd .dd__item { height: 38px; }
-  .bento-dd .dd__sub { width: 214px; }
+/* the orbs: three in a row, spaced out across the wide tile */
+.bento-orbs { display: flex; gap: clamp(20px, 6cqw, 56px); justify-content: center; }
+.bento-orbs-tile, .bento-scrub { container-type: inline-size; }
+/* the scrubber's rail across the tile, with room above it for the card */
+.bento-scrub .demo-scrub--h { width: min(600px, calc(100cqw - 48px)); height: 280px; padding-bottom: 24px; }
+.bento-scrub .demo-scrub { position: relative; }
+/* the cursor that plays it: its tip at the point (the icon's tip sits 3px in) */
+.bento-cursor {
+  position: absolute; left: -4px; top: -4px; width: 22px; height: 22px; z-index: 3; pointer-events: none;
+  fill: var(--fabric-text); stroke: var(--fabric-page); stroke-width: 1.5; stroke-linejoin: round;
+  opacity: 0; transition: opacity 400ms ease;
 }
-@container (max-width: 568px) {
-  .bento-dd .frame__slot { width: 466px; }
-  .bento-dd .dd { width: 260px; height: 40px; font-size: 13.5px; }
-  .bento-dd .dd__item { height: 34px; padding: 0 10px; gap: 10px; }
-  .bento-dd .dd__item .icon { width: 16px; height: 16px; }
-  .bento-dd .dd__sub { width: 200px; }
-}
-/* too narrow for a submenu beside it (a phone): just the menu, centred (its submenu isn't opened here) */
-@container (max-width: 500px) {
-  .bento-dd .frame__slot { width: 260px; }
-}
+.bento-cursor[data-on] { opacity: 1; }
 
 /* testimonials: a bento of small quote tiles in five columns drifting up and down, faded top and bottom */
 .love-wall {
@@ -170,10 +154,9 @@
   [data-reveal="tile"]:not([data-in]) .bento-cap { transform: translateY(14px); opacity: 0; }
 }
 .bento-cap { transition: opacity 800ms cubic-bezier(0.22, 1, 0.36, 1), transform 900ms cubic-bezier(0.22, 1, 0.36, 1); transition-delay: calc(var(--d, 0ms) + 150ms); }
-.bento-grid > :nth-child(2), .bento-grid > :nth-child(6) { --d: 90ms; }
-.bento-grid > :nth-child(3), .bento-grid > :nth-child(7) { --d: 180ms; }
-.bento-grid > :nth-child(4), .bento-grid > :nth-child(8) { --d: 270ms; }
-.bento-grid > :nth-child(10) { --d: 90ms; }
+.bento-grid > :nth-child(2), .bento-grid > :nth-child(6), .bento-grid > :nth-child(8), .bento-grid > :nth-child(11) { --d: 90ms; }
+.bento-grid > :nth-child(3), .bento-grid > :nth-child(9) { --d: 180ms; }
+.bento-grid > :nth-child(4) { --d: 270ms; }
 @media (prefers-reduced-motion: reduce) {
   [data-reveal], .rv-w, .bento-cap { transition: none; }
 }

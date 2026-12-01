@@ -36,4 +36,7 @@ export const demos = {
   "toast": dynamic(() => import("./toast-demo")),
   "tooltip": dynamic(() => import("./tooltip-demo")),
   "scrubber": dynamic(() => import("./scrubber-demo")),
+  "moon": dynamic(() => import("./moon-demo")),
+  "ripple": dynamic(() => import("./ripple-demo")),
+  "drape": dynamic(() => import("./drape-demo")),
 } as const;

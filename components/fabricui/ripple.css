@@ -1,0 +1,11 @@
+/*
+ * ripple.css — Ripple (ripple-engine.js). The ball is drawn on its canvas in the
+ * element's text colour; set `color` on it (or a parent) to tint it.
+ */
+.ripple:where(.fui-ripple, .fui-ripple *) {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  color: var(--fabric-text);
+}
+.ripple > canvas:where(.fui-ripple, .fui-ripple *) { display: block; }

@@ -39,7 +39,7 @@ const CHAPTERS: [string, [string, string][]][] = [
   ["20:10 · Shipping", [["20:45", "Source in your repo"], ["21:20", "One command"], ["21:55", "Theme variables"]]],
   ["22:30 · Questions", [["23:10", "Does it work on phones?"], ["23:55", "Can I change the springs?"], ["24:40", "What's next"]]],
 ];
-const TALK: ScrubberItem[] = CHAPTERS.flatMap(([chapter, moments], c) => [
+export const TALK: ScrubberItem[] = CHAPTERS.flatMap(([chapter, moments], c) => [
   { id: "c" + c, title: chapter, detail: `Chapter ${c + 1} of ${CHAPTERS.length}`, weight: 2 as const },
   ...moments.map(([t, what], m) => ({ id: `c${c}m${m}`, title: `${t} · ${what}`, detail: chapter.split(" · ")[1] })),
 ]);

@@ -1,0 +1,11 @@
+/*
+ * moon.css — Moon (moon-engine.js). The moon is drawn on its canvas in the
+ * element's text colour; set `color` on it (or a parent) to tint it.
+ */
+.moon:where(.fui-moon, .fui-moon *) {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  color: var(--fabric-text);
+}
+.moon > canvas:where(.fui-moon, .fui-moon *) { display: block; }

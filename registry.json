@@ -576,6 +576,33 @@
       ]
     },
     {
+      "name": "drape",
+      "type": "registry:ui",
+      "title": "Drape",
+      "description": "An orb for an assistant's states: a cloth of 1-bit dots wrapped over an unseen ball; it lifts and settles while it thinks.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/drape.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/drape.tsx"
+        },
+        {
+          "path": "components/fabricui/drape.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/drape.css"
+        },
+        {
+          "path": "lib/fabricui/drape-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/drape-engine.js"
+        }
+      ]
+    },
+    {
       "name": "drawer",
       "type": "registry:ui",
       "title": "Drawer",
@@ -823,6 +850,33 @@
       ]
     },
     {
+      "name": "moon",
+      "type": "registry:ui",
+      "title": "Moon",
+      "description": "An orb for an assistant's states: a small moon in 1-bit dots; an eclipse slides across it while it thinks.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/moon.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/moon.tsx"
+        },
+        {
+          "path": "components/fabricui/moon.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/moon.css"
+        },
+        {
+          "path": "lib/fabricui/moon-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/moon-engine.js"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:ui",
       "title": "Popover",
@@ -899,6 +953,33 @@
           "path": "components/fabricui/radio.css",
           "type": "registry:ui",
           "target": "components/fabricui/radio.css"
+        }
+      ]
+    },
+    {
+      "name": "ripple",
+      "type": "registry:ui",
+      "title": "Ripple",
+      "description": "An orb for an assistant's states: a ball of 1-bit dots whose surface moves like cloth; creases chase across it while it thinks.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/ripple.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/ripple.tsx"
+        },
+        {
+          "path": "components/fabricui/ripple.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/ripple.css"
+        },
+        {
+          "path": "lib/fabricui/ripple-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/ripple-engine.js"
         }
       ]
     },

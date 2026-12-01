@@ -12,15 +12,18 @@ import { BadgeCount } from "@/components/fabricui/badge";
 import { FoldMap, type FoldMapHandle } from "@/components/fabricui/map";
 import { ClothDrop } from "@/lib/fabricui/cloth-drop";
 import { Dropzone, type DropzoneHandle } from "@/components/fabricui/dropzone";
-import { DropdownMenu } from "@/components/fabricui/dropdown";
+import { Scrubber } from "@/components/fabricui/scrubber";
+import { Moon } from "@/components/fabricui/moon";
+import { Ripple } from "@/components/fabricui/ripple";
+import { Drape } from "@/components/fabricui/drape";
 import { Field, FieldLabel, FieldHint } from "@/components/fabricui/input";
 import { Textarea } from "@/components/fabricui/textarea";
 import { FILES } from "@/demos/hold-to-delete-demo";
 import { MB, fakeUpload, CLIP, Svg } from "@/demos/dropzone-demo";
-import { ITEMS } from "@/demos/dropdown-demo";
+import { TALK } from "@/demos/scrubber-demo";
 import "@/demos/map-demo.css";
 import "@/demos/dropzone-demo.css";
-import "@/demos/dropdown-demo.css";
+import "@/demos/scrubber-demo.css";
 import "@/demos/textarea-demo.css";
 import "./landing.css";
 
@@ -374,71 +377,83 @@ function Counts() {
   );
 }
 
+/** The three orbs side by side, all thinking: Moon's eclipse, Ripple's creases, Drape lifting and settling. */
+const ORBS = [{ name: "Moon", Orb: Moon }, { name: "Ripple", Orb: Ripple }, { name: "Drape", Orb: Drape }];
+function Orbs() {
+  return (
+    <Tile title="Orbs" meta="An assistant thinking, in 1-bit dots" className={`${WIDE} bento-orbs-tile`}>
+      <div className="bento-orbs">
+        {ORBS.map(({ name, Orb }) => (
+          <div key={name} className="flex flex-col items-center gap-3">
+            <Orb state="thinking" size={112} />
+            <span className="text-[13px] text-[var(--fabric-text-dim)]">{name}</span>
+          </div>
+        ))}
+      </div>
+    </Tile>
+  );
+}
+
 /**
- * The workspace menu from the Dropdown page, given room for its submenu: it
- * drops open as cloth (the camera on its hem as it falls), the highlight
- * walks down the items (the menu's own keys), Share opens its submenu, the
- * camera leans in on that, and it all folds away.
+ * The talk timeline from the Scrubber page, run by a cursor: it drifts in from
+ * below, onto the rail (the ticks swell under it, the chapter's card drops in
+ * as cloth and slides along with it), glides between a few moments, resting
+ * on each, and drifts away. The rail is driven by its own pointer events,
+ * frame by frame along the cursor's path; no camera, so the cloth always
+ * measures true.
  */
-function Menu() {
+const STOPS = [0.14, 0.38, 0.6, 0.84];
+const CURSOR = "M9.80282 4.62973L15.8364 6.99069C19.3164 8.35243 21.0564 9.03329 20.9987 10.1133C20.941 11.1934 19.1251 11.6886 15.4933 12.6791C14.412 12.974 13.8713 13.1215 13.4964 13.4963C13.1215 13.8712 12.9741 14.4119 12.6791 15.4933C11.6887 19.125 11.1934 20.9409 10.1134 20.9986C9.03335 21.0563 8.35249 19.3163 6.99075 15.8363L4.62979 9.80276C3.20411 6.15934 2.49127 4.33764 3.41448 3.41442C4.3377 2.49121 6.15941 3.20405 9.80282 4.62973Z";
+const ease = (e: number) => (e < 0.5 ? 4 * e * e * e : 1 - (-2 * e + 2) ** 3 / 2);
+function Scrub() {
   const el = React.useRef<HTMLElement>(null);
-  usePlay(el, async ({ wait, zoom, q, undo }) => {
-    const trigger = q(".dd__trigger"), menu = q(".dd__menu");
-    if (!trigger || !menu) return wait(500);
-    const shut = () => { if (trigger.getAttribute("aria-expanded") === "true") trigger.click(); };
-    shut();                                        // starting over (after a resize, say): closed first
-    undo(shut);
-    await wait(1000);
-    const key = (target: Element | null, k: string) => target?.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
-    // it drops open (at rest: the cloth measures the menu as it starts); a beat later the camera is close on the hem as it falls
-    const t0 = trigger.getBoundingClientRect();
-    trigger.click();
-    await wait(120);
-    zoom({ x: t0.left + t0.width / 2, y: t0.top + 330 }, 1.6);
-    await wait(1600);
-    zoom(null);
-    await wait(1300);
-    for (let i = 0; i < 3; i++) { key(menu, "ArrowDown"); await wait(520); }   // Settings, Invite members, Share
-    // Share's submenu: if the tile has room for it beside the menu (on a phone it hasn't), the camera first
-    // slides right so the pair is centred (a slide, not a zoom: the cloth still measures true), then the
-    // submenu drops out
-    const dd = q(".dd"), subBox = q(".dd__sub"), stageBox = q(".bento-stage")?.getBoundingClientRect();
-    const roomy = !!dd && !!subBox && !!stageBox && dd.offsetWidth + 6 + subBox.offsetWidth <= stageBox.width - 24;
-    const pair = () => { const d = dd!.getBoundingClientRect(); return { x: d.left + (d.width + 6 + subBox!.offsetWidth) / 2, y: stageBox!.top + stageBox!.height / 2 }; };
-    if (roomy) {
-      zoom(pair(), 1);
-      await wait(1300);
-      key(menu, "ArrowRight");
-      await wait(1000);
-      // settled: the camera leans in on the submenu while the highlight walks it, never closer than keeps it in frame
-      const b = subBox!.getBoundingClientRect();
-      zoom({ x: b.left + b.width / 2, y: b.top + b.height / 2 }, Math.min(1.35, (stageBox!.width - 48) / b.width, (stageBox!.height - 48) / b.height));
-      await wait(900);
-      const sub = q(".dd__sub .dd__menu");
-      for (let i = 0; i < 2; i++) { key(sub, "ArrowDown"); await wait(560); }
-      await wait(500);
-      zoom(pair(), 1);                                                          // back out to the pair
-      await wait(1300);
-      key(sub, "ArrowLeft");                                                    // the submenu folds away
-      await wait(700);
-      zoom(null);                                                               // and the camera slides back to the menu
-      await wait(1300);
-    } else { await wait(1200); }
-    shut();
+  usePlay(el, async ({ wait, q, undo }) => {
+    const box = q(".demo-scrub"), rail = q(".scrub__rail"), cur = q(".bento-cursor");
+    if (!box || !rail || !cur) return wait(500);
+    const b = box.getBoundingClientRect(), r = rail.getBoundingClientRect();
+    const railX = (f: number) => r.left - b.left + r.width * f, railY = r.top - b.top + r.height * 0.62;
+    let x = b.width * 0.62, y = b.height + 30, on = false;
+    const place = () => {
+      cur.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      // on the rail (or just come off it): the rail hears it as a pointer
+      const over = y >= r.top - b.top - 6 && y <= r.bottom - b.top + 6;
+      const ev = (type: string, bubbles = true) => rail.dispatchEvent(new PointerEvent(type, { clientX: b.left + x, clientY: b.top + y, pointerType: "mouse", bubbles }));
+      if (over && !on) { on = true; ev("pointerenter", false); }
+      if (over) ev("pointermove");
+      else if (on) { on = false; ev("pointerleave", false); }
+    };
+    const leave = () => { if (on) { on = false; rail.dispatchEvent(new PointerEvent("pointerleave", { pointerType: "mouse" })); } cur.removeAttribute("data-on"); };
+    undo(leave);
+    // a glide from where it is to (tx, ty), eased at both ends, a frame at a time
+    const glide = async (tx: number, ty: number, ms: number) => {
+      const fx = x, fy = y, t0 = performance.now();
+      for (;;) {
+        const e = Math.min(1, (performance.now() - t0) / ms), k = ease(e);
+        x = fx + (tx - fx) * k; y = fy + (ty - fy) * k;
+        place();
+        if (e >= 1) return;
+        await wait(16);
+      }
+    };
+    place();
+    await wait(700);
+    cur.setAttribute("data-on", "");
     await wait(300);
-    letGo(el.current);
-    await wait(1600);
+    await glide(railX(STOPS[0]), railY, 1700);           // in from below, onto the rail
+    await wait(1400);
+    for (const f of STOPS.slice(1)) {                    // along it, resting on each moment
+      await glide(railX(f), railY, 1500);
+      await wait(1400);
+    }
+    await glide(x + 40, b.height + 30, 1500);            // and away
+    leave();
+    await wait(1800);
   });
   return (
-    <Tile ref={el} title="Dropdown menu" meta="Drops open as cloth, submenus and all" className={`${WIDE} ${TALL} bento-dd`}>
-      <div className="demo-dropdown frame__slot">
-        <DropdownMenu
-          id="bento-workspace"
-          label="Acme Studio"
-          subLabel="Share"
-          items={ITEMS}
-          trigger={<><span className="dd__avatar">A</span><span>Acme Studio</span></>}
-        />
+    <Tile ref={el} title="Scrubber" meta="Run along the rail; each moment's card follows as cloth" className={`${WIDE} bento-scrub`}>
+      <div className="demo-scrub demo-scrub--h">
+        <Scrubber items={TALK} value={0} orientation="horizontal" label="Jump to a chapter" />
+        <svg className="bento-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d={CURSOR} /></svg>
       </div>
     </Tile>
   );
@@ -572,14 +587,15 @@ export function Bento() {
   }, []);
   return (
     <section aria-label="Components" className="mx-auto max-w-[1400px] px-6 pb-28 pt-16">
-      {/* 4 across: Map (2×2) | Goo Slider (2) / Goo Liquid · Badge; Menu (2×2) | Textarea (2) / Avatar · Progress; Hold to delete (2) | Dropzone (2) */}
+      {/* 4 across: Map (2×2) | Goo Slider (2) / Goo Liquid · Badge; Orbs (2) | Textarea (2) / Scrubber (2) | Avatar · Progress; Hold to delete (2) | Dropzone (2) */}
       <div className="bento-grid grid auto-rows-[380px] grid-cols-4 gap-3 max-lg:grid-cols-2 max-md:grid-cols-1">
         <Map />
         <Goo />
         <Liquid />
         <Counts />
-        <Menu />
+        <Orbs />
         <Comment />
+        <Scrub />
         <Speakers />
         <Ring />
         <Files />
