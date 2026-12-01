@@ -25,7 +25,7 @@
   -webkit-tap-highlight-color: transparent;
   transition: background-color 150ms ease-out, color 150ms ease-out, transform 150ms var(--fabric-ease-out);
 }
-.fui-btn svg { width: 14px; height: 14px; flex: none; }
+.fui-btn svg { width: 14px; height: 14px; flex: none; color: inherit; }   /* an icon takes the button's colour (the original's .btn .icon) */
 .fui-btn:active { transform: scale(0.97); }
 .fui-btn:focus-visible { outline: var(--fabric-focus); outline-offset: 2px; }
 .fui-btn:disabled { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
