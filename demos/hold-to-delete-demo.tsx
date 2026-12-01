@@ -6,7 +6,7 @@ import { Slides } from "@/components/docs/slides";
 import "./hold-to-delete-demo.css";
 
 // the same files as the original Hold to delete page
-const FILES = [
+export const FILES = [
   {
     name: "Q4 report.pdf",
     meta: "2.4 MB · Edited 2h ago",

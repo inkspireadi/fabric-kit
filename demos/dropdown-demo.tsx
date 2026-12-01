@@ -17,7 +17,7 @@ const I = {
   hash: `<path d="M14 21L18 3" /><path d="M6 21L10 3" /><path d="M5 8H21" /><path d="M3 16H19" />`,
 };
 
-const ITEMS = [
+export const ITEMS = [
   { id: "settings", text: "Settings", icon: I.settings, kbd: "⌘ ," },
   { id: "invite", text: "Invite members", icon: I.invite, kbd: "⌘ I" },
   { id: "share", text: "Share", icon: I.share, items: [

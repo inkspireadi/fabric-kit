@@ -7,7 +7,7 @@ import { UploadList } from "@/lib/fabricui/dropzone-engine";
 import { Slides, Variant } from "@/components/docs/slides";
 import "./dropzone-demo.css";
 
-const MB = 2 ** 20;
+export const MB = 2 ** 20;
 const ICONS = UploadList.ICONS as Record<string, string>;
 
 /**
@@ -15,7 +15,7 @@ const ICONS = UploadList.ICONS as Record<string, string>;
  * chunks, faster for small files. A file marked failOnce fails part way
  * the first time, so Retry has something to do.
  */
-const fakeUpload: UploadFn = (file, { onProgress, signal }) => {
+export const fakeUpload: UploadFn = (file, { onProgress, signal }) => {
   const f = file as DropFile & { failOnce?: boolean };
   return new Promise((resolve, reject) => {
     let p = 0;
@@ -57,8 +57,8 @@ function Samples({ zone, files }: { zone: React.RefObject<DropzoneHandle | null>
 }
 
 const CLOUD = ["M17.4776 9.01106C17.485 9.01102 17.4925 9.01101 17.5 9.01101C19.9853 9.01101 22 11.0294 22 13.5193C22 15.8398 20.25 17.7508 18 18M17.4776 9.01106C17.4924 8.84606 17.5 8.67896 17.5 8.51009C17.5 5.46695 15.0376 3 12 3C9.12324 3 6.76233 5.21267 6.52042 8.03192M17.4776 9.01106C17.3753 10.1476 16.9286 11.1846 16.2428 12.0165M6.52042 8.03192C3.98398 8.27373 2 10.4139 2 13.0183C2 15.4417 3.71776 17.4632 6 17.9273M6.52042 8.03192C6.67826 8.01687 6.83823 8.00917 7 8.00917C8.12582 8.00917 9.16474 8.38194 10.0005 9.01101", "M12 13L12 21M12 13C11.2998 13 9.99153 14.9943 9.5 15.5M12 13C12.7002 13 14.0085 14.9943 14.5 15.5"];
-const CLIP = ["M9.5 8V14.5C9.5 15.8807 10.6193 17 12 17C13.3807 17 14.5 15.8807 14.5 14.5V6.5C14.5 4.01472 12.4853 2 10 2C7.51472 2 5.5 4.01472 5.5 6.5V15.5C5.5 19.0899 8.41015 22 12 22C15.5899 22 18.5 19.0899 18.5 15.5V6"];
-const Svg = ({ d }: { d: string[] }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">{d.map(p => <path key={p} d={p} />)}</svg>;
+export const CLIP = ["M9.5 8V14.5C9.5 15.8807 10.6193 17 12 17C13.3807 17 14.5 15.8807 14.5 14.5V6.5C14.5 4.01472 12.4853 2 10 2C7.51472 2 5.5 4.01472 5.5 6.5V15.5C5.5 19.0899 8.41015 22 12 22C15.5899 22 18.5 19.0899 18.5 15.5V6"];
+export const Svg = ({ d }: { d: string[] }) => <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">{d.map(p => <path key={p} d={p} />)}</svg>;
 
 const FILES: Sample[] = [
   { kind: "image", name: "Moodboard.png", mb: 3.2, label: "3.2 MB" },
