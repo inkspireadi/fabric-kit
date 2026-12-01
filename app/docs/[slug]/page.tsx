@@ -60,7 +60,7 @@ export default async function DocPage({ params }: Props) {
       <h2 className="doc-h2">Code</h2>
       <div className="flex flex-col gap-4">
         {sources.map(s => (
-          <CodeBlock key={s.file} code={s.code} lang={lang(s.file)} title={s.file} collapseAt={14} />
+          <CodeBlock key={s.file} code={s.code} lang={lang(s.file)} title={s.file} collapseAt={14} file={s.file} />
         ))}
       </div>
 

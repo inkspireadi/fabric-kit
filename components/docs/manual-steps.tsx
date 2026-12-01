@@ -28,7 +28,7 @@ function StepItem({ n, last, step }: { n: number; last: boolean; step: Step }) {
         {(step.files?.length || step.extra) && (
           <div className="mt-4 flex flex-col gap-3">
             {step.extra}
-            {step.files?.map(f => <CodeBlock key={f.file} code={f.code} lang={lang(f.file)} title={f.file} collapseAt={14} />)}
+            {step.files?.map(f => <CodeBlock key={f.file} code={f.code} lang={lang(f.file)} title={f.file} collapseAt={14} file={f.file} />)}
           </div>
         )}
       </div>

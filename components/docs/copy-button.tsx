@@ -2,13 +2,30 @@
 
 import * as React from "react";
 
-export function CopyButton({ text, className = "" }: { text: string; className?: string }) {
+/**
+ * Copies `text`, or, for a long file that was sent folded, the whole file from
+ * `src` (fetched as it's copied: handed to the clipboard as a promise, so it
+ * still counts as the click that asked for it, in Safari too).
+ */
+export function CopyButton({ text, src, className = "" }: { text?: string; src?: string; className?: string }) {
   const [done, setDone] = React.useState(false);
+  const copy = async () => {
+    try {
+      if (text !== undefined) await navigator.clipboard?.writeText(text);
+      else if (src) {
+        const blob = fetch(src).then(r => r.json()).then((d: { code: string }) => new Blob([d.code], { type: "text/plain" }));
+        if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+        else await navigator.clipboard?.writeText(await (await blob).text());
+      }
+      setDone(true);
+      setTimeout(() => setDone(false), 1400);
+    } catch { /* the clipboard said no: leave the icon as it was */ }
+  };
   return (
     <button
       type="button"
       aria-label={done ? "Copied" : "Copy"}
-      onClick={() => { navigator.clipboard?.writeText(text); setDone(true); setTimeout(() => setDone(false), 1400); }}
+      onClick={copy}
       className={`grid size-7 place-items-center rounded-[calc(28px*var(--fabric-roundness))] text-[var(--fabric-icon)] transition-colors hover:bg-[var(--fabric-raised)] hover:text-[var(--fabric-text)] focus-visible:outline-[var(--fabric-focus)] ${className}`}
     >
       <svg viewBox="0 0 24 24" className="size-[15px]" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
