@@ -29,6 +29,19 @@ export default function Installation() {
       <p className="doc-p mb-5">Each component page has its command. For example:</p>
       <AddCommand target={`${SITE_URL}/r/goo-slider.json`} />
 
+      <h2 className="doc-h2">Light and dark</h2>
+      <p className="doc-p mb-5">
+        Components are dark by default. For light, put <span className="inline-code">data-theme=&quot;light&quot;</span> on{" "}
+        <span className="inline-code">&lt;html&gt;</span>, or on any element: everything inside it follows, and{" "}
+        <span className="inline-code">data-theme=&quot;dark&quot;</span> turns a part back. Switch it whenever you like; the
+        components redraw in the new colours, the canvas effects included.
+      </p>
+      <CodeBlock code={`<html data-theme="light">`} lang="tsx" title="app/layout.tsx" />
+      <p className="doc-p mb-5 mt-5">
+        Using <span className="inline-code">next-themes</span>? Have it set the attribute (not a class), with dark first:
+      </p>
+      <CodeBlock code={`<ThemeProvider attribute="data-theme" defaultTheme="dark" themes={["dark", "light"]}>\n  {children}\n</ThemeProvider>`} lang="tsx" title="app/layout.tsx" />
+
       <h2 className="doc-h2">Optional: the @fabricui name</h2>
       <p className="doc-p mb-5">
         Add the registry to your <span className="inline-code">components.json</span> and you can install by name, like{" "}

@@ -53,8 +53,8 @@ export function Avatar(allProps: AvatarProps) {
   // the weave is drawn in the theme's colours: redraw it when the page's theme changes
   React.useEffect(() => {
     if (!weave) return;
-    const mo = new MutationObserver(() => { if (el.current) drawWeave(el.current); });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const mo = new MutationObserver(recs => { if (el.current && recs.some(r => r.target.contains(el.current))) drawWeave(el.current); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"], subtree: true });
     return () => mo.disconnect();
   }, [weave]);
 

@@ -902,7 +902,7 @@
       "name": "map",
       "type": "registry:ui",
       "title": "Map",
-      "description": "A cloth map of San Francisco. Hold it to fold it, drag the pin to a place.",
+      "description": "A cloth map of San Francisco. Hold it to fold it, drag the pin to a place. It stays dark in either theme, like a printed map.",
       "registryDependencies": [
         "http://localhost:3000/r/theme.json",
         "http://localhost:3000/r/mount.json",
