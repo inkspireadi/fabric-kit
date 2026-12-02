@@ -100,9 +100,12 @@
 .badge__remove:focus-visible:where(.fui-badge, .fui-badge *) { outline: var(--fabric-focus); outline-offset: 1px; }
 
 @media (hover: hover) and (pointer: fine) {
-  .badge__remove:hover:where(.fui-badge, .fui-badge *) { background: rgb(255 255 255 / 0.08); color: var(--fabric-text); }
+  .badge__remove:hover:where(.fui-badge, .fui-badge *) { background: rgb(var(--fabric-text-rgb) / 0.08); color: var(--fabric-text); }
 }
 @media (prefers-reduced-motion: reduce) {
   .badge--busy:where(.fui-badge, .fui-badge *)::before { animation: none; }
   .badge-count:where(.fui-badge, .fui-badge *), .badge-count > span:where(.fui-badge, .fui-badge *) { transition-duration: 0ms !important; }
 }
+
+/* light: an outline badge has the standard 1px border */
+[data-theme="light"] .badge--outline:where(.fui-badge, .fui-badge *) { box-shadow: var(--fabric-edge); }

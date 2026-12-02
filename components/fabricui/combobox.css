@@ -63,6 +63,29 @@
   animation: fui-cb-chip-in 320ms var(--fabric-ease-spring);
 }
 .cb__chip[data-leaving]:where(.fui-combobox, .fui-combobox *) { animation: fui-cb-chip-out 140ms ease-in forwards; }
+/* with chips in it, the field pads evenly all round (a chip sits 6px from every edge, 6px from the next) */
+.cb__field:has(.cb__chip):where(.fui-combobox, .fui-combobox *) { padding: 6px 36px 6px 6px; gap: 6px; }
+/* the chevron stays put at the first row's end, so it never pushes the typing onto a row of its own */
+.cb__field:has(.cb__chip) .cb__toggle:where(.fui-combobox, .fui-combobox *) { position: absolute; top: 6px; right: 8px; }
+/* the typing area is a chip's height (rows stay evenly spaced); not in use, it takes no room of its own */
+.cb__field:has(.cb__chip) .cb__input:where(.fui-combobox, .fui-combobox *) { height: 24px; line-height: 24px; min-width: 48px; padding-left: 4px; }
+.cb__field:has(.cb__chip):not(:focus-within) .cb__input:where(.fui-combobox, .fui-combobox *) { min-width: 0; }
+/* a tag with a colour wears it (the Mono label look): dark, a near-black tint of it with
+   the colour as text and a half-strength 1px edge; light, a pale tint with the text a
+   shade deeper, no edge. Give it any colour (Tailwind's 500s work well). */
+.cb__chip[style*="--dot"]:where(.fui-combobox, .fui-combobox *) {
+  background: color-mix(in srgb, var(--dot) 10%, var(--fabric-surface));
+  color: var(--dot);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dot) 50%, transparent);
+}
+[data-theme="light"] .cb__chip[style*="--dot"]:where(.fui-combobox, .fui-combobox *) {
+  background: color-mix(in srgb, var(--dot) 13%, #ffffff);
+  color: color-mix(in srgb, var(--dot) 85%, #000000);
+  box-shadow: none;
+}
+.cb__chip[style*="--dot"] .badge__remove:where(.fui-combobox, .fui-combobox *) { color: inherit; opacity: 0.65; }
+/* light: a chosen tag reads in full colour, not the badge's muted grey */
+[data-theme="light"] .cb__chip:where(.fui-combobox, .fui-combobox *) { color: var(--fabric-text); }
 @keyframes fui-cb-chip-in { from { opacity: 0; transform: scale(0.7); } }
 @keyframes fui-cb-chip-out { to { opacity: 0; transform: scale(0.8); } }
 
@@ -74,6 +97,7 @@
   padding-top: 15px;
   background: var(--fabric-panel);
   border-radius: 0 0 var(--fabric-radius) var(--fabric-radius);
+  box-shadow: var(--fabric-panel-edge);   /* light: the 1px border; dark: none */
   overflow: hidden;
   visibility: hidden;
 }
@@ -103,10 +127,9 @@
 .cb__option:active:where(.fui-combobox, .fui-combobox *) { background: var(--fabric-raised-hi); }
 .cb__label:where(.fui-combobox, .fui-combobox *) { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cb__meta:where(.fui-combobox, .fui-combobox *) { flex: none; font-size: 12px; color: var(--fabric-text-dim); }
-.cb__check:where(.fui-combobox, .fui-combobox *) { width: 15px; height: 15px; flex: none; color: var(--fabric-text); opacity: 0; }
-.cb__check path:where(.fui-combobox, .fui-combobox *) { stroke-width: 2; }
 .cb__option[aria-selected="true"]:where(.fui-combobox, .fui-combobox *) { color: var(--fabric-text); }
-.cb__option[aria-selected="true"] .cb__check:where(.fui-combobox, .fui-combobox *) { opacity: 1; }
+/* the choice reads in full colour, its note too (no tick: like Select) */
+.cb__option[aria-selected="true"] .cb__meta:where(.fui-combobox, .fui-combobox *) { color: var(--fabric-text); }
 .cb__option .gc:where(.fui-combobox, .fui-combobox *) { pointer-events: none; }
 .cb__option > .icon:where(.fui-combobox, .fui-combobox *) { width: 16px; height: 16px; color: inherit; }
 /* the letters you typed, lit */

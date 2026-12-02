@@ -65,7 +65,7 @@
   bottom: 4px;
   left: 0;
   border-radius: 11px;
-  background: var(--fabric-raised);
+  background: var(--fabric-selected);
 }
 /* moved by goo-slide.js: it stretches toward the new tab like a drop, then settles */
 .tab:where(.fui-tabs, .fui-tabs *) {
@@ -80,7 +80,7 @@
   cursor: pointer;
   transition: color 200ms ease-out;
 }
-.tab[aria-selected="true"]:where(.fui-tabs, .fui-tabs *) { color: var(--fabric-text); }
+.tab[aria-selected="true"]:where(.fui-tabs, .fui-tabs *) { color: var(--fabric-on-selected); }
 .tab:focus-visible:where(.fui-tabs, .fui-tabs *) { box-shadow: var(--fabric-ring); }
 
 /* ---------- Panels: stacked in one cell, so the card is as tall as the tallest ---------- */
@@ -90,7 +90,7 @@
   position: relative;
   z-index: 1;
   flex: 1;
-  background: var(--fabric-panel);
+  background: var(--fabric-card);
   border-radius: var(--fabric-radius);
   box-shadow: var(--fabric-edge);
   overflow: hidden;
@@ -108,7 +108,7 @@
 .panel__foot:where(.fui-tabs, .fui-tabs *) { margin-top: auto; padding-top: 20px; display: flex; justify-content: flex-end; }
 
 .setting:where(.fui-tabs, .fui-tabs *) { min-height: 59px; display: flex; align-items: center; gap: 12px; }
-.setting + .setting:where(.fui-tabs, .fui-tabs *) { border-top: 1px solid rgb(255 255 255 / 0.06); }
+.setting + .setting:where(.fui-tabs, .fui-tabs *) { border-top: 1px solid var(--fabric-hairline); }
 .setting__text:where(.fui-tabs, .fui-tabs *) { flex: 1; }
 .setting__name:where(.fui-tabs, .fui-tabs *) { font-size: 13.5px; color: var(--fabric-text); line-height: 18px; }
 .setting__hint:where(.fui-tabs, .fui-tabs *) { margin-top: 2px; font-size: 12.5px; color: var(--fabric-text-dim); line-height: 16px; }
@@ -119,4 +119,16 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .tab:where(.fui-tabs, .fui-tabs *), .segmented__option:where(.fui-tabs, .fui-tabs *), .seg-note:where(.fui-tabs, .fui-tabs *), .track:where(.fui-tabs, .fui-tabs *), .dot:where(.fui-tabs, .fui-tabs *)::before { transition-duration: 0ms !important; }
+}
+/* light: the tab labels invert against what's under them (dark on the bar, light on the black
+   highlight), so none vanishes while the highlight slides under it */
+[data-theme="light"] .tab:where(.fui-tabs, .fui-tabs *) { color: #fff; mix-blend-mode: difference; opacity: 0.55; transition: opacity 200ms ease-out; }
+[data-theme="light"] .tab[aria-selected="true"]:where(.fui-tabs, .fui-tabs *) { color: #fff; opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="light"] .tab:not([aria-selected="true"]):hover:where(.fui-tabs, .fui-tabs *) { color: #fff; opacity: 0.85; }
+}
+[data-theme="light"] .segmented__option:where(.fui-tabs, .fui-tabs *) { color: #fff; mix-blend-mode: difference; opacity: 0.55; transition: opacity 200ms ease-out; }
+[data-theme="light"] .segmented__option:has(:checked):where(.fui-tabs, .fui-tabs *) { color: #fff; opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="light"] .segmented__option:not(:has(:checked)):hover:where(.fui-tabs, .fui-tabs *) { color: #fff; opacity: 0.85; }
 }

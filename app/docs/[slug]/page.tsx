@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { docs, docBySlug, SITE_URL } from "@/lib/docs";
 import { demos } from "@/demos";
-import { Preview } from "@/components/docs/preview";
+import { Preview, LIGHT_READY } from "@/components/docs/preview";
 import { CodeBlock } from "@/components/docs/code-block";
 import { Tabs } from "@/components/docs/tabs";
 import { AddCommand } from "@/components/docs/install";
@@ -39,7 +39,7 @@ export default async function DocPage({ params }: Props) {
         <p className="doc-p mt-2">{doc.description}</p>
       </header>
 
-      <Preview>{Demo ? <Demo /> : null}</Preview>
+      <Preview dark={!LIGHT_READY.has(slug)}>{Demo ? <Demo /> : null}</Preview>
 
       <h2 className="doc-h2">Installation</h2>
       <Tabs tabs={["Command", "Manual"]}>
@@ -49,7 +49,7 @@ export default async function DocPage({ params }: Props) {
             This copies the component into <span className="inline-code">components/fabricui</span>
             {(doc.shared.length > 0 || doc.files.some(f => f.startsWith("lib/"))) && <> and its engine into <span className="inline-code">lib/fabricui</span></>}.
             It&apos;s your code from then on. First time? Add the theme once: see{" "}
-            <Link className="underline decoration-white/20 underline-offset-4 hover:decoration-white/60" href="/docs/installation">Installation</Link>.
+            <Link className="underline decoration-white/20 underline-offset-4 hover:decoration-white/60 light:decoration-black/20 light:hover:decoration-black/50" href="/docs/installation">Installation</Link>.
           </p>
         </div>
         <div className="pt-2">
@@ -68,7 +68,7 @@ export default async function DocPage({ params }: Props) {
       <CodeBlock code={doc.usage} lang="tsx" title="Usage" />
 
       <h2 className="doc-h2">Props</h2>
-      <div className="overflow-hidden rounded-[var(--fabric-radius)] bg-[var(--fabric-surface)] shadow-[var(--fabric-edge)]">
+      <div className="overflow-hidden rounded-[var(--fabric-radius)] bg-[var(--docs-surface)] shadow-[var(--fabric-edge)] light:shadow-none">
         <table className="w-full border-collapse text-left text-[13px]">
           <thead>
             <tr className="text-[12px] text-[var(--fabric-text-dim)]">
@@ -79,7 +79,7 @@ export default async function DocPage({ params }: Props) {
           </thead>
           <tbody>
             {doc.props.map(p => (
-              <tr key={p.name} className="border-t border-white/[0.05] align-top">
+              <tr key={p.name} className="border-t border-white/[0.05] light:border-black/[0.06] align-top">
                 <td className="px-4 py-3">
                   <span className="font-mono text-[12.5px] text-[var(--fabric-text)]">{p.name}</span>
                   <p className="m-0 mt-1 max-w-[340px] text-[12.5px] leading-[1.55] text-[var(--fabric-text-dim)]">{p.description}</p>

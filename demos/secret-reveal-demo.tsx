@@ -13,7 +13,7 @@ export default function SecretRevealDemo() {
   const [copied, setCopied] = React.useState(false);
   const t = React.useRef<ReturnType<typeof setTimeout>>(undefined);
   return (
-    <div className="w-[392px] rounded-[var(--fabric-radius)] bg-[var(--fabric-panel)] px-5 pb-4 pt-[18px] shadow-[var(--fabric-edge)]">
+    <div className="w-[392px] rounded-[var(--fabric-radius)] bg-[var(--fabric-card)] px-5 pb-4 pt-[18px] shadow-[var(--fabric-edge)]">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <p className="m-0 text-[14px] font-medium leading-5 text-[var(--fabric-text)]">Recovery phrase</p>

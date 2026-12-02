@@ -64,7 +64,7 @@
 .scrub-card__body:where(.fui-scrubber, .fui-scrubber *) {
   padding: 11px 14px 12px;
   border-radius: 14px;
-  background: var(--fabric-panel);
+  background: var(--fabric-card);
   box-shadow: var(--fabric-edge);
   visibility: hidden;
 }

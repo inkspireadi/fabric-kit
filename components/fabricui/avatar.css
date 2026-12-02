@@ -96,3 +96,8 @@
 /* button avatars (as="button", so you can tab to them): clear only the button
    defaults (from the Avatar and Tooltip pages' styles) */
 button.avatar:where(.fui-avatar, .fui-avatar *) { appearance: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; }
+/* light: an avatar is a step deeper than the page's lightest grey, so it holds its round
+   shape on white (its white ring still cuts it from the one beside it in a stack) */
+[data-theme="light"] .avatar:where(.fui-avatar, .fui-avatar *) { background: var(--fabric-raised-hi); box-shadow: none; }
+[data-theme="light"] .avatar-stack > .avatar:where(.fui-avatar, .fui-avatar *) { box-shadow: 0 0 0 2px var(--fabric-page); }
+[data-theme="light"] .avatar-stack > .avatar--more:where(.fui-avatar, .fui-avatar *), [data-theme="light"] .avatar--more:where(.fui-avatar, .fui-avatar *) { background: var(--fabric-surface); box-shadow: 0 0 0 2px var(--fabric-page), var(--fabric-edge); }

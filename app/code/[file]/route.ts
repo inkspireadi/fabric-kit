@@ -15,6 +15,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   const file = fileOfId((await params).file);
   if (!codeFiles().includes(file)) return new Response("Not found", { status: 404 });   // only the files the docs show
   const code = await readFile(path.join(/*turbopackIgnore: true*/ process.cwd(), file), "utf8");
-  const html = await codeToHtml(code, { lang: langOf(file), theme: "vesper" });
+  const html = await codeToHtml(code, { lang: langOf(file), themes: { dark: "vesper", light: "github-light" }, defaultColor: false });
   return Response.json({ code, html });
 }

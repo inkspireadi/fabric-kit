@@ -51,17 +51,22 @@
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 200ms ease-out, color 200ms ease-out, transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
+  transition: background-color 200ms ease-out, color 200ms ease-out, transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 200ms ease-out;
 }
-.pill:has(:checked):where(.demo-checkbox, .demo-checkbox *) { background: var(--fabric-raised); color: var(--fabric-text); }
-.pill:active:where(.demo-checkbox, .demo-checkbox *) { transform: scale(0.96); transition-duration: 200ms, 200ms, 120ms; }
+.pill:has(:checked):where(.demo-checkbox, .demo-checkbox *) { background: var(--fabric-selected); color: var(--fabric-on-selected); }
+/* light: a chosen pill turns black, its check inverted (white ink, black tick) */
+[data-theme="light"] .pill:has(:checked):where(.demo-checkbox, .demo-checkbox *) { box-shadow: none; }
+[data-theme="light"] .pill:has(:checked) .gc__ink:where(.demo-checkbox, .demo-checkbox *) { background: var(--fabric-page); }
+[data-theme="light"] .pill:has(:checked) .gc__tick:where(.demo-checkbox, .demo-checkbox *) { stroke: var(--fabric-text); }
+[data-theme="light"] .pill:has(:checked) .gc__box:where(.demo-checkbox, .demo-checkbox *) { box-shadow: none; }
+.pill:active:where(.demo-checkbox, .demo-checkbox *) { transform: scale(0.96); transition-duration: 200ms, 200ms, 120ms, 200ms; }
 .pill:active .gc__box:where(.demo-checkbox, .demo-checkbox *) { transform: none; }
 .todo__row:active .gc__box:where(.demo-checkbox, .demo-checkbox *) { transform: scale(0.88); transition-duration: 150ms, 120ms; transition-timing-function: ease-out; }
 
 @media (hover: hover) and (pointer: fine) {
-  .todo__row:hover .gc__box:where(.demo-checkbox, .demo-checkbox *) { box-shadow: inset 0 0 0 1.5px var(--fabric-line); }
+  .todo__row:hover .gc__box:where(.demo-checkbox, .demo-checkbox *) { box-shadow: var(--fabric-check-hover); }
   .pill:not(:has(:checked)):hover:where(.demo-checkbox, .demo-checkbox *) { color: var(--fabric-text); }
-  .pill:hover .gc--round .gc__box:where(.demo-checkbox, .demo-checkbox *) { box-shadow: inset 0 0 0 1.5px var(--fabric-line-hi); }
+  .pill:hover .gc--round .gc__box:where(.demo-checkbox, .demo-checkbox *) { box-shadow: var(--fabric-check-round-hover); }
 }
 @media (prefers-reduced-motion: reduce) {
   .todo__text:where(.demo-checkbox, .demo-checkbox *), .todo__text:where(.demo-checkbox, .demo-checkbox *)::after, .gc__box:where(.demo-checkbox, .demo-checkbox *), .gc__ink:where(.demo-checkbox, .demo-checkbox *), .gc__tick:where(.demo-checkbox, .demo-checkbox *), .pill:where(.demo-checkbox, .demo-checkbox *), .track:where(.demo-checkbox, .demo-checkbox *), .dot:where(.demo-checkbox, .demo-checkbox *)::before { transition-duration: 0ms !important; transition-delay: 0ms !important; }

@@ -4,7 +4,7 @@ import { CodeBody } from "./code-body";
 import { codeUrl } from "@/lib/docs/code";
 
 // highlighting happens at build time (every page is prerendered)
-const highlight = (code: string, lang: string) => codeToHtml(code, { lang, theme: "vesper" });
+const highlight = (code: string, lang: string) => codeToHtml(code, { lang, themes: { dark: "vesper", light: "github-light" }, defaultColor: false });
 
 /**
  * Highlighted source with a file name and a copy button (rendered on the server).
@@ -19,7 +19,7 @@ export async function CodeBlock({ code, lang = "tsx", title, collapseAt, file }:
   const html = await highlight(lazy ? lines.slice(0, collapseAt + 2).join("\n") : code, lang);
   const src = lazy ? codeUrl(file) : undefined;
   return (
-    <div className="overflow-hidden rounded-[var(--fabric-radius)] bg-[var(--fabric-surface)] shadow-[var(--fabric-edge)]">
+    <div className="overflow-hidden rounded-[var(--fabric-radius)] bg-[var(--docs-surface)] shadow-[var(--fabric-edge)] light:shadow-none">
       <div className="flex h-10 items-center justify-between pl-4 pr-1.5 text-[12.5px] text-[var(--fabric-text-dim)]">
         <span className="font-mono">{title ?? lang}</span>
         <CopyButton text={lazy ? undefined : code} src={src} />

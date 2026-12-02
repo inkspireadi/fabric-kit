@@ -51,6 +51,7 @@
   padding-top: var(--fabric-tuck);
   background: var(--fabric-panel);
   border-radius: 0 0 var(--fabric-radius) var(--fabric-radius);
+  box-shadow: var(--fabric-panel-edge);   /* light: the 1px border; dark: none */
   overflow: hidden;
   visibility: hidden;
 }

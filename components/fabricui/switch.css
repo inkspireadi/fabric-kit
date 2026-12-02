@@ -1,7 +1,7 @@
 /*
  * Switch — shared by every page that has one (Switch, Tabs, Popover).
  *
- * On is white (like every primary control), off is the raised grey. The knob:
+ * On is the text colour (like every primary control), off is the raised grey. The knob:
  *  - stretches toward where it's going while you press (leaning into the move)
  *  - slides over on a soft spring with a hair of overshoot
  *  - can be dragged, following the pointer 1:1, and settles by where you let go
@@ -34,7 +34,8 @@
   width: var(--knob);
   height: var(--knob);
   border-radius: calc(var(--knob) / 2);
-  background: var(--fabric-text-mid);
+  background: var(--fabric-knob);
+  box-shadow: var(--fabric-knob-shadow);
   transform: translateX(0);
   /* a soft spring: quick, with a hair of overshoot */
   transition:
@@ -51,7 +52,7 @@
 /* dragging: it follows the pointer exactly */
 .switch[data-dragging] .switch__knob:where(.fui-switch, .fui-switch *) { transition: width 200ms var(--fabric-ease-out), background-color 200ms ease-out; }
 
-.switch:focus-visible:where(.fui-switch, .fui-switch *) { box-shadow: 0 0 0 2px var(--fabric-panel), 0 0 0 3.5px rgb(255 255 255 / 0.5); }
+.switch:focus-visible:where(.fui-switch, .fui-switch *) { box-shadow: 0 0 0 2px var(--fabric-panel), 0 0 0 3.5px var(--fabric-focus-color); }
 /* a row that holds a switch: clicking its text toggles it too */
 [data-switch-row]:where(.fui-switch, .fui-switch *) { cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
 [data-switch-row]:has(.switch:disabled):where(.fui-switch, .fui-switch *) { cursor: not-allowed; }

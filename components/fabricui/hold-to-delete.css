@@ -44,7 +44,7 @@
 }
 .hd-item:where(.fui-hold-to-delete, .fui-hold-to-delete *) { transition: opacity 360ms ease-out, transform 420ms var(--fabric-ease-out), filter 360ms ease-out; }
 @media (hover: hover) and (pointer: fine) {
-  .hd-row:not([data-gone]) .hd-item:hover:where(.fui-hold-to-delete, .fui-hold-to-delete *) { background: rgb(255 255 255 / 0.025); }
+  .hd-row:not([data-gone]) .hd-item:hover:where(.fui-hold-to-delete, .fui-hold-to-delete *) { background: rgb(var(--fabric-text-rgb) / 0.025); }
 }
 /* gathered up inside the cloth */
 .hd-row[data-taking] .hd-item:where(.fui-hold-to-delete, .fui-hold-to-delete *) {

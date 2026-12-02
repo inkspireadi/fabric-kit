@@ -34,7 +34,7 @@
 .tool:active:where(.demo-tooltip, .demo-tooltip *) { transform: scale(0.94); }
 .tool:focus-visible:where(.demo-tooltip, .demo-tooltip *) { box-shadow: var(--fabric-ring); }
 .tool[aria-pressed="true"]:where(.demo-tooltip, .demo-tooltip *) { background: var(--fabric-raised); color: var(--fabric-text); }
-.toolbar__sep:where(.demo-tooltip, .demo-tooltip *) { width: 1px; height: 18px; margin: 0 4px; background: rgb(255 255 255 / 0.08); }
+.toolbar__sep:where(.demo-tooltip, .demo-tooltip *) { width: 1px; height: 18px; margin: 0 4px; background: var(--fabric-hairline); }
 
 /* ---------- Avatars ---------- */
 

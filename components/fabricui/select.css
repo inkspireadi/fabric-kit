@@ -48,6 +48,7 @@
   padding-top: var(--fabric-tuck);
   background: var(--fabric-panel);
   border-radius: 0 0 var(--fabric-radius) var(--fabric-radius);
+  box-shadow: var(--fabric-panel-edge);   /* light: the 1px border; dark: none */
   overflow: hidden;
   visibility: hidden;
 }
@@ -78,7 +79,7 @@
 .sel__option[aria-selected="true"] .sel__option-meta:where(.fui-select, .fui-select *) { color: var(--fabric-text); } /* its amount too */
 .sel__option[data-active]:where(.fui-select, .fui-select *) { background: var(--fabric-raised); color: var(--fabric-text); }
 .sel__option:active:where(.fui-select, .fui-select *) { background: var(--fabric-raised-hi); }
-.sel__sep:where(.fui-select, .fui-select *) { height: 1px; margin: 5px 4px; background: rgb(255 255 255 / 0.06); }
+.sel__sep:where(.fui-select, .fui-select *) { height: 1px; margin: 5px 4px; background: var(--fabric-hairline); }
 
 @media (hover: hover) and (pointer: fine) {
   .sel__trigger:hover .sel__chevron:where(.fui-select, .fui-select *) { color: var(--fabric-text); }

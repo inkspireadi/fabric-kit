@@ -18,19 +18,20 @@ const INVITE = {
 };
 
 /* ---------- Several: labels as chips ---------- */
+// Tailwind 500s (red, emerald, purple, blue, teal, orange, pink, indigo), as in the Mono label designs
 const LABELS = [
-  { value: "bug", label: "Bug", dot: "var(--fabric-danger)" },
-  { value: "feature", label: "Feature", dot: "var(--fabric-success)" },
-  { value: "design", label: "Design", dot: "var(--fabric-text)" },
-  { value: "docs", label: "Docs", dot: "#8c8c8c" },
-  { value: "research", label: "Research", dot: "#8c8c8c" },
-  { value: "performance", label: "Performance", dot: "#8c8c8c" },
-  { value: "accessibility", label: "Accessibility", dot: "#8c8c8c" },
-  { value: "onboarding", label: "Onboarding", dot: "#8c8c8c" },
+  { value: "bug", label: "Bug", dot: "#ef4444" },
+  { value: "feature", label: "Feature", dot: "#10b981" },
+  { value: "design", label: "Design", dot: "#a855f7" },
+  { value: "docs", label: "Docs", dot: "#3b82f6" },
+  { value: "research", label: "Research", dot: "#14b8a6" },
+  { value: "performance", label: "Performance", dot: "#f97316" },
+  { value: "accessibility", label: "Accessibility", dot: "#ec4899" },
+  { value: "onboarding", label: "Onboarding", dot: "#6366f1" },
 ];
 const CREATE = {
   label: (q: string) => `Create ${q}`,
-  make: (q: string) => ({ value: q.toLowerCase().replace(/\s+/g, "-"), label: q, dot: "#8c8c8c" }),
+  make: (q: string) => ({ value: q.toLowerCase().replace(/\s+/g, "-"), label: q, dot: "var(--fabric-neutral)" }),
 };
 
 // the same two screens as the original Combobox page

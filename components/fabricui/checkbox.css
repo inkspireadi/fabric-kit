@@ -9,7 +9,7 @@
  * --round: a round one, for pills.  --sm: 18px, for dense lists and tables.
  */
 .gc.gc--round:where(.fui-checkbox, .fui-checkbox *) { width: 18px; height: 18px; }   /* (two classes: beats the square box's 22px) */
-.gc--round .gc__box:where(.fui-checkbox, .fui-checkbox *) { border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px var(--fabric-line); }
+.gc--round .gc__box:where(.fui-checkbox, .fui-checkbox *) { border-radius: 50%; background: var(--fabric-check-round); box-shadow: var(--fabric-check-round-edge); }
 /* a touch larger than the circle, so the fill covers the ring to its very edge */
 .gc--round .gc__ink:where(.fui-checkbox, .fui-checkbox *) { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
 .gc--round .gc__input:checked ~ .gc__box:where(.fui-checkbox, .fui-checkbox *) { box-shadow: inset 0 0 0 1.5px var(--fabric-text); }
@@ -31,7 +31,7 @@
   overflow: hidden;              /* the ink never leaves the box */
   border-radius: 7px;
   background: var(--fabric-surface);
-  box-shadow: inset 0 0 0 1.5px var(--fabric-raised-hi);
+  box-shadow: var(--fabric-check-edge);
   transition: box-shadow 150ms ease-out, transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 .gc__ink:where(.fui-checkbox, .fui-checkbox *) {
@@ -71,7 +71,7 @@
 }
 .gc__input:checked ~ .gc__tick:where(.fui-checkbox, .fui-checkbox *) { stroke-dashoffset: 0; transition: stroke-dashoffset 260ms var(--fabric-ease-out) 150ms; }
 /* press: the box gives a little */
-.gc__input:focus-visible ~ .gc__box:where(.fui-checkbox, .fui-checkbox *) { box-shadow: inset 0 0 0 1.5px var(--fabric-raised-hi), 0 0 0 2px var(--fabric-page), 0 0 0 3.5px rgb(255 255 255 / 0.45); }
+.gc__input:focus-visible ~ .gc__box:where(.fui-checkbox, .fui-checkbox *) { box-shadow: var(--fabric-check-edge), 0 0 0 2px var(--fabric-page), 0 0 0 3.5px var(--fabric-focus-color); }
 
 /* some, not all: a dash on the ink */
 .gc__dash:where(.fui-checkbox, .fui-checkbox *) {

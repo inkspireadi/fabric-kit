@@ -8,7 +8,7 @@ import { docBySlug } from "@/lib/docs";
 const read = (f: string) => readFile(path.join(/*turbopackIgnore: true*/ process.cwd(), f), "utf8");
 const lang = (f: string) => (f.endsWith(".css") ? "css" : f.endsWith(".tsx") ? "tsx" : "js");
 const Code = ({ children }: { children: React.ReactNode }) => <span className="inline-code">{children}</span>;
-const link = "underline decoration-white/20 underline-offset-4 hover:decoration-white/60";
+const link = "underline decoration-white/20 underline-offset-4 hover:decoration-white/60 light:decoration-black/20 light:hover:decoration-black/50";
 
 type Step = { title: string; body: React.ReactNode; files?: { file: string; code: string }[]; extra?: React.ReactNode };
 
@@ -16,7 +16,7 @@ type Step = { title: string; body: React.ReactNode; files?: { file: string; code
 function StepItem({ n, last, step }: { n: number; last: boolean; step: Step }) {
   return (
     <li className="relative grid grid-cols-[28px_1fr] gap-x-4">
-      {!last && <span aria-hidden="true" className="absolute left-[13.5px] top-8 bottom-1 w-px bg-white/[0.08]" />}
+      {!last && <span aria-hidden="true" className="absolute left-[13.5px] top-8 bottom-1 w-px bg-white/[0.08] light:bg-black/[0.08]" />}
       <span aria-hidden="true" className="relative z-10 grid size-7 place-items-center rounded-full bg-[var(--fabric-raised)] text-[12px] font-medium text-[var(--fabric-text)] shadow-[var(--fabric-edge)] tabular-nums">
         {n}
       </span>

@@ -8,7 +8,7 @@
  */
 
 .pg-screen:where(.demo-progress, .demo-progress *) { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.pg-card:where(.demo-progress, .demo-progress *) { width: 380px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; background: var(--fabric-panel); border-radius: var(--fabric-radius); box-shadow: var(--fabric-edge); }
+.pg-card:where(.demo-progress, .demo-progress *) { width: 380px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; background: var(--fabric-card); border-radius: var(--fabric-radius); box-shadow: var(--fabric-edge); }
 .pg-name:where(.demo-progress, .demo-progress *) { font-size: 13.5px; line-height: 18px; font-weight: 500; color: var(--fabric-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pg-meta:where(.demo-progress, .demo-progress *) { font-size: 12.5px; line-height: 16px; color: var(--fabric-text-dim); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pg-text:where(.demo-progress, .demo-progress *) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -63,3 +63,6 @@
 
 /* the original page's line-height (the docs page sets 1.5) */
 .demo-progress { line-height: normal; }
+
+/* light: the sync footer is a soft grey strip on the white card */
+[data-theme="light"] .pg-sync__foot:where(.demo-progress, .demo-progress *) { background: var(--fabric-panel); }

@@ -62,7 +62,7 @@ export function CodeBody({ html, lines, collapseAt, src }: { html: string; lines
         dangerouslySetInnerHTML={{ __html: body }}
       />
       {folds && !open && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[var(--fabric-surface)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[var(--docs-surface)]" />
       )}
       {folds && (
         <div className={open ? "flex justify-center pb-4" : "absolute inset-x-0 bottom-4 flex justify-center"}>

@@ -161,6 +161,9 @@ textarea.input:where(.fui-input, .fui-input *) { height: 88px; padding: 9px 12px
 .otp__cell > b:where(.fui-input, .fui-input *) { font-weight: inherit; animation: fui-otp-pop 220ms var(--fabric-ease-settle); }
 @keyframes fui-otp-pop { from { transform: scale(0.6); opacity: 0; } }
 .otp__cell[data-invalid]:where(.fui-input, .fui-input *) { box-shadow: inset 0 0 0 1.5px rgb(var(--fabric-danger-rgb) / 0.6); }
+/* light: every stroke is 1px (see the theme), errors included */
+[data-theme="light"] .input:has(.input__el[aria-invalid="true"][data-focus]):where(.fui-input, .fui-input *), [data-theme="light"] .input[aria-invalid="true"][data-focus]:where(.fui-input, .fui-input *) { box-shadow: inset 0 0 0 1px rgb(var(--fabric-danger-rgb) / 0.75); }
+[data-theme="light"] .otp__cell[data-invalid]:where(.fui-input, .fui-input *) { box-shadow: inset 0 0 0 1px rgb(var(--fabric-danger-rgb) / 0.6); }
 /*
  * Verified: a green line draws itself round each box, starting at the top
  * middle and going all the way round, box after box (--i is the box's

@@ -120,8 +120,8 @@
 
 /* the install panel: framed like the tiles; numbered steps with hairlines between */
 .land-install { border-radius: 28px; background: var(--fabric-page); box-shadow: var(--fabric-edge); }
-.land-step { display: grid; grid-template-columns: 34px 1fr; gap: 4px; padding: 16px 0; border-top: 1px solid rgb(255 255 255 / 0.06); }
-.land-step:last-child { border-bottom: 1px solid rgb(255 255 255 / 0.06); }
+.land-step { display: grid; grid-template-columns: 34px 1fr; gap: 4px; padding: 16px 0; border-top: 1px solid var(--fabric-hairline); }
+.land-step:last-child { border-bottom: 1px solid var(--fabric-hairline); }
 .land-step__n { font-family: var(--font-geist-mono), monospace; font-size: 12px; line-height: 22px; color: var(--fabric-text-faint); }
 .land-tree > div { height: 100%; }
 /* the sign-up row: the field fills the row beside the button (the Input's own reset would undo a utility class), the button as tall as the field */
@@ -161,3 +161,5 @@
   [data-reveal], .rv-w, .bento-cap { transition: none; }
 }
 
+/* light: the credit chip is flat (the 1px edge, no drop shadow) */
+[data-theme="light"] .land-credit { box-shadow: var(--fabric-edge); }

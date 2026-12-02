@@ -101,5 +101,6 @@ export const FoldMap = React.forwardRef<FoldMapHandle, FoldMapProps>(function Fo
     get isOpen() { return engine.current?.isOpen ?? false; },
   }), []);
 
-  return <div ref={el} className={["fui fui-map fmap", className].filter(Boolean).join(" ")} {...props} />;
+  // the map is always the dark printed sheet, whatever the page's theme (its own data-theme scopes the tokens)
+  return <div ref={el} data-theme="dark" className={["fui fui-map fmap", className].filter(Boolean).join(" ")} {...props} />;
 });

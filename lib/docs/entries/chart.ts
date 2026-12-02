@@ -6,7 +6,7 @@ const entry: DocEntry = {
   group: "Display",
   description: "Area, bar and line. Hover a chart, or focus it and use the arrow keys.",
   files: ["components/fabricui/chart.tsx", "components/fabricui/chart.css", "lib/fabricui/chart-engine.js"],
-  shared: ["lib/fabricui/mount.js", "lib/fabricui/dither.js"],
+  shared: ["lib/fabricui/mount.js", "lib/fabricui/dither.js", "lib/fabricui/goo-slide.js"],
   usage: `"use client";
 
 import * as React from "react";

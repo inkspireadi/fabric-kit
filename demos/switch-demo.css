@@ -2,7 +2,7 @@
 .card:where(.demo-switch, .demo-switch *) {
   width: 360px;
   padding: 6px 16px;
-  background: var(--fabric-panel);
+  background: var(--fabric-card);
   border-radius: var(--fabric-radius);
   box-shadow: var(--fabric-edge);
 }
@@ -17,7 +17,7 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.row + .row:where(.demo-switch, .demo-switch *) { border-top: 1px solid rgb(255 255 255 / 0.06); }
+.row + .row:where(.demo-switch, .demo-switch *) { border-top: 1px solid var(--fabric-hairline); }
 .row__text:where(.demo-switch, .demo-switch *) { flex: 1; min-width: 0; }
 .row__name:where(.demo-switch, .demo-switch *) { font-size: 13.5px; line-height: 18px; color: var(--fabric-text); }
 .row__hint:where(.demo-switch, .demo-switch *) { margin-top: 2px; font-size: 12.5px; line-height: 16px; color: var(--fabric-text-dim); }

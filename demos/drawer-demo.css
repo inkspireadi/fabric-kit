@@ -20,7 +20,7 @@
 }
 
 /* ---------- 1. a post, with a share drawer ---------- */
-.post:where(.demo-drawer, .demo-drawer *) { width: 400px; padding: 16px 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; border-radius: var(--fabric-radius); background: var(--fabric-panel); box-shadow: var(--fabric-edge); }
+.post:where(.demo-drawer, .demo-drawer *) { width: 400px; padding: 16px 16px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; border-radius: var(--fabric-radius); background: var(--fabric-card); box-shadow: var(--fabric-edge); }
 .post__img:where(.demo-drawer, .demo-drawer *) { position: relative; height: 200px; border-radius: calc(var(--fabric-radius) - 4px); background: var(--fabric-surface); overflow: hidden; }
 .post__img > img:where(.demo-drawer, .demo-drawer *) { position: absolute; inset: 0; width: 100%; height: 100%; }
 .post__row:where(.demo-drawer, .demo-drawer *) { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 2px 0; }
@@ -50,3 +50,9 @@
 .demo-drawer { position: absolute; inset: 0; display: grid; place-items: center; line-height: normal; }
 .demo-drawer > .dr-screen { margin-top: 0; height: calc(100% - 56px); }
 .demo-drawer-room { height: 480px; }
+
+/* light: the post card is white; the photo and the action group a soft grey on it */
+[data-theme="light"] .post__img:where(.demo-drawer, .demo-drawer *),
+[data-theme="light"] .dr-actions:where(.demo-drawer, .demo-drawer *) { background: var(--fabric-panel); }
+/* light: the photo's dots are drawn pale (for the dark card); flipped to soft grey dots on the light one */
+[data-theme="light"] .post__img img:where(.demo-drawer, .demo-drawer *) { filter: invert(1); opacity: 0.5; }

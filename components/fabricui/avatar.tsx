@@ -50,6 +50,14 @@ export function Avatar(allProps: AvatarProps) {
     else el.current!.querySelector(":scope > img.avatar__weave")?.remove();
   }, [weave, name, size]);
 
+  // the weave is drawn in the theme's colours: redraw it when the page's theme changes
+  React.useEffect(() => {
+    if (!weave) return;
+    const mo = new MutationObserver(() => { if (el.current) drawWeave(el.current); });
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    return () => mo.disconnect();
+  }, [weave]);
+
   // the status dot pops when it changes
   const was = React.useRef(status);
   React.useEffect(() => {

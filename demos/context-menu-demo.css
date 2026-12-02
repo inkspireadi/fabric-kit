@@ -16,6 +16,9 @@
 /* ---------- Files ---------- */
 .fl:where(.demo-context-menu, .demo-context-menu *) { width: 380px; padding: 8px; box-sizing: border-box; background: var(--fabric-panel); border-radius: var(--fabric-radius); box-shadow: var(--fabric-edge); }
 .fl-head:where(.demo-context-menu, .demo-context-menu *) { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 10px 0 12px; }
+/* the heading is a bar across the top of the card, edge to edge, in the control colour
+   (like the Calendar's trigger over its panel), with the files on the panel below it */
+.fl-head:where(.demo-context-menu, .demo-context-menu *) { height: 48px; margin: -8px -8px 6px; padding: 0 18px 0 20px; background: var(--fabric-surface); border-radius: var(--fabric-radius); box-shadow: var(--fabric-edge); }
 .fl-title:where(.demo-context-menu, .demo-context-menu *) { display: flex; align-items: center; gap: 8px; font-size: 13.5px; line-height: 18px; font-weight: 500; color: var(--fabric-text); }
 .fl-title .icon:where(.demo-context-menu, .demo-context-menu *) { width: 16px; height: 16px; color: var(--fabric-text-dim); }
 .fl-count:where(.demo-context-menu, .demo-context-menu *) { font-size: 12.5px; color: var(--fabric-text-dim); font-variant-numeric: tabular-nums; }
@@ -57,7 +60,7 @@
 .cv[data-context]:where(.demo-context-menu, .demo-context-menu *) { box-shadow: var(--fabric-edge); }
 .cv__grid:where(.demo-context-menu, .demo-context-menu *) {
   position: absolute; inset: 0;
-  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.11) 1px, transparent 1.4px);
+  background-image: radial-gradient(circle at 1px 1px, rgb(var(--fabric-text-rgb) / 0.11) 1px, transparent 1.4px);
   background-size: 16px 16px;
   background-position: 8px 8px;
   transition: opacity 200ms ease-out;
@@ -76,14 +79,14 @@
 .shape[data-gone]:where(.demo-context-menu, .demo-context-menu *) { opacity: 0; transform: scale(0.94); pointer-events: none; }
 .shape__name:where(.demo-context-menu, .demo-context-menu *) { position: absolute; left: 0; top: -18px; font-size: 11px; line-height: 14px; color: var(--fabric-text-dim); white-space: nowrap; }
 .shape--frame:where(.demo-context-menu, .demo-context-menu *) { left: 56px; top: 72px; width: 168px; height: 112px; border-radius: 10px; background: var(--fabric-raised); }
-.shape--frame:where(.demo-context-menu, .demo-context-menu *)::before { content: ""; position: absolute; left: 14px; top: 16px; width: 86px; height: 8px; border-radius: 3px; background: rgb(255 255 255 / 0.18); }
-.shape--frame:where(.demo-context-menu, .demo-context-menu *)::after { content: ""; position: absolute; left: 14px; top: 32px; width: 120px; height: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.08); box-shadow: 0 12px 0 rgb(255 255 255 / 0.08); }
+.shape--frame:where(.demo-context-menu, .demo-context-menu *)::before { content: ""; position: absolute; left: 14px; top: 16px; width: 86px; height: 8px; border-radius: 3px; background: rgb(var(--fabric-text-rgb) / 0.18); }
+.shape--frame:where(.demo-context-menu, .demo-context-menu *)::after { content: ""; position: absolute; left: 14px; top: 32px; width: 120px; height: 6px; border-radius: 3px; background: rgb(var(--fabric-text-rgb) / 0.08); box-shadow: 0 12px 0 rgb(var(--fabric-text-rgb) / 0.08); }
 /* a frame holding a circle; its name sits top-left like every frame's */
 .shape--orb:where(.demo-context-menu, .demo-context-menu *) { left: 200px; top: 104px; width: 112px; height: 112px; border-radius: 10px; background: var(--fabric-panel); display: grid; place-items: center; }
 .shape--orb:where(.demo-context-menu, .demo-context-menu *)::before { content: ""; width: 64px; height: 64px; border-radius: 50%; background: var(--fabric-text); }
 
 @media (hover: hover) and (pointer: fine) {
-  .fl-file:hover:where(.demo-context-menu, .demo-context-menu *) { background: rgb(255 255 255 / 0.03); }
+  .fl-file:hover:where(.demo-context-menu, .demo-context-menu *) { background: rgb(var(--fabric-text-rgb) / 0.03); }
 }
 @media (prefers-reduced-motion: reduce) {
   .track:where(.demo-context-menu, .demo-context-menu *), .dot:where(.demo-context-menu, .demo-context-menu *)::before, .fl-row:where(.demo-context-menu, .demo-context-menu *), .shape:where(.demo-context-menu, .demo-context-menu *), .cv__layer:where(.demo-context-menu, .demo-context-menu *), .cv__grid:where(.demo-context-menu, .demo-context-menu *) { transition-duration: 0ms !important; }

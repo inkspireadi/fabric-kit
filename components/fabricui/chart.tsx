@@ -3,6 +3,7 @@
 import * as React from "react";
 import { mount } from "@/lib/fabricui/mount";
 import { LineChart as LineChartEngine, BarChart as BarChartEngine } from "@/lib/fabricui/chart-engine";
+import { GooSlide } from "@/lib/fabricui/goo-slide";
 import "./chart.css";
 
 const useIsoLayoutEffect = typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect;
@@ -174,19 +175,25 @@ export type ChartRangeProps<T extends string | number> = {
   className?: string;
 };
 
-/** A small segmented control (7D / 30D / 90D): the pill slides to the chosen one. */
+/** A small segmented control (7D / 30D / 90D): the library's Segmented, compact. Its pill
+ *  moves the same gooey way (goo-slide.js) and looks the same in both themes. */
 export function ChartRange<T extends string | number>({ options, value, defaultValue, onValueChange, label = "Range", className }: ChartRangeProps<T>) {
   const [own, setOwn] = React.useState<T>(defaultValue ?? options[0].value);
   const cur = value ?? own;
   const idx = options.findIndex(o => o.value === cur);
   const root = React.useRef<HTMLDivElement>(null);
   const pill = React.useRef<HTMLSpanElement>(null);
+  const slide = React.useRef<GooSlide | null>(null);
   // before it's measured (a server render): the buttons are 42px apart
-  const [x0] = React.useState(() => Math.max(0, idx) * 42);
+  const [x0] = React.useState(() => 3 + Math.max(0, idx) * 42);
+  const first = React.useRef(true);
   useIsoLayoutEffect(() => {
+    slide.current ??= new GooSlide(pill.current!, { axis: "x", keepCross: true });
     const b = root.current!.querySelectorAll("button")[idx];
-    if (b) pill.current!.style.transform = `translateX(${b.offsetLeft - 3}px)`;
+    if (b) slide.current.to(b, first.current);   // instant the first time, then it glides
+    first.current = false;
   }, [idx]);
+  React.useEffect(() => () => cancelAnimationFrame(slide.current?.raf ?? 0), []);
   return (
     <div ref={root} className={cx("ch-range", className)} role="group" aria-label={label}>
       <span ref={pill} className="ch-range__pill" aria-hidden="true" style={{ transform: `translateX(${x0}px)` }} />

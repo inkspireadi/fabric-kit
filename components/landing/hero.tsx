@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/docs/theme-toggle";
 import type * as React from "react";
 import Link from "next/link";
 import { Words } from "./reveal";
@@ -34,6 +35,8 @@ export function Nav() {
           ))}
         </nav>
       </div>
+      <div className="flex items-center gap-3">
+      <ThemeToggle />
       <a href={GITHUB} target="_blank" rel="noreferrer" className={btn("primary")}>
         {/* the GitHub mark (the brand's own logo, filled, not an outline icon) */}
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -41,6 +44,7 @@ export function Nav() {
         </svg>
         GitHub
       </a>
+      </div>
     </header>
   );
 }

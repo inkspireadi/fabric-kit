@@ -215,7 +215,7 @@
 }
 .cal__preset:active:where(.fui-calendar, .fui-calendar *) { transform: scale(0.96); }
 .cal__preset:focus-visible:where(.fui-calendar, .fui-calendar *) { box-shadow: var(--fabric-edge), var(--fabric-ring); }
-.cal__preset[aria-pressed="true"]:where(.fui-calendar, .fui-calendar *) { background: var(--fabric-raised); color: var(--fabric-text); }
+.cal__preset[aria-pressed="true"]:where(.fui-calendar, .fui-calendar *) { background: var(--fabric-selected); color: var(--fabric-on-selected); }
 @media (hover: hover) and (pointer: fine) {
   .cal__preset:hover:where(.fui-calendar, .fui-calendar *) { background: var(--fabric-raised); color: var(--fabric-text); }
 }

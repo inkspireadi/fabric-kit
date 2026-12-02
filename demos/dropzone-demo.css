@@ -5,7 +5,7 @@
  */
 
 .dzp-screen:where(.demo-dropzone, .demo-dropzone *) { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.dzp-card:where(.demo-dropzone, .demo-dropzone *) { width: 400px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; background: var(--fabric-panel); border-radius: var(--fabric-radius); box-shadow: var(--fabric-edge); }
+.dzp-card:where(.demo-dropzone, .demo-dropzone *) { width: 400px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; background: var(--fabric-card); border-radius: var(--fabric-radius); box-shadow: var(--fabric-edge); }
 .dzp-frame:where(.demo-dropzone, .demo-dropzone *) { width: 400px; }
 /* the lighter body's header: how many files, and Clear; it opens with the first file */
 .dzp-bar:where(.demo-dropzone, .demo-dropzone *) { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms var(--fabric-ease-out); }

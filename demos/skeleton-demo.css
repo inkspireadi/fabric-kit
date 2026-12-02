@@ -4,7 +4,7 @@
  */
 
 .sk-screen:where(.demo-skeleton, .demo-skeleton *) { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-.sk-card:where(.demo-skeleton, .demo-skeleton *) { width: 380px; padding: 20px; box-sizing: border-box; background: var(--fabric-panel); border-radius: var(--fabric-radius); box-shadow: var(--fabric-edge); }
+.sk-card:where(.demo-skeleton, .demo-skeleton *) { width: 380px; padding: 20px; box-sizing: border-box; background: var(--fabric-card); border-radius: var(--fabric-radius); box-shadow: var(--fabric-edge); }
 .sk-col:where(.demo-skeleton, .demo-skeleton *) { display: flex; flex-direction: column; align-items: stretch; }
 .sk-rowc:where(.demo-skeleton, .demo-skeleton *) { display: flex; align-items: center; }
 .sk-lines:where(.demo-skeleton, .demo-skeleton *) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -64,3 +64,5 @@
 
 /* the original page's line-height (the docs page sets 1.5) */
 .demo-skeleton { line-height: normal; }
+
+[data-theme="light"] .ar-cover:where(.demo-skeleton, .demo-skeleton *) { background: var(--fabric-panel); }   /* the cover image stays a soft grey on the white card */

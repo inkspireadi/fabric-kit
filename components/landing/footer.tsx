@@ -38,7 +38,7 @@ export function Footer() {
           ))}
         </nav>
       </div>
-      <div className="mx-auto flex max-w-[1400px] justify-between border-t border-white/[0.05] px-6 pb-8 pt-6 text-[12.5px] text-[var(--fabric-text-faint)]">
+      <div className="mx-auto flex max-w-[1400px] justify-between border-t border-white/[0.05] light:border-[#ededed] px-6 pb-8 pt-6 text-[12.5px] text-[var(--fabric-text-faint)]">
         <span>© {new Date().getFullYear()} Fabric Kit</span>
         <span>Fabric, dither and goo.</span>
       </div>

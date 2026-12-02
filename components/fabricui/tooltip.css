@@ -43,3 +43,8 @@
 @media (prefers-reduced-motion: reduce) {
   .tip:where(.fui-tooltip, .fui-tooltip *), .tip[data-state="open"]:where(.fui-tooltip, .fui-tooltip *) { transform: none; transition: opacity 100ms ease-out; }
 }
+
+/* light: a tooltip is black with white text (it sits over anything, so it carries its own contrast) */
+[data-theme="light"] .tip:where(.fui-tooltip, .fui-tooltip *) { background: var(--fabric-text); color: var(--fabric-page); box-shadow: none; }
+[data-theme="light"] .tip .keys:where(.fui-tooltip, .fui-tooltip *) { color: rgb(255 255 255 / 0.55); }
+[data-theme="light"] .tip .ok:where(.fui-tooltip, .fui-tooltip *) { color: var(--fabric-page); }

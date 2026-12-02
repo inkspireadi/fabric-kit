@@ -40,7 +40,7 @@
 .fui-btn--danger { background: rgb(var(--fabric-danger-rgb) / 0.14); color: var(--fabric-danger); }
 
 @media (hover: hover) and (pointer: fine) {
-  .fui-btn--primary:hover { background: #ffffff; }
+  .fui-btn--primary:hover { background: var(--fabric-primary-hover); }
   .fui-btn--ghost:hover { color: var(--fabric-text); }
   .fui-btn--soft:hover { background: var(--fabric-raised-hi); }
   .fui-btn--danger:hover { background: rgb(var(--fabric-danger-rgb) / 0.2); }

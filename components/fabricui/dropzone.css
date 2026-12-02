@@ -32,6 +32,11 @@
 .dz--compact:where(.fui-dropzone, .fui-dropzone *) { background: var(--fabric-raised); }
 .dz--compact .dz__icon:where(.fui-dropzone, .fui-dropzone *),
 .dz--compact .up-icon:where(.fui-dropzone, .fui-dropzone *) { background: var(--fabric-raised-hi); }
+/* light: on a white card the compact field is the off-grey panel, its icon tile a step deeper */
+[data-theme="light"] .dz--compact:where(.fui-dropzone, .fui-dropzone *),
+[data-theme="light"] .dz__prompt--compact:where(.fui-dropzone, .fui-dropzone *) { background: var(--fabric-panel); }
+[data-theme="light"] .dz--compact .dz__icon:where(.fui-dropzone, .fui-dropzone *),
+[data-theme="light"] .dz--compact .up-icon:where(.fui-dropzone, .fui-dropzone *) { background: var(--fabric-raised); }
 /* a bar's empty track is always a step lighter than what it sits on */
 .dz--compact .up-item .progress:where(.fui-dropzone, .fui-dropzone *) { --track: var(--fabric-raised-hi); }
 
@@ -59,7 +64,7 @@
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.dz__prompt:focus-visible:where(.fui-dropzone, .fui-dropzone *) { box-shadow: var(--fabric-edge), inset 0 0 0 1.5px rgb(var(--fabric-text-rgb) / 0.22); }
+.dz__prompt:focus-visible:where(.fui-dropzone, .fui-dropzone *) { box-shadow: var(--fabric-edge), var(--fabric-zone-focus); }
 .dz__prompt--compact:where(.fui-dropzone, .fui-dropzone *) { --h: 56px; justify-items: start; padding: 0 14px; text-align: left; background: var(--fabric-raised); }
 
 /* without WebGL there's no cloth: the area just lightens while files are over it */
@@ -187,7 +192,7 @@
 @keyframes fui-up-in { from { opacity: 0; transform: translateY(2px); } }
 
 @media (hover: hover) and (pointer: fine) {
-  .up-btn:hover:where(.fui-dropzone, .fui-dropzone *) { color: var(--fabric-text); background: rgb(255 255 255 / 0.06); }
+  .up-btn:hover:where(.fui-dropzone, .fui-dropzone *) { color: var(--fabric-text); background: var(--fabric-tint); }
   .chip:hover:where(.fui-dropzone, .fui-dropzone *) { background: var(--fabric-panel); color: var(--fabric-text); }
 }
 @media (prefers-reduced-motion: reduce) {

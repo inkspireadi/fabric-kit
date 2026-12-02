@@ -7,6 +7,10 @@
 .in-screen:where(.demo-input, .demo-input *) { width: 320px; display: flex; flex-direction: column; gap: 18px; }
 .pw-toggle:where(.demo-input, .demo-input *) { width: 28px; padding: 0; }
 .pw-toggle .icon:where(.demo-input, .demo-input *) { width: 16px; height: 16px; }
+/* light: the eye sits in the field bare, no border; focused, it's a soft fill instead of a ring */
+[data-theme="light"] .pw-toggle:where(.demo-input, .demo-input *) { box-shadow: none; }
+.pw-toggle:focus-visible:where(.demo-input, .demo-input *) { outline: none; background: var(--fabric-raised-hi); }   /* (inside the field: a soft fill, not a ring) */
+[data-theme="light"] .pw-toggle:focus-visible:where(.demo-input, .demo-input *) { background: var(--fabric-raised); }
 .pw-toggle[aria-pressed="false"] .pw-hide:where(.demo-input, .demo-input *), .pw-toggle[aria-pressed="true"] .pw-show:where(.demo-input, .demo-input *) { display: none; }
 
 /* the field that shakes: the cloth draws over it while it moves */

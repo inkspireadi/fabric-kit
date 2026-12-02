@@ -7,10 +7,16 @@
   --font-mono: var(--font-geist-mono);
 }
 
+/* `light:` styles the docs only when they're in light mode */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
 html { color-scheme: dark; }
 /* the docs page sits a shade darker than the components' own black, which
-   the preview frame keeps (components are designed on --fabric-page) */
-:root { --docs-bg: #0c0c0c; }
+   the preview frame keeps (components are designed on --fabric-page).
+   In light it's the other way: pure white, the preview a breath greyer. */
+:root { --docs-bg: #0c0c0c; --docs-surface: var(--fabric-surface); --docs-raised: var(--fabric-raised); }
+/* code blocks and tables: on white they want a lighter grey than a control does */
+html[data-theme="light"] { --docs-bg: #ffffff; --docs-surface: #f8f8f8; --docs-raised: #f5f5f5; }
 body {
   background: var(--docs-bg);
   color: var(--fabric-text);
@@ -19,6 +25,9 @@ body {
 }
 
 /* highlighted code: the block's own background shows through */
+/* two palettes in every block (vesper dark, github light): the theme picks */
+.code .shiki, .code .shiki span { color: var(--shiki-dark); }
+[data-theme="light"] .code .shiki, [data-theme="light"] .code .shiki span { color: var(--shiki-light); }
 .code pre.shiki { background: transparent !important; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }   /* long lines wrap: no sideways scrolling */
 .code code { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 
@@ -28,8 +37,16 @@ body {
   .doc-h2 { margin: 56px 0 18px; font-size: 15px; font-weight: 500; color: var(--fabric-text); }
   .doc-p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.65; color: var(--fabric-text-mid); }
 }
-.inline-code { font-family: var(--font-geist-mono), monospace; font-size: 12.5px; padding: 1px 6px; border-radius: 6px; background: var(--fabric-raised); color: var(--fabric-text); }
+.inline-code { font-family: var(--font-geist-mono), monospace; font-size: 12.5px; padding: 1px 6px; border-radius: 6px; background: var(--docs-raised); color: var(--fabric-text); }
 
 /* a variation: a dim name above it */
 .docs-variant { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .docs-variant__label { font-size: 12.5px; color: var(--fabric-text-dim); }
+
+/* Switching theme (components/docs/theme-toggle.tsx): the page cross-fades, and transitions are
+   held while the colours change over, so nothing fades on its own (the toggle's thumb still slides). */
+html[data-theme-switching] *:not([data-theme-toggle], [data-theme-toggle] *),
+html[data-theme-switching] *:not([data-theme-toggle], [data-theme-toggle] *)::before,
+html[data-theme-switching] *:not([data-theme-toggle], [data-theme-toggle] *)::after { transition: none !important; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 360ms; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }

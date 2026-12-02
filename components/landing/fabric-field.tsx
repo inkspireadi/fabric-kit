@@ -51,7 +51,7 @@ export function FabricField({ className }: { className?: string }) {
     const fs = `#version 300 es
       precision highp float;
       in vec3 vN; in vec2 vR; in float vS;
-      uniform vec2 uSize;
+      uniform vec2 uSize; uniform float uLight;
       out vec4 o;
       void main() {
         // where the cloth shows: from a third of the way down, fading at the sides and the bottom
@@ -73,9 +73,12 @@ export function FabricField({ className }: { className?: string }) {
         float lit = dot(n, K) / K.z;
         float dark = clamp((1.0 - lit) * 3.0, 0.0, 1.0);
         float lite = clamp((lit - 1.0) * 3.0, 0.0, 1.0);
-        float light = thread * 0.03 * (1.0 - dark * 0.7) * (1.0 - min(0.5, vS * 3.0)) + lite * 0.15;
-        float shade = dark * 0.26;
-        o = vec4(vec3(0.88) * light, light + shade) * show;
+        // dark: pale threads and a sheen over the dark page; light: grey threads on white, softer shade
+        float knit = thread * mix(0.03, 0.022, uLight) * (1.0 - dark * 0.7) * (1.0 - min(0.5, vS * 3.0));
+        float sheen = lite * 0.15 * (1.0 - uLight);
+        float shade = dark * mix(0.26, 0.1, uLight);
+        vec3 ink = mix(vec3(0.88), vec3(0.0), uLight);
+        o = vec4(ink * knit + vec3(0.88) * sheen, knit + sheen + shade) * show;
       }`;
     const sh = (type: number, src: string) => {
       const s = gl.createShader(type)!;
@@ -87,6 +90,7 @@ export function FabricField({ className }: { className?: string }) {
     const vsh = sh(gl.VERTEX_SHADER, vs), fsh = sh(gl.FRAGMENT_SHADER, fs);
     gl.attachShader(prog, vsh); gl.attachShader(prog, fsh); gl.linkProgram(prog); gl.useProgram(prog);
     const uSize = gl.getUniformLocation(prog, "uSize");
+    const uLight = gl.getUniformLocation(prog, "uLight");
     const vbo = gl.createBuffer(), ibo = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
     const attr = (name: string, size: number, off: number) => {
@@ -224,6 +228,7 @@ export function FabricField({ className }: { className?: string }) {
       gl.viewport(0, 0, cv.width, cv.height);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(uSize, W, H);
+      gl.uniform1f(uLight, document.documentElement.dataset.theme === "light" ? 1 : 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, V);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
       gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0);
@@ -270,7 +275,11 @@ export function FabricField({ className }: { className?: string }) {
     ro.observe(cv);
     const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) kick(); });
     io.observe(cv);
+    // the theme switched: draw it again in the new colours
+    const mo = new MutationObserver(() => draw());
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     return () => {
+      mo.disconnect();
       cancelAnimationFrame(raf);
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerleave", leave);

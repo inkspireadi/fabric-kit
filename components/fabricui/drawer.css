@@ -21,7 +21,7 @@
 .drawer__scrim:where(.fui-drawer, .fui-drawer *) {
   position: absolute;
   inset: 0;
-  background: rgb(0 0 0 / 0.5);
+  background: var(--fabric-scrim);
   opacity: var(--scrim, 0);
   pointer-events: none;
 }
@@ -40,7 +40,7 @@
   flex-direction: column;
   max-height: calc(100% - 52px);
   border-radius: 26px;
-  background: var(--fabric-panel);
+  background: var(--fabric-card);
   box-shadow: var(--fabric-edge);
   pointer-events: auto;
   touch-action: none;
@@ -86,3 +86,6 @@
 
 /* the scrim eases in and out on its own, and follows the sheet exactly while it moves */
 .drawer:not([data-moving]):not([data-dragging]) .drawer__scrim:where(.fui-drawer, .fui-drawer *) { transition: opacity 300ms ease-out; }
+
+/* light: the drawer is white, and with no shadow when it's not modal: its border sets it off */
+[data-theme="light"] .drawer:not([data-modal]) .drawer__sheet:where(.fui-drawer, .fui-drawer *) { box-shadow: var(--fabric-edge); }
