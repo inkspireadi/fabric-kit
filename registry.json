@@ -1177,6 +1177,38 @@
       ]
     },
     {
+      "name": "signature",
+      "type": "registry:ui",
+      "title": "Signature",
+      "description": "A pad to sign on, with ink that thins as you speed up. Pick an eraser and clear it as dust, a cloth wipe, a dither, a melt or a rewind.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/dither.json",
+        "http://localhost:3000/r/cloth-sheet.json",
+        "http://localhost:3000/r/button.json",
+        "http://localhost:3000/r/avatar.json",
+        "http://localhost:3000/r/select.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/signature.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/signature.tsx"
+        },
+        {
+          "path": "components/fabricui/signature.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/signature.css"
+        },
+        {
+          "path": "lib/fabricui/signature-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/signature-engine.js"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",

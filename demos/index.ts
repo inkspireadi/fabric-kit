@@ -28,6 +28,7 @@ export const demos = {
   "secret-reveal": dynamic(() => import("./secret-reveal-demo")),
   "select": dynamic(() => import("./select-demo")),
   "sheet": dynamic(() => import("./sheet-demo")),
+  "signature": dynamic(() => import("./signature-demo")),
   "skeleton": dynamic(() => import("./skeleton-demo")),
   "sortable": dynamic(() => import("./sortable-demo")),
   "switch": dynamic(() => import("./switch-demo")),
