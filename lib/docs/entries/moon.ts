@@ -3,7 +3,7 @@ import type { DocEntry } from "../../docs";
 const entry: DocEntry = {
   slug: "moon",
   title: "Moon",
-  group: "Display",
+  group: "Orbs",
   description: "An orb for an assistant's states: a small moon in 1-bit dots; an eclipse slides across it while it thinks.",
   files: ["components/fabricui/moon.tsx", "components/fabricui/moon.css", "lib/fabricui/moon-engine.js"],
   shared: ["lib/fabricui/mount.js"],

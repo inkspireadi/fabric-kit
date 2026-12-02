@@ -3,7 +3,7 @@ import type { DocEntry } from "../../docs";
 const entry: DocEntry = {
   slug: "ripple",
   title: "Ripple",
-  group: "Display",
+  group: "Orbs",
   description: "An orb for an assistant's states: a ball of 1-bit dots whose surface moves like cloth; creases chase across it while it thinks.",
   files: ["components/fabricui/ripple.tsx", "components/fabricui/ripple.css", "lib/fabricui/ripple-engine.js"],
   shared: ["lib/fabricui/mount.js"],

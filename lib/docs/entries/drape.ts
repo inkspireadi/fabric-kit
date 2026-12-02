@@ -3,7 +3,7 @@ import type { DocEntry } from "../../docs";
 const entry: DocEntry = {
   slug: "drape",
   title: "Drape",
-  group: "Display",
+  group: "Orbs",
   description: "An orb for an assistant's states: a cloth of 1-bit dots wrapped over an unseen ball; it lifts and settles while it thinks.",
   files: ["components/fabricui/drape.tsx", "components/fabricui/drape.css", "lib/fabricui/drape-engine.js"],
   shared: ["lib/fabricui/mount.js"],

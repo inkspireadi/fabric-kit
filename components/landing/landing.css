@@ -37,11 +37,16 @@
 
 
 /* one component per tile, shown large */
-.bento-bell .bento-bell__btn { width: 84px; height: 84px; padding: 0; border-radius: 26px; }
-.bento-bell .bento-bell__btn svg { width: 34px; height: 34px; }
-.bento-bell .badge-count { --h: 28px; top: -8px; right: -9px; padding: 0 8px; font-size: 14px; box-shadow: 0 0 0 3px var(--fabric-page); }
-/* at this size each number fills the whole count, so the roll carries it fully out of view */
-.bento-bell .badge-count > span { height: var(--h); line-height: var(--h); }
+/* the gradient: filling the whole tile, edge to edge, behind its caption; the caption's ink
+   follows the look: dark on a light base, white on a deep one, or the theme's own (on silk) */
+.bento-back { position: absolute; inset: 0; background: #f2a24a; }   /* (the warm base, until it draws) */
+.bento-back > .grad { position: absolute; inset: 0; border-radius: 0; }
+.bento-cap { position: relative; }
+.bento-grad .bento-cap h3, .bento-grad .bento-cap p { transition: color 600ms ease; }
+.bento-grad--dark .bento-cap h3 { color: #1b1206; }
+.bento-grad--dark .bento-cap p { color: rgb(27 18 6 / 0.62); }
+.bento-grad--light .bento-cap h3 { color: #fff; }
+.bento-grad--light .bento-cap p { color: rgb(255 255 255 / 0.75); }
 /* the map: in the middle of its tile (not where its own page puts it) */
 .bento-mp:where(.demo-map, .demo-map *) { position: relative; inset: auto; width: 100%; height: 100%; }
 .bento-tile .demo-map { width: 100%; height: 100%; }

@@ -844,6 +844,34 @@
       ]
     },
     {
+      "name": "gradient",
+      "type": "registry:ui",
+      "title": "Gradient",
+      "description": "An animated gradient that flows like liquid: glass ribbons with colour-split edges, soft folds of silk, a glow through reeded glass, colour woven into cloth, a beam of light pinched to a point, a glow of heat in thermal colours, or a mesh of drifting colour. The pointer stirs it; the library's dither finishes it.",
+      "registryDependencies": [
+        "http://localhost:3000/r/theme.json",
+        "http://localhost:3000/r/mount.json",
+        "http://localhost:3000/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/gradient.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/gradient.tsx"
+        },
+        {
+          "path": "components/fabricui/gradient.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/gradient.css"
+        },
+        {
+          "path": "lib/fabricui/gradient-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/gradient-engine.js"
+        }
+      ]
+    },
+    {
       "name": "hold-to-delete",
       "type": "registry:ui",
       "title": "Hold to delete",

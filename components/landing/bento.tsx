@@ -8,7 +8,7 @@ import { GooLiquid } from "@/components/fabricui/goo-liquid";
 import { HoldToDelete, type HoldToDeleteHandle } from "@/components/fabricui/hold-to-delete";
 import { Avatar, AvatarSpeaker } from "@/components/fabricui/avatar";
 import { ProgressRing } from "@/components/fabricui/progress";
-import { BadgeCount } from "@/components/fabricui/badge";
+import { Gradient, GRADIENT_COLORS, type GradientColorName } from "@/components/fabricui/gradient";
 import { FoldMap, type FoldMapHandle } from "@/components/fabricui/map";
 import { ClothDrop } from "@/lib/fabricui/cloth-drop";
 import { Dropzone, type DropzoneHandle } from "@/components/fabricui/dropzone";
@@ -132,13 +132,14 @@ function letGo(tile: HTMLElement | null) {
 
 /**
  * One tile: the live component in the middle, under a camera that can push in,
- * and its name and what it does under it. A showcase, like a product video:
+ * and its name and what it does under it (`back`: something filling the whole tile behind them). A showcase, like a product video:
  * the component plays itself and isn't for clicking (it's inert).
  */
-const Tile = React.forwardRef<HTMLElement, { title?: string; meta?: string; className?: string; children: React.ReactNode }>(
-  function Tile({ title, meta, className = "", children }, ref) {
+const Tile = React.forwardRef<HTMLElement, { title?: string; meta?: string; className?: string; back?: React.ReactNode; children: React.ReactNode }>(
+  function Tile({ title, meta, className = "", back, children }, ref) {
     return (
       <article ref={ref} data-reveal="tile" className={`bento-tile fui ${className}`}>
+        {back && <div className="bento-back" inert>{back}</div>}
         <div className="bento-stage"><div className="bento-zoom" inert>{children}</div></div>
         {title && (
           <div className="bento-cap">
@@ -350,29 +351,46 @@ function Files() {
   );
 }
 
-const BELL = ["M15.5 18C15.5 19.933 13.933 21.5 12 21.5C10.067 21.5 8.5 19.933 8.5 18", "M19.2311 18H4.76887C3.79195 18 3 17.208 3 16.2311C3 15.762 3.18636 15.3121 3.51809 14.9803L4.12132 14.3771C4.68393 13.8145 5 13.0514 5 12.2558V9.5C5 5.63401 8.13401 2.5 12 2.5C15.866 2.5 19 5.634 19 9.5V12.2558C19 13.0514 19.3161 13.8145 19.8787 14.3771L20.4819 14.9803C20.8136 15.3121 21 15.762 21 16.2311C21 17.208 20.208 18 19.2311 18Z"];
-/** The bell: the count rolls up; partway the camera leans in on the bell as the number rolls over. */
-function Counts() {
+/**
+ * The gradient, filling the tile: a little show of it, a step every few seconds: thermal and
+ * then silk, each turning from smooth to the library's dots and through a few colours (they
+ * blend). The caption's ink follows what's under it: dark on the warm base of the heat, white
+ * where the base is deep (on silk, the theme's own text, as silk is drawn on white in light).
+ */
+type Look = { variant: "thermal" | "silk"; colour?: GradientColorName; dots: boolean; ink: "dark" | "light" | "theme" };
+const LOOKS: Look[] = [
+  { variant: "thermal", dots: false, ink: "dark" },
+  { variant: "thermal", dots: true, ink: "dark" },
+  { variant: "thermal", colour: "violet", dots: true, ink: "dark" },
+  { variant: "thermal", colour: "violet", dots: false, ink: "dark" },
+  { variant: "thermal", colour: "mint", dots: false, ink: "light" },
+  { variant: "silk", dots: false, ink: "theme" },
+  { variant: "silk", dots: true, ink: "theme" },
+  { variant: "silk", colour: "rose", dots: true, ink: "theme" },
+  { variant: "silk", colour: "ember", dots: false, ink: "theme" },
+];
+function Heat() {
   const el = React.useRef<HTMLElement>(null);
-  const [n, setN] = React.useState(3);
-  const bump = () => setN(x => (x >= 12 ? (x >= 14 ? 3 : x === 12 ? 13 : 14) : x + 1));
-  usePlay(el, async ({ wait, zoom, q }) => {
-    for (let i = 0; i < 4; i++) { await wait(950); bump(); }
-    const bell = q(".badge-anchor");
-    if (bell) zoom(bell, 1.8);
-    await wait(1000);
-    for (let i = 0; i < 3; i++) { bump(); await wait(950); }
-    zoom(null);
-    await wait(1200);
-  });
-  const count = n > 12 ? 0 : n;   // after 12: cleared for a beat, then back from 3
+  const [i, setI] = React.useState(0);
+  const [near, setNear] = React.useState(false);
+  useLoop(el, 3200, () => setI(x => (x + 1) % LOOKS.length));
+  // only while it's on screen (or about to be): the page holds more drawing contexts than the
+  // browser keeps, and it drops the oldest; mounted as it comes into view, this one is the newest
+  React.useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "200px 0px" });
+    io.observe(el.current!);
+    return () => io.disconnect();
+  }, []);
+  const look = LOOKS[i];
   return (
-    <Tile ref={el} title="Badge" meta="Counts that roll in and out" className="bento-bell">
-      <BadgeCount count={count}>
-        <Button variant="soft" size="lg" className="bento-bell__btn" aria-label={`Notifications, ${count} unread`}>
-          <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">{BELL.map(d => <path key={d} d={d} />)}</svg>
-        </Button>
-      </BadgeCount>
+    <Tile
+      ref={el}
+      title="Gradient"
+      meta="Colour that flows, smooth or in dots"
+      className={`bento-grad bento-grad--${look.ink}`}
+      back={near && <Gradient variant={look.variant} colors={look.colour && GRADIENT_COLORS[look.colour]} dither={look.dots ? 1 : 0} interactive={false} />}
+    >
+      {null}
     </Tile>
   );
 }
@@ -587,12 +605,12 @@ export function Bento() {
   }, []);
   return (
     <section aria-label="Components" className="mx-auto max-w-[1400px] px-6 pb-28 pt-16">
-      {/* 4 across: Map (2×2) | Goo Slider (2) / Goo Liquid · Badge; Orbs (2) | Textarea (2) / Scrubber (2) | Avatar · Progress; Hold to delete (2) | Dropzone (2) */}
+      {/* 4 across: Map (2×2) | Goo Slider (2) / Goo Liquid · Gradient; Orbs (2) | Textarea (2) / Scrubber (2) | Avatar · Progress; Hold to delete (2) | Dropzone (2) */}
       <div className="bento-grid grid auto-rows-[380px] grid-cols-4 gap-3 max-lg:grid-cols-2 max-md:grid-cols-1">
         <Map />
         <Goo />
         <Liquid />
-        <Counts />
+        <Heat />
         <Orbs />
         <Comment />
         <Scrub />

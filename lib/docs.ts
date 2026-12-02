@@ -10,7 +10,7 @@ export type PropDoc = { name: string; type: string; default?: string; descriptio
 export type DocEntry = {
   slug: string;
   title: string;
-  group: "Inputs" | "Display" | "Overlays" | "Navigation";
+  group: "Inputs" | "Overlays" | "Navigation" | "Display" | "Backgrounds" | "Orbs";
   description: string;
   files: string[];
   shared: string[];
