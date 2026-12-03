@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandMark } from "@/components/brand-mark";
 
 const COLS: { title: string; links: [string, string][] }[] = [
-  { title: "Library", links: [["Components", "/docs/button"], ["Installation", "/docs/installation"], ["Docs", "/docs/installation"]] },
+  { title: "Library", links: [["Components", "/docs"], ["Installation", "/docs/installation"], ["Docs", "/docs/installation"]] },
   { title: "Company", links: [["Privacy", "/privacy"], ["Terms", "/terms"]] },
   { title: "Contact", links: [["Email", "mailto:hello@fabrickit.org"], ["X", "https://x.com/AdityaSur11"]] },
 ];

@@ -40,7 +40,7 @@ export default async function DocPage({ params }: Props) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: NAME, item: SITE },
-          { "@type": "ListItem", position: 2, name: "Components", item: `${SITE}/docs/button` },
+          { "@type": "ListItem", position: 2, name: "Components", item: `${SITE}/docs` },
           { "@type": "ListItem", position: 3, name: doc.title, item: `${SITE}/docs/${doc.slug}` },
         ],
       })} />

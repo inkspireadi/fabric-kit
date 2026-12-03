@@ -27,7 +27,7 @@ const parse = (s: string): string[] => { try { const v = JSON.parse(s); return A
 export function Sidebar({ groups }: { groups: NavGroup[] }) {
   const path = usePathname();
   const all: { label: string; items: { href: string; title: string }[] }[] = [
-    { label: "Get started", items: [{ href: "/docs/installation", title: "Installation" }] },
+    { label: "Get started", items: [{ href: "/docs", title: "Highlights" }, { href: "/docs/installation", title: "Installation" }] },
     ...groups.map(g => ({ label: g.label, items: g.items.map(it => ({ href: `/docs/${it.slug}`, title: it.title })) })),
   ];
   // (on the server, and in the first paint, every group is open)
@@ -43,7 +43,7 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
   return (
     <nav aria-label="Components" data-lenis-prevent className="fixed inset-y-0 left-0 w-[216px] overflow-y-auto overscroll-contain border-r border-white/[0.05] light:border-black/[0.06] px-5 py-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <div className="mb-[22px] flex h-7 items-center">
-        <Link href="/docs/installation" className="ml-2 flex items-center gap-[5px] text-[14px] font-medium text-[var(--fabric-text)]">
+        <Link href="/docs" className="ml-2 flex items-center gap-[5px] text-[14px] font-medium text-[var(--fabric-text)]">
           <BrandMark size={18} />
           Fabric Kit
         </Link>

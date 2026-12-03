@@ -17,7 +17,7 @@ export default function NotFound() {
         <p className="mb-0 mt-3 text-[15px] leading-[1.55] text-[var(--fabric-text-dim)]">It may have moved, or the address has a typo.</p>
         <div className="mt-7 flex gap-2">
           <Link href="/" className="fui-btn fui-btn--primary fui-btn--sm">Home</Link>
-          <Link href="/docs/button" className="fui-btn fui-btn--ghost fui-btn--sm">Browse components</Link>
+          <Link href="/docs" className="fui-btn fui-btn--ghost fui-btn--sm">Browse components</Link>
         </div>
       </div>
       <Footer />

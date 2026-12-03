@@ -16,7 +16,7 @@ const btn = (look: "primary" | "ghost") => `fui-btn fui-btn--${look} fui-btn--sm
 
 // the pages people look for
 const LINKS = [
-  ["Components", "/docs/button"],
+  ["Components", "/docs"],
   ["Docs", "/docs/installation"],
   ["Privacy", "/privacy"],
   ["Terms", "/terms"],
@@ -63,7 +63,7 @@ export function Hero() {
       <FabricField className="pointer-events-none absolute inset-0 -z-10 h-full w-full" />
       <Nav />
       <div className="mx-auto flex max-w-[1200px] flex-col items-center px-6 pb-24 pt-28 text-center max-sm:pt-20">
-        <div data-reveal="blur" className="mb-5"><Badge>{COUNT} components &amp; variants <Link href="/docs/button" className="text-[var(--fabric-text)]">Free to use</Link></Badge></div>
+        <div data-reveal="blur" className="mb-5"><Badge>{COUNT} components &amp; variants <Link href="/docs" className="text-[var(--fabric-text)]">Free to use</Link></Badge></div>
         <h1 data-reveal="words" style={{ "--d": "120ms" } as React.CSSProperties} className="m-0 max-w-[620px] text-balance text-[44px] font-medium leading-[1.02] tracking-[-0.03em] text-[var(--fabric-text)] max-sm:text-[34px]">
           <Words text="Components that move like real material" />
         </h1>
@@ -72,7 +72,7 @@ export function Hero() {
           Copy any component into your project with one command. It&apos;s yours from there.
         </p>
         <div data-reveal="up" style={{ "--d": "560ms" } as React.CSSProperties} className="mt-6 flex items-center gap-2">
-          <Link href="/docs/button" className={btn("primary")}>Browse components</Link>
+          <Link href="/docs" className={btn("primary")}>Browse components</Link>
         </div>
       </div>
     </section>

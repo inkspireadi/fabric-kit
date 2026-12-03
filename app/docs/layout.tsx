@@ -13,7 +13,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
       <main className="relative ml-[216px] min-h-screen px-10 py-10">
         {/* the theme toggle: top right of the page, level with the logo */}
         <div className="absolute right-6 top-6 z-10"><ThemeToggle /></div>
-        <div className="mx-auto max-w-[880px]">{children}</div>
+        <div className="mx-auto max-w-[880px] has-[.docs-wide]:max-w-[1240px]">{children}</div>
       </main>
     </>
   );

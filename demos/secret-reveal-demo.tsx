@@ -5,7 +5,7 @@ import { SecretReveal } from "@/components/fabricui/secret-reveal";
 import { Button } from "@/components/fabricui/button";
 import { Icon, I } from "./icon";
 
-const WORDS = ["orbit", "lantern", "velvet", "harbor", "thimble", "quartz", "meadow", "cinder", "falcon", "ribbon", "tundra", "mosaic"];
+export const WORDS = ["orbit", "lantern", "velvet", "harbor", "thimble", "quartz", "meadow", "cinder", "falcon", "ribbon", "tundra", "mosaic"];
 
 // the same recovery-phrase card as the original Secret reveal page
 export default function SecretRevealDemo() {
