@@ -9,7 +9,7 @@ export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 /**
- * Button. Squeezes a little when pressed; shows Fabric UI's focus ring for
+ * Button. Squeezes a little when pressed; shows Fabric Kit's focus ring for
  * the keyboard. Put an icon (an <svg>) before or after the label.
  */
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(

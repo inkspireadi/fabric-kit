@@ -4,8 +4,8 @@
   "title": "Radio group",
   "description": "One choice from a few: a list, or cards.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/goo-slide.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/goo-slide.json"
   ],
   "files": [
     {

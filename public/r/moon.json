@@ -4,8 +4,8 @@
   "title": "Moon",
   "description": "An orb for an assistant's states: a small moon in 1-bit dots; an eclipse slides across it while it thinks.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/mount.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/mount.json"
   ],
   "files": [
     {

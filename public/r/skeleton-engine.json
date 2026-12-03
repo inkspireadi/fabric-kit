@@ -2,9 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "skeleton-engine",
   "title": "skeleton-engine",
-  "description": "Fabric UI's shared skeleton-engine engine.",
+  "description": "Fabric Kit's shared skeleton-engine engine.",
   "registryDependencies": [
-    "http://localhost:3000/r/dither.json"
+    "https://fabrickit.org/r/dither.json"
   ],
   "files": [
     {

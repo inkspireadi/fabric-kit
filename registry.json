@@ -1,13 +1,13 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "fabricui",
-  "homepage": "http://localhost:3000",
+  "name": "fabrickit",
+  "homepage": "https://fabrickit.org",
   "items": [
     {
       "name": "theme",
       "type": "registry:theme",
-      "title": "Fabric UI theme",
-      "description": "Every colour, radius, focus ring and curve Fabric UI uses, as --fabric-* variables.",
+      "title": "Fabric Kit theme",
+      "description": "Every colour, radius, focus ring and curve Fabric Kit uses, as --fabric-* variables.",
       "css": {
         ":root, [data-theme=\"dark\"]": {
           "--fabric-page": "#111111",
@@ -179,7 +179,7 @@
       "name": "mount",
       "type": "registry:lib",
       "title": "mount",
-      "description": "Fabric UI's shared mount engine.",
+      "description": "Fabric Kit's shared mount engine.",
       "files": [
         {
           "path": "lib/fabricui/mount.js",
@@ -192,9 +192,9 @@
       "name": "cloth-drop",
       "type": "registry:lib",
       "title": "cloth-drop",
-      "description": "Fabric UI's shared cloth-drop engine.",
+      "description": "Fabric Kit's shared cloth-drop engine.",
       "registryDependencies": [
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -208,7 +208,7 @@
       "name": "dither",
       "type": "registry:lib",
       "title": "dither",
-      "description": "Fabric UI's shared dither engine.",
+      "description": "Fabric Kit's shared dither engine.",
       "files": [
         {
           "path": "lib/fabricui/dither.js",
@@ -221,7 +221,7 @@
       "name": "goo-slide",
       "type": "registry:lib",
       "title": "goo-slide",
-      "description": "Fabric UI's shared goo-slide engine.",
+      "description": "Fabric Kit's shared goo-slide engine.",
       "files": [
         {
           "path": "lib/fabricui/goo-slide.js",
@@ -234,9 +234,9 @@
       "name": "skeleton-engine",
       "type": "registry:lib",
       "title": "skeleton-engine",
-      "description": "Fabric UI's shared skeleton-engine engine.",
+      "description": "Fabric Kit's shared skeleton-engine engine.",
       "registryDependencies": [
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -250,10 +250,10 @@
       "name": "avatar-engine",
       "type": "registry:lib",
       "title": "avatar-engine",
-      "description": "Fabric UI's shared avatar-engine engine.",
+      "description": "Fabric Kit's shared avatar-engine engine.",
       "registryDependencies": [
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/cloth-drop.json"
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/cloth-drop.json"
       ],
       "files": [
         {
@@ -267,7 +267,7 @@
       "name": "goo",
       "type": "registry:lib",
       "title": "goo",
-      "description": "Fabric UI's shared goo engine.",
+      "description": "Fabric Kit's shared goo engine.",
       "files": [
         {
           "path": "lib/fabricui/goo.js",
@@ -280,9 +280,9 @@
       "name": "cloth-sheet",
       "type": "registry:lib",
       "title": "cloth-sheet",
-      "description": "Fabric UI's shared cloth-sheet engine.",
+      "description": "Fabric Kit's shared cloth-sheet engine.",
       "registryDependencies": [
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -298,10 +298,10 @@
       "title": "Accordion",
       "description": "Answers that unfold as cloth.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -327,10 +327,10 @@
       "title": "Avatar",
       "description": "People, small: initials or a weave made from their name.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -356,7 +356,7 @@
       "title": "Badge",
       "description": "Small labels for status, counts and tags.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json"
+        "https://fabrickit.org/r/theme.json"
       ],
       "files": [
         {
@@ -382,7 +382,7 @@
       "title": "Button",
       "description": "One button in three sizes and four looks. It squeezes a little when pressed.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json"
+        "https://fabrickit.org/r/theme.json"
       ],
       "files": [
         {
@@ -403,10 +403,10 @@
       "title": "Calendar",
       "description": "A range picker that drops open like fabric.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -432,10 +432,10 @@
       "title": "Chart",
       "description": "Area, bar and line. Hover a chart, or focus it and use the arrow keys.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/goo-slide.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/goo-slide.json"
       ],
       "files": [
         {
@@ -461,7 +461,7 @@
       "title": "Checkbox",
       "description": "Ink that fills from the centre.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json"
+        "https://fabrickit.org/r/theme.json"
       ],
       "files": [
         {
@@ -482,13 +482,13 @@
       "title": "Combobox",
       "description": "Type to find an option, or several.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/badge.json",
-        "http://localhost:3000/r/checkbox.json",
-        "http://localhost:3000/r/avatar.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/badge.json",
+        "https://fabrickit.org/r/checkbox.json",
+        "https://fabrickit.org/r/avatar.json"
       ],
       "files": [
         {
@@ -514,10 +514,10 @@
       "title": "Command menu",
       "description": "Search everything. Press ⌘K.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -543,10 +543,10 @@
       "title": "Context menu",
       "description": "Right-click for actions. It drops from the pointer like cloth.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -572,18 +572,18 @@
       "title": "Data table",
       "description": "Sort, search, select and page through records.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/goo-slide.json",
-        "http://localhost:3000/r/skeleton-engine.json",
-        "http://localhost:3000/r/avatar-engine.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/button.json",
-        "http://localhost:3000/r/checkbox.json",
-        "http://localhost:3000/r/skeleton.json",
-        "http://localhost:3000/r/badge.json",
-        "http://localhost:3000/r/avatar.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/goo-slide.json",
+        "https://fabrickit.org/r/skeleton-engine.json",
+        "https://fabrickit.org/r/avatar-engine.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/button.json",
+        "https://fabrickit.org/r/checkbox.json",
+        "https://fabrickit.org/r/skeleton.json",
+        "https://fabrickit.org/r/badge.json",
+        "https://fabrickit.org/r/avatar.json"
       ],
       "files": [
         {
@@ -609,11 +609,11 @@
       "title": "Date picker",
       "description": "Pick one date. It drops open like fabric.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/calendar.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/calendar.json"
       ],
       "files": [
         {
@@ -629,11 +629,11 @@
       "title": "Dialog",
       "description": "A confirmation that pops in with a ripple.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/button.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/button.json"
       ],
       "files": [
         {
@@ -659,8 +659,8 @@
       "title": "Drape",
       "description": "An orb for an assistant's states: a cloth of 1-bit dots wrapped over an unseen ball; it lifts and settles while it thinks.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json"
       ],
       "files": [
         {
@@ -686,10 +686,10 @@
       "title": "Drawer",
       "description": "A sheet from the bottom edge you can drag, flick and snap.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -715,11 +715,11 @@
       "title": "Dropdown menu",
       "description": "Actions, with a submenu that opens at once.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/context-menu.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/context-menu.json"
       ],
       "files": [
         {
@@ -745,12 +745,12 @@
       "title": "Dropzone",
       "description": "Drop files to upload. The drop area takes them like stretched fabric.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/button.json",
-        "http://localhost:3000/r/progress.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/button.json",
+        "https://fabrickit.org/r/progress.json"
       ],
       "files": [
         {
@@ -776,9 +776,9 @@
       "title": "Goo Slider",
       "description": "Press the knob and a drop of goo pulls up out of it with the value, then drips back in.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/goo.json",
-        "http://localhost:3000/r/mount.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/goo.json",
+        "https://fabrickit.org/r/mount.json"
       ],
       "files": [
         {
@@ -849,9 +849,9 @@
       "title": "Gradient",
       "description": "An animated gradient that flows like liquid: glass ribbons with colour-split edges, soft folds of silk, a glow through reeded glass, colour woven into cloth, a beam of light pinched to a point, a glow of heat in thermal colours, or a mesh of drifting colour. The pointer stirs it; the library's dither finishes it.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -877,10 +877,10 @@
       "title": "Hold to delete",
       "description": "Hold to confirm: a cloth is drawn over the row, or across the button.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-sheet.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-sheet.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -911,7 +911,7 @@
       "title": "Input",
       "description": "A field with a label, a hint, and cloth for errors.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json"
+        "https://fabrickit.org/r/theme.json"
       ],
       "files": [
         {
@@ -932,10 +932,10 @@
       "title": "Map",
       "description": "A cloth map of San Francisco. Hold it to fold it, drag the pin to a place. It stays dark in either theme, like a printed map.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -961,8 +961,8 @@
       "title": "Moon",
       "description": "An orb for an assistant's states: a small moon in 1-bit dots; an eclipse slides across it while it thinks.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json"
       ],
       "files": [
         {
@@ -988,11 +988,11 @@
       "title": "Popover",
       "description": "A small task, hanging from its bar.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/button.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/button.json"
       ],
       "files": [
         {
@@ -1018,9 +1018,9 @@
       "title": "Progress",
       "description": "How far along something is, with a dithered edge on the fill.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -1046,8 +1046,8 @@
       "title": "Radio group",
       "description": "One choice from a few: a list, or cards.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/goo-slide.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/goo-slide.json"
       ],
       "files": [
         {
@@ -1068,8 +1068,8 @@
       "title": "Ripple",
       "description": "An orb for an assistant's states: a ball of 1-bit dots whose surface moves like cloth; creases chase across it while it thinks.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json"
       ],
       "files": [
         {
@@ -1095,10 +1095,10 @@
       "title": "Scrubber",
       "description": "A rail of threads that swell under the pointer; each item's card drops in as cloth.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -1124,8 +1124,8 @@
       "title": "Secret Reveal",
       "description": "A sheer knit veil over something secret. Pull it off, or click it.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -1151,10 +1151,10 @@
       "title": "Select",
       "description": "A list that hangs from its field.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -1180,11 +1180,11 @@
       "title": "Sheet",
       "description": "A side panel pulled in like fabric.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/button.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/button.json"
       ],
       "files": [
         {
@@ -1210,13 +1210,13 @@
       "title": "Signature",
       "description": "A pad to sign on, with ink that thins as you speed up. Pick an eraser and clear it as dust, a cloth wipe, a dither, a melt or a rewind.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/cloth-sheet.json",
-        "http://localhost:3000/r/button.json",
-        "http://localhost:3000/r/avatar.json",
-        "http://localhost:3000/r/select.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/cloth-sheet.json",
+        "https://fabrickit.org/r/button.json",
+        "https://fabrickit.org/r/avatar.json",
+        "https://fabrickit.org/r/select.json"
       ],
       "files": [
         {
@@ -1242,10 +1242,10 @@
       "title": "Skeleton",
       "description": "Placeholders that shimmer with the library's dither, or ripple as fabric, while things load.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -1271,10 +1271,10 @@
       "title": "Sortable list",
       "description": "Pick a row up and drag it. It moves like fabric.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
       ],
       "files": [
         {
@@ -1300,8 +1300,8 @@
       "title": "Switch",
       "description": "A knob that leans into the move.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json"
       ],
       "files": [
         {
@@ -1327,11 +1327,11 @@
       "title": "Tabs",
       "description": "Switch views with panels, or a value with one compact control.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/goo-slide.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/goo-slide.json"
       ],
       "files": [
         {
@@ -1357,9 +1357,9 @@
       "title": "Textarea",
       "description": "Room to write: it grows, it counts, and it shakes on errors.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/input.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/input.json"
       ],
       "files": [
         {
@@ -1380,11 +1380,11 @@
       "title": "Toast",
       "description": "Notes that drop in from the top, and ones that follow an agent's work.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json",
-        "http://localhost:3000/r/cloth-drop.json",
-        "http://localhost:3000/r/dither.json",
-        "http://localhost:3000/r/button.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json",
+        "https://fabrickit.org/r/button.json"
       ],
       "files": [
         {
@@ -1410,8 +1410,8 @@
       "title": "Tooltip",
       "description": "Instant labels; neighbours show without a wait.",
       "registryDependencies": [
-        "http://localhost:3000/r/theme.json",
-        "http://localhost:3000/r/mount.json"
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json"
       ],
       "files": [
         {

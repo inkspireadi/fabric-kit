@@ -4,7 +4,7 @@
   "title": "Checkbox",
   "description": "Ink that fills from the centre.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json"
+    "https://fabrickit.org/r/theme.json"
   ],
   "files": [
     {

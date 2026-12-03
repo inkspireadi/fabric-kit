@@ -1,11 +1,11 @@
 // Writes registry.json from the docs list, then `shadcn build` turns it into
 // public/r/<name>.json — what `npx shadcn add <url>` downloads.
-// SITE_URL (default http://localhost:3000) is where the registry is served from.
+// SITE_URL (default https://fabrickit.org; set it to http://localhost:3000 to test installs locally) is where the registry is served from.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { execSync } from "node:child_process";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fabrickit.org";
 const url = name => `${SITE}/r/${name}.json`;
 
 // the docs entries (lib/docs/entries/*.ts; Node strips their types)
@@ -42,8 +42,8 @@ const items = [
   {
     name: "theme",
     type: "registry:theme",
-    title: "Fabric UI theme",
-    description: "Every colour, radius, focus ring and curve Fabric UI uses, as --fabric-* variables.",
+    title: "Fabric Kit theme",
+    description: "Every colour, radius, focus ring and curve Fabric Kit uses, as --fabric-* variables.",
     css: theme,
   },
   ...libs.map(f => {
@@ -53,7 +53,7 @@ const items = [
       name: libName(f),
       type: "registry:lib",
       title: libName(f),
-      description: `Fabric UI's shared ${libName(f)} engine.`,
+      description: `Fabric Kit's shared ${libName(f)} engine.`,
       ...(uses.length ? { registryDependencies: [...new Set(uses)].map(url) } : {}),
       files: [fileEntry(f)],
     };
@@ -71,7 +71,7 @@ const items = [
 
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
-  name: "fabricui",
+  name: "fabrickit",
   homepage: SITE,
   items,
 };

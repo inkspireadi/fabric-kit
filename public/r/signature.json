@@ -4,13 +4,13 @@
   "title": "Signature",
   "description": "A pad to sign on, with ink that thins as you speed up. Pick an eraser and clear it as dust, a cloth wipe, a dither, a melt or a rewind.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/mount.json",
-    "http://localhost:3000/r/dither.json",
-    "http://localhost:3000/r/cloth-sheet.json",
-    "http://localhost:3000/r/button.json",
-    "http://localhost:3000/r/avatar.json",
-    "http://localhost:3000/r/select.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/mount.json",
+    "https://fabrickit.org/r/dither.json",
+    "https://fabrickit.org/r/cloth-sheet.json",
+    "https://fabrickit.org/r/button.json",
+    "https://fabrickit.org/r/avatar.json",
+    "https://fabrickit.org/r/select.json"
   ],
   "files": [
     {

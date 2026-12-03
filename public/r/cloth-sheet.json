@@ -2,9 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "cloth-sheet",
   "title": "cloth-sheet",
-  "description": "Fabric UI's shared cloth-sheet engine.",
+  "description": "Fabric Kit's shared cloth-sheet engine.",
   "registryDependencies": [
-    "http://localhost:3000/r/dither.json"
+    "https://fabrickit.org/r/dither.json"
   ],
   "files": [
     {

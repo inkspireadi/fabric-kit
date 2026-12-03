@@ -1,4 +1,4 @@
-# Fabric UI
+# Fabric Kit
 
 Components made of cloth, goo and dither, distributed like shadcn/ui: people copy
 them into their project with the shadcn CLI and own the code from then on.
@@ -23,7 +23,7 @@ npm run build      # registry + production build
 ```
 
 `NEXT_PUBLIC_SITE_URL` sets the address the registry and install commands point at
-(default `http://localhost:3000`). Set it to the real domain when it's deployed.
+(default `https://fabrickit.org`; set it to `http://localhost:3000` to test installs locally).
 
 ## Adding a component
 
@@ -39,5 +39,5 @@ npx shadcn@latest add <site>/r/theme.json        # once
 npx shadcn@latest add <site>/r/goo-slider.json
 ```
 
-Or, with `"registries": { "@fabricui": "<site>/r/{name}.json" }` in their
-`components.json`: `npx shadcn@latest add @fabricui/goo-slider`.
+Or, with `"registries": { "@fabrickit": "<site>/r/{name}.json" }` in their
+`components.json`: `npx shadcn@latest add @fabrickit/goo-slider`.

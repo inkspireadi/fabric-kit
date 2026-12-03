@@ -4,18 +4,18 @@
   "title": "Data table",
   "description": "Sort, search, select and page through records.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/mount.json",
-    "http://localhost:3000/r/goo-slide.json",
-    "http://localhost:3000/r/skeleton-engine.json",
-    "http://localhost:3000/r/avatar-engine.json",
-    "http://localhost:3000/r/cloth-drop.json",
-    "http://localhost:3000/r/dither.json",
-    "http://localhost:3000/r/button.json",
-    "http://localhost:3000/r/checkbox.json",
-    "http://localhost:3000/r/skeleton.json",
-    "http://localhost:3000/r/badge.json",
-    "http://localhost:3000/r/avatar.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/mount.json",
+    "https://fabrickit.org/r/goo-slide.json",
+    "https://fabrickit.org/r/skeleton-engine.json",
+    "https://fabrickit.org/r/avatar-engine.json",
+    "https://fabrickit.org/r/cloth-drop.json",
+    "https://fabrickit.org/r/dither.json",
+    "https://fabrickit.org/r/button.json",
+    "https://fabrickit.org/r/checkbox.json",
+    "https://fabrickit.org/r/skeleton.json",
+    "https://fabrickit.org/r/badge.json",
+    "https://fabrickit.org/r/avatar.json"
   ],
   "files": [
     {

@@ -1,4 +1,4 @@
-"""Port a Cloth UI stylesheet to a Fabric UI CSS module: --token → --fabric-token."""
+"""Port a Cloth UI stylesheet to a Fabric Kit CSS module: --token → --fabric-token."""
 import re, sys
 names = re.findall(r'--fabric-([a-z0-9-]+):', open('styles/fabric.css').read())
 def port(css):

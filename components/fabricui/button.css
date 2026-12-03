@@ -1,6 +1,6 @@
 /*
  * Button — sizes sm (28px), md (34px, the default), lg (38px); looks primary,
- * ghost, soft, danger. Corners follow Fabric UI's roundness rule (40% of the
+ * ghost, soft, danger. Corners follow Fabric Kit's roundness rule (40% of the
  * height), so every size is the same shape. Squeezes a little when pressed;
  * a ring shows for keyboard focus.
  */

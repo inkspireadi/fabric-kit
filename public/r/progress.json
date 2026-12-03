@@ -4,9 +4,9 @@
   "title": "Progress",
   "description": "How far along something is, with a dithered edge on the fill.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/mount.json",
-    "http://localhost:3000/r/dither.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/mount.json",
+    "https://fabrickit.org/r/dither.json"
   ],
   "files": [
     {

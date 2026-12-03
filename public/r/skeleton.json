@@ -4,10 +4,10 @@
   "title": "Skeleton",
   "description": "Placeholders that shimmer with the library's dither, or ripple as fabric, while things load.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/mount.json",
-    "http://localhost:3000/r/cloth-drop.json",
-    "http://localhost:3000/r/dither.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/mount.json",
+    "https://fabrickit.org/r/cloth-drop.json",
+    "https://fabrickit.org/r/dither.json"
   ],
   "files": [
     {

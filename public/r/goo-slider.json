@@ -4,9 +4,9 @@
   "title": "Goo Slider",
   "description": "Press the knob and a drop of goo pulls up out of it with the value, then drips back in.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/goo.json",
-    "http://localhost:3000/r/mount.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/goo.json",
+    "https://fabrickit.org/r/mount.json"
   ],
   "files": [
     {

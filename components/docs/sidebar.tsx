@@ -44,7 +44,7 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
       <div className="mb-[22px] flex h-7 items-center">
         <Link href="/docs/installation" className="ml-2 flex items-center gap-[9px] text-[14px] font-medium text-[var(--fabric-text)]">
           <span className="size-5 rounded-[6px] bg-[var(--fabric-text)]" aria-hidden="true" />
-          Fabric UI
+          Fabric Kit
         </Link>
       </div>
       <div className="flex flex-col gap-3">

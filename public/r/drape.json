@@ -4,8 +4,8 @@
   "title": "Drape",
   "description": "An orb for an assistant's states: a cloth of 1-bit dots wrapped over an unseen ball; it lifts and settles while it thinks.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/mount.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/mount.json"
   ],
   "files": [
     {

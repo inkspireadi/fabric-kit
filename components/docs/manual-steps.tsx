@@ -52,7 +52,7 @@ export async function ManualSteps({ slug }: { slug: string }) {
   const steps: Step[] = [
     {
       title: "Add the theme (once)",
-      body: <>Every colour, radius and curve the components use, as <Code>--fabric-*</Code> variables. Save it as <Code>fabric.css</Code> next to your global CSS and import it there. If you&apos;ve added another Fabric UI component before, skip this.</>,
+      body: <>Every colour, radius and curve the components use, as <Code>--fabric-*</Code> variables. Save it as <Code>fabric.css</Code> next to your global CSS and import it there. If you&apos;ve added another Fabric Kit component before, skip this.</>,
       extra: <CodeBlock code={`@import "./fabric.css";`} lang="css" title="globals.css" />,
       files: [{ file: "fabric.css", code: theme }],
     },

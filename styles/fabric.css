@@ -1,7 +1,7 @@
 /*
- * fabric.css — Fabric UI's theme: every colour, radius, ring and curve the
+ * fabric.css — Fabric Kit's theme: every colour, radius, ring and curve the
  * components use, as --fabric-* variables (prefixed, so they never clash
- * with your own shadcn theme). Installed by `shadcn add @fabricui/theme`
+ * with your own shadcn theme). Installed by `shadcn add @fabrickit/theme`
  * (it lands in your global CSS) — or import this file once, globally.
  * Dark by default. For light, put data-theme="light" on <html> (or on any
  * element: the tokens follow it down the tree; data-theme="dark" turns back).
@@ -138,7 +138,7 @@
 }
 
 /*
- * The scope every Fabric UI component renders inside (its root has class
+ * The scope every Fabric Kit component renders inside (its root has class
  * "fui"). Component CSS is scoped with :where(.fui-<name>, .fui-<name> *), so it never reaches
  * the rest of your page. The components were designed at 14px.
  */

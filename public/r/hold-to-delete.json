@@ -4,10 +4,10 @@
   "title": "Hold to delete",
   "description": "Hold to confirm: a cloth is drawn over the row, or across the button.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/mount.json",
-    "http://localhost:3000/r/cloth-sheet.json",
-    "http://localhost:3000/r/dither.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/mount.json",
+    "https://fabrickit.org/r/cloth-sheet.json",
+    "https://fabrickit.org/r/dither.json"
   ],
   "files": [
     {

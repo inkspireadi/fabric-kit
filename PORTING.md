@@ -1,4 +1,4 @@
-# Porting a Cloth UI component to Fabric UI
+# Porting a Cloth UI component to Fabric Kit
 
 The prototype (`~/Desktop/Fabric Dev`, vanilla HTML/CSS/JS) is the source of truth.
 A port is a **carry-over, not a rewrite**: the engine, the CSS and the demo come across
@@ -99,7 +99,7 @@ Read those first.
 `group` and `title` as in the original side nav; `description` = the original page-head line.
 `files` = this component's own files (tsx, css, and its engine if no other component uses it).
 `shared` = every `lib/fabricui/*` file it imports, directly or through its engine, that isn't in
-`files` (e.g. `mount.js`, `cloth-drop.js`, `dither.js`, `goo.js`). `uses` = slugs of other Fabric UI
+`files` (e.g. `mount.js`, `cloth-drop.js`, `dither.js`, `goo.js`). `uses` = slugs of other Fabric Kit
 components its files import. `usage` = a short realistic example. `props` = every prop.
 
 ## Checking

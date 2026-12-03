@@ -4,8 +4,8 @@
   "title": "Ripple",
   "description": "An orb for an assistant's states: a ball of 1-bit dots whose surface moves like cloth; creases chase across it while it thinks.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/mount.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/mount.json"
   ],
   "files": [
     {

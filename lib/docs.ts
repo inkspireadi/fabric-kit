@@ -3,7 +3,7 @@
  * lib/docs/index.ts). The page for each shows a live preview,
  * the source, how to install it, how to use it, and
  * its props. `files` are the component's own files (shown in the Code tab and
- * shipped by the registry); `shared` are Fabric UI's shared engines it uses.
+ * shipped by the registry); `shared` are Fabric Kit's shared engines it uses.
  */
 export type PropDoc = { name: string; type: string; default?: string; description: string };
 
@@ -14,7 +14,7 @@ export type DocEntry = {
   description: string;
   files: string[];
   shared: string[];
-  /** other Fabric UI components this one's files import (installed with it) */
+  /** other Fabric Kit components this one's files import (installed with it) */
   uses?: string[];
   /** npm packages it needs */
   dependencies?: string[];
@@ -28,4 +28,4 @@ export const docs: DocEntry[] = entries;
 
 export const docBySlug = (slug: string) => docs.find(d => d.slug === slug);
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fabrickit.org";

@@ -4,10 +4,10 @@
   "title": "Sortable list",
   "description": "Pick a row up and drag it. It moves like fabric.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/mount.json",
-    "http://localhost:3000/r/cloth-drop.json",
-    "http://localhost:3000/r/dither.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/mount.json",
+    "https://fabrickit.org/r/cloth-drop.json",
+    "https://fabrickit.org/r/dither.json"
   ],
   "files": [
     {

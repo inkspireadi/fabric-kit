@@ -1,5 +1,5 @@
 """
-Port a Cloth UI stylesheet (from ~/Desktop/Fabric Dev) to Fabric UI, mechanically:
+Port a Cloth UI stylesheet (from ~/Desktop/Fabric Dev) to Fabric Kit, mechanically:
   - every selector is scoped:  .cal__body  →  .cal__body:where(.fui-x, .fui-x *)   (no specificity added)
     (only the element a rule styles is checked: it must be the scope element or
     inside it, so context outside the component, like a row it sits in, still works)

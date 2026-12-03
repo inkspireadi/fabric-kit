@@ -4,13 +4,13 @@
   "title": "Combobox",
   "description": "Type to find an option, or several.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/mount.json",
-    "http://localhost:3000/r/cloth-drop.json",
-    "http://localhost:3000/r/dither.json",
-    "http://localhost:3000/r/badge.json",
-    "http://localhost:3000/r/checkbox.json",
-    "http://localhost:3000/r/avatar.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/mount.json",
+    "https://fabrickit.org/r/cloth-drop.json",
+    "https://fabrickit.org/r/dither.json",
+    "https://fabrickit.org/r/badge.json",
+    "https://fabrickit.org/r/checkbox.json",
+    "https://fabrickit.org/r/avatar.json"
   ],
   "files": [
     {

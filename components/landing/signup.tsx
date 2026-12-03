@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Words } from "./reveal";
-import { Field, FieldHint, FieldError, FieldSuccess, Input } from "@/components/fabricui/input";
+import { Field, FieldError, FieldSuccess, Input } from "@/components/fabricui/input";
 import { Button } from "@/components/fabricui/button";
 
 // where sign-ups go: an email provider's form endpoint (Buttondown, Loops, Resend…), set once one is chosen.
@@ -59,10 +59,10 @@ export function Signup() {
               {state.kind === "sending" ? "Joining…" : "Notify me"}
             </Button>
           </div>
-          <span id="signup-msg" aria-live="polite" className="block min-h-[18px] text-center">
+          <span id="signup-msg" aria-live="polite" className="block min-h-[18px] pl-3">
             {state.kind === "error" ? <FieldError>{state.text}</FieldError>
               : state.kind === "done" ? <FieldSuccess>{state.text}</FieldSuccess>
-              : <FieldHint>Only for updates. We never share your email.</FieldHint>}
+              : null}
           </span>
         </Field>
       </form>

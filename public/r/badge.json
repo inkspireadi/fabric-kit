@@ -4,7 +4,7 @@
   "title": "Badge",
   "description": "Small labels for status, counts and tags.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json"
+    "https://fabrickit.org/r/theme.json"
   ],
   "files": [
     {

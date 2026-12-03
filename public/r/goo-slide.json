@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "goo-slide",
   "title": "goo-slide",
-  "description": "Fabric UI's shared goo-slide engine.",
+  "description": "Fabric Kit's shared goo-slide engine.",
   "files": [
     {
       "path": "lib/fabricui/goo-slide.js",

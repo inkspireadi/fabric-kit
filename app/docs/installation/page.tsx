@@ -9,7 +9,7 @@ export default function Installation() {
     <article>
       <h1 className="m-0 text-[22px] font-medium tracking-[-0.01em]">Installation</h1>
       <p className="doc-p mt-2">
-        Fabric UI components are copied into your project with the shadcn CLI, so the code is yours to read and change.
+        Fabric Kit components are copied into your project with the shadcn CLI, so the code is yours to read and change.
         They need React 19, and work with the Next.js App Router, Vite, or anything else that lets a component import
         its own .css file (the Next.js Pages Router doesn&apos;t). They take your app&apos;s font; they&apos;re designed with Geist.
       </p>
@@ -20,7 +20,7 @@ export default function Installation() {
 
       <h2 className="doc-h2">2. Add the theme (once)</h2>
       <p className="doc-p mb-5">
-        Every colour, radius, focus ring and curve Fabric UI uses, as <span className="inline-code">--fabric-*</span> variables. They&apos;re
+        Every colour, radius, focus ring and curve Fabric Kit uses, as <span className="inline-code">--fabric-*</span> variables. They&apos;re
         prefixed, so they never clash with your own theme. The CLI adds them to your global CSS.
       </p>
       <AddCommand target={`${SITE_URL}/r/theme.json`} />
@@ -42,13 +42,13 @@ export default function Installation() {
       </p>
       <CodeBlock code={`<ThemeProvider attribute="data-theme" defaultTheme="dark" themes={["dark", "light"]}>\n  {children}\n</ThemeProvider>`} lang="tsx" title="app/layout.tsx" />
 
-      <h2 className="doc-h2">Optional: the @fabricui name</h2>
+      <h2 className="doc-h2">Optional: the @fabrickit name</h2>
       <p className="doc-p mb-5">
         Add the registry to your <span className="inline-code">components.json</span> and you can install by name, like{" "}
-        <span className="inline-code">npx shadcn@latest add @fabricui/goo-slider</span>.
+        <span className="inline-code">npx shadcn@latest add @fabrickit/goo-slider</span>.
       </p>
       <CodeBlock
-        code={`{\n  "registries": {\n    "@fabricui": "${SITE_URL}/r/{name}.json"\n  }\n}`}
+        code={`{\n  "registries": {\n    "@fabrickit": "${SITE_URL}/r/{name}.json"\n  }\n}`}
         lang="json"
         title="components.json"
       />

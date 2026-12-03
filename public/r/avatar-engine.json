@@ -2,10 +2,10 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "avatar-engine",
   "title": "avatar-engine",
-  "description": "Fabric UI's shared avatar-engine engine.",
+  "description": "Fabric Kit's shared avatar-engine engine.",
   "registryDependencies": [
-    "http://localhost:3000/r/dither.json",
-    "http://localhost:3000/r/cloth-drop.json"
+    "https://fabrickit.org/r/dither.json",
+    "https://fabrickit.org/r/cloth-drop.json"
   ],
   "files": [
     {

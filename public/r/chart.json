@@ -4,10 +4,10 @@
   "title": "Chart",
   "description": "Area, bar and line. Hover a chart, or focus it and use the arrow keys.",
   "registryDependencies": [
-    "http://localhost:3000/r/theme.json",
-    "http://localhost:3000/r/mount.json",
-    "http://localhost:3000/r/dither.json",
-    "http://localhost:3000/r/goo-slide.json"
+    "https://fabrickit.org/r/theme.json",
+    "https://fabrickit.org/r/mount.json",
+    "https://fabrickit.org/r/dither.json",
+    "https://fabrickit.org/r/goo-slide.json"
   ],
   "files": [
     {

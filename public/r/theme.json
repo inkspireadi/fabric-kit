@@ -1,8 +1,8 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme",
-  "title": "Fabric UI theme",
-  "description": "Every colour, radius, focus ring and curve Fabric UI uses, as --fabric-* variables.",
+  "title": "Fabric Kit theme",
+  "description": "Every colour, radius, focus ring and curve Fabric Kit uses, as --fabric-* variables.",
   "css": {
     ":root, [data-theme=\"dark\"]": {
       "--fabric-page": "#111111",

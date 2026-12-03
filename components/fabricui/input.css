@@ -260,7 +260,7 @@ textarea.input[data-autogrow]:where(.fui-input, .fui-input *)::-webkit-scrollbar
 }
 
 /* Textarea's corner grip (textarea-grip.js): drag to resize. Not from the
-   original prototype — added in Fabric UI. Its three dots are goo; the
+   original prototype — added in Fabric Kit. Its three dots are goo; the
    engine pinches, stretches and wobbles them. */
 .textarea:where(.fui-input, .fui-input *) { position: relative; display: block; }
 .textarea > textarea.input:where(.fui-input, .fui-input *) { width: 100%; }
