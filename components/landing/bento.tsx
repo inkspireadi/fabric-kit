@@ -30,6 +30,28 @@ import "./landing.css";
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
+ * Runs `f` once the visitor has done anything (scrolled, moved the pointer, touched, typed): the
+ * tiles play only from then. While the page is still loading nobody is watching them, and on a
+ * slow phone their cloth would compete with the page getting started. Returns a cancel.
+ */
+let engaged = false;
+const waiting = new Set<() => void>();
+const ENGAGE = ["scroll", "wheel", "pointermove", "pointerdown", "touchstart", "keydown"] as const;
+function engage() {
+  if (engaged) return;
+  engaged = true;
+  ENGAGE.forEach(e => removeEventListener(e, engage, true));
+  waiting.forEach(f => f());
+  waiting.clear();
+}
+function onceEngaged(f: () => void): () => void {
+  if (engaged) { f(); return () => {}; }
+  if (!waiting.size) ENGAGE.forEach(e => addEventListener(e, engage, { capture: true, passive: true }));
+  waiting.add(f);
+  return () => { waiting.delete(f); };
+}
+
+/**
  * Runs `step` every `ms` while the tile is on screen (and never with reduced
  * motion), so the bento plays itself without costing anything off screen.
  */
@@ -38,13 +60,13 @@ function useLoop(ref: React.RefObject<HTMLElement | null>, ms: number, step: () 
   React.useEffect(() => { fn.current = step; });
   React.useEffect(() => {
     if (reduced()) return;
-    let t: ReturnType<typeof setInterval> | undefined;
+    let t: ReturnType<typeof setInterval> | undefined, gate = () => {};
     const io = new IntersectionObserver(([e]) => {
-      clearInterval(t);
-      if (e.isIntersecting) t = setInterval(() => fn.current(), ms);
-    }, { threshold: 0.35 });
+      clearInterval(t); gate();
+      if (e.isIntersecting) gate = onceEngaged(() => { t = setInterval(() => fn.current(), ms); });
+    }, { threshold: 0.5 });   // mostly on screen: one just peeking in (under the hero, say) waits
     io.observe(ref.current!);
-    return () => { clearInterval(t); io.disconnect(); };
+    return () => { clearInterval(t); gate(); io.disconnect(); };
   }, [ref, ms]);
 }
 
@@ -95,7 +117,15 @@ function usePlay(ref: React.RefObject<HTMLElement | null>, script: (p: Play) => 
       });
       const undo = (f: () => void) => { undos.push(f); };
       (async () => {
-        try { while (me === run) { undos = []; await fn.current({ wait, zoom, q, undo }); } }
+        try {
+          while (me === run) {
+            undos = [];
+            const t0 = performance.now();
+            await fn.current({ wait, zoom, q, undo });
+            // a round that ended at once (its component not built yet): wait, never spin
+            if (performance.now() - t0 < 100) await wait(300);
+          }
+        }
         catch { /* stopped */ }
       })();
     };
@@ -105,10 +135,11 @@ function usePlay(ref: React.RefObject<HTMLElement | null>, script: (p: Play) => 
       for (const f of undos.splice(0)) { try { f(); } catch { /* already let go */ } }
       cam.style.transition = "none"; cam.style.transform = ""; void cam.offsetWidth; cam.style.transition = "";
     };
+    let gate = () => {};
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !seen) { seen = true; start(); }
-      else if (!e.isIntersecting && seen) { seen = false; stop(); }
-    }, { threshold: 0.35 });
+      if (e.isIntersecting && !seen) { seen = true; gate = onceEngaged(() => { if (seen) start(); }); }
+      else if (!e.isIntersecting && seen) { seen = false; gate(); stop(); }
+    }, { threshold: 0.5 });   // mostly on screen: one just peeking in (under the hero, say) waits
     io.observe(tile);
     // a new size: stop, let go, and start again from the top once it settles
     let again: ReturnType<typeof setTimeout> | undefined;
@@ -117,10 +148,10 @@ function usePlay(ref: React.RefObject<HTMLElement | null>, script: (p: Play) => 
       if (!seen) return;
       stop();
       clearTimeout(again);
-      again = setTimeout(() => { if (seen) start(); }, 400);
+      again = setTimeout(() => { if (seen) gate = onceEngaged(() => { if (seen) start(); }); }, 400);
     });
     ro.observe(tile);
-    return () => { io.disconnect(); ro.disconnect(); clearTimeout(again); stop(); };
+    return () => { io.disconnect(); ro.disconnect(); clearTimeout(again); gate(); stop(); };
   }, [ref]);
 }
 
@@ -137,10 +168,23 @@ function letGo(tile: HTMLElement | null) {
  */
 const Tile = React.forwardRef<HTMLElement, { title?: string; meta?: string; className?: string; back?: React.ReactNode; children: React.ReactNode }>(
   function Tile({ title, meta, className = "", back, children }, ref) {
+    // the live component only as the tile comes near the screen (once): until then nothing is built,
+    // drawn or simulated for it, so the page loads (and a slow phone starts) with just what's in view
+    const [live, setLive] = React.useState(false);
+    const own = React.useRef<HTMLElement | null>(null);
+    const setRef = React.useCallback((el: HTMLElement | null) => {
+      own.current = el;
+      if (typeof ref === "function") ref(el); else if (ref) ref.current = el;
+    }, [ref]);
+    React.useEffect(() => {
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setLive(true); io.disconnect(); } }, { rootMargin: "300px 0px" });
+      io.observe(own.current!);
+      return () => io.disconnect();
+    }, []);
     return (
-      <article ref={ref} data-reveal="tile" className={`bento-tile fui ${className}`}>
+      <article ref={setRef} data-reveal="tile" className={`bento-tile fui ${className}`}>
         {back && <div className="bento-back" inert>{back}</div>}
-        <div className="bento-stage"><div className="bento-zoom" inert>{children}</div></div>
+        <div className="bento-stage"><div className="bento-zoom" inert>{live && children}</div></div>
         {title && (
           <div className="bento-cap">
             <h3>{title}</h3>

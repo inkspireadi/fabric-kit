@@ -166,5 +166,24 @@
   [data-reveal], .rv-w, .bento-cap { transition: none; }
 }
 
+/* The first screen (.rv-load: the hero and its bar) comes in on its own as the page paints, with the
+   same entrances in CSS: it doesn't wait for the scripts, which can take seconds on a slow phone and
+   would hold back the page's main text (and its LCP). Each ends on an explicit shown state, so the
+   hidden-until-data-in rules above can't pull it back. */
+@keyframes rv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rv-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes rv-down { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes rv-blur { from { opacity: 0; transform: translateY(12px); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes rv-word { from { opacity: 0; transform: translateY(0.4em); filter: blur(10px); } to { opacity: 1; transform: none; filter: none; } }
+.rv-load [data-reveal] { animation: rv-fade 850ms cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) both; }
+.rv-load [data-reveal="up"] { animation-name: rv-up; }
+.rv-load [data-reveal="down"] { animation-name: rv-down; }
+.rv-load [data-reveal="blur"] { animation-name: rv-blur; }
+.rv-load [data-reveal="words"] { animation: none; }
+.rv-load .rv-w { animation: rv-word 850ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--d, 0ms) + var(--w) * 55ms) both; }
+@media (prefers-reduced-motion: reduce) {
+  .rv-load [data-reveal], .rv-load .rv-w { animation-duration: 1ms; animation-delay: 0ms; }
+}
+
 /* light: the credit chip is flat (the 1px edge, no drop shadow) */
 [data-theme="light"] .land-credit { box-shadow: var(--fabric-edge); }

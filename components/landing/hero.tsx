@@ -56,7 +56,8 @@ export function Nav() {
 export function Hero() {
   const lit = "text-[var(--fabric-text)]";
   return (
-    <section className="relative isolate overflow-hidden">
+    // rv-load: its entrances play as the page paints, not once scripts have run (landing.css)
+    <section className="rv-load relative isolate overflow-hidden">
       <FabricField className="pointer-events-none absolute inset-0 -z-10 h-full w-full" />
       <Nav />
       <div className="mx-auto flex max-w-[1200px] flex-col items-center px-6 pb-24 pt-28 text-center max-sm:pt-20">
