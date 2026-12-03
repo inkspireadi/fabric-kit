@@ -611,7 +611,9 @@ export function Bento() {
     return () => document.removeEventListener("webglcontextlost", lost, true);
   }, []);
   return (
-    <section aria-label="Components" className="mx-auto max-w-[1400px] px-6 pb-28 pt-16">
+    <section aria-labelledby="bento-title" className="mx-auto max-w-[1400px] px-6 pb-28 pt-16">
+      {/* for screen readers and the page's outline (tiles are h3s under it) */}
+      <h2 id="bento-title" className="sr-only">Components</h2>
       {/* 4 across: Map (2×2) | Goo Slider (2) / Goo Liquid · Gradient; Orbs (2) | Textarea (2) / Scrubber (2) | Avatar · Progress; Hold to delete (2) | Dropzone (2) */}
       <div className="bento-grid grid auto-rows-[380px] grid-cols-4 gap-3 max-lg:grid-cols-2 max-md:grid-cols-1">
         <Map />

@@ -12,7 +12,7 @@ const GITHUB = "https://github.com/inkspireadi/fabric-ui";
 
 const btn = (look: "primary" | "ghost") => `fui-btn fui-btn--${look} fui-btn--sm`;
 
-// the pages people look for (Privacy and Terms are still to be written: they're linked now so the bar is final)
+// the pages people look for
 const LINKS = [
   ["Components", "/docs/button"],
   ["Docs", "/docs/installation"],
