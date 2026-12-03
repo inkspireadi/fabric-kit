@@ -12,7 +12,9 @@ const entry: DocEntry = {
     "lib/fabricui/holdbutton.js",
   ],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-sheet.js", "lib/fabricui/dither.js"],
-  usage: `import { HoldToDelete, HoldButton } from "@/components/fabricui/hold-to-delete";
+  usage: `"use client";
+
+import { HoldToDelete, HoldButton } from "@/components/fabricui/hold-to-delete";
 
 const FILES = [
   { name: "Q4 report.pdf", meta: "2.4 MB · Edited 2h ago" },

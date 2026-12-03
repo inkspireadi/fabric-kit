@@ -7,7 +7,9 @@ const entry: DocEntry = {
   description: "Right-click for actions. It drops from the pointer like cloth.",
   files: ["components/fabricui/context-menu.tsx", "components/fabricui/context-menu.css", "lib/fabricui/context-menu-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
-  usage: `import { ContextMenu } from "@/components/fabricui/context-menu";
+  usage: `"use client";
+
+import { ContextMenu } from "@/components/fabricui/context-menu";
 
 const ITEMS = [
   { id: "open", text: "Open", kbd: "⌘ O" },

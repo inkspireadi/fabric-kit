@@ -9,7 +9,9 @@ const entry: DocEntry = {
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
   // its engine borrows the context menu's pointer-path test (lib/fabricui/context-menu-engine.js)
   uses: ["context-menu"],
-  usage: `import { DropdownMenu } from "@/components/fabricui/dropdown";
+  usage: `"use client";
+
+import { DropdownMenu } from "@/components/fabricui/dropdown";
 
 const ITEMS = [
   { id: "settings", text: "Settings", kbd: "⌘ ," },

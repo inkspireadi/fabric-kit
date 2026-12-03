@@ -8,7 +8,9 @@ const entry: DocEntry = {
   files: ["components/fabricui/data-table.tsx", "components/fabricui/data-table.css", "lib/fabricui/data-table-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/goo-slide.js", "lib/fabricui/skeleton-engine.js", "lib/fabricui/avatar-engine.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
   uses: ["button", "checkbox", "skeleton", "badge", "avatar"],
-  usage: `import { DataTable, type DataTableColumn } from "@/components/fabricui/data-table";
+  usage: `"use client";
+
+import { DataTable, type DataTableColumn } from "@/components/fabricui/data-table";
 
 type Invoice = { id: number; customer: string; cents: number };
 const esc = (s: string) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);

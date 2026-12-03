@@ -13,10 +13,7 @@ import * as React from "react";
 import { Calendar, type DateRange } from "@/components/fabricui/calendar";
 
 export function TripDates() {
-  const [range, setRange] = React.useState<DateRange>(() => {
-    const t = new Date();
-    return { start: t, end: new Date(t.getFullYear(), t.getMonth(), t.getDate() + 4) };
-  });
+  const [range, setRange] = React.useState<DateRange>();
   return <Calendar value={range} onValueChange={setRange} />;
 }`,
   props: [

@@ -8,7 +8,9 @@ const entry: DocEntry = {
   files: ["components/fabricui/dropzone.tsx", "components/fabricui/dropzone.css", "lib/fabricui/dropzone-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
   uses: ["button", "progress"],
-  usage: `import { Dropzone, type UploadFn } from "@/components/fabricui/dropzone";
+  usage: `"use client";
+
+import { Dropzone, type UploadFn } from "@/components/fabricui/dropzone";
 
 // send one file, reporting 0–1 as it goes
 const upload: UploadFn = (file, { onProgress, signal }) =>

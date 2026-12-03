@@ -92,7 +92,7 @@ export function Calendar(props: CalendarProps) {
     const v = value !== undefined ? value : defaultValue;
     if (single) return { start: (v as Date | null | undefined) ?? null, end: null as Date | null };
     const r = v as DateRange | undefined;
-    return { start: r?.start ?? new Date(), end: r?.end ?? null };
+    return { start: r?.start ?? null, end: r?.end ?? null };   // (no date: the engine opens on today once mounted)
   });
   const [initialLabel] = React.useState(() => labelText(initial.start, initial.end, placeholder));
 

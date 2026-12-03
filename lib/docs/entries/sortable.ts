@@ -7,7 +7,9 @@ const entry: DocEntry = {
   description: "Pick a row up and drag it. It moves like fabric.",
   files: ["components/fabricui/sortable.tsx", "components/fabricui/sortable.css", "lib/fabricui/sortable-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
-  usage: `import { SortableList } from "@/components/fabricui/sortable";
+  usage: `"use client";
+
+import { SortableList } from "@/components/fabricui/sortable";
 
 const TASKS = [
   { title: "Write the announcement", meta: "Mon" },

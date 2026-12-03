@@ -7,7 +7,9 @@ const entry: DocEntry = {
   description: "Search everything. Press ⌘K.",
   files: ["components/fabricui/command.tsx", "components/fabricui/command.css", "lib/fabricui/command-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
-  usage: `import { CommandMenu } from "@/components/fabricui/command";
+  usage: `"use client";
+
+import { CommandMenu } from "@/components/fabricui/command";
 
 const ICONS = { plus: '<path d="M12 5V19M5 12H19" />' };
 

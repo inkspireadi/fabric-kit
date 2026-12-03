@@ -8,7 +8,9 @@ const entry: DocEntry = {
   files: ["components/fabricui/sheet.tsx", "components/fabricui/sheet.css", "lib/fabricui/sheet-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
   uses: ["button"],
-  usage: `import { Sheet } from "@/components/fabricui/sheet";
+  usage: `"use client";
+
+import { Sheet } from "@/components/fabricui/sheet";
 import { Button } from "@/components/fabricui/button";
 import { Field, FieldLabel, Input } from "@/components/fabricui/input";
 
