@@ -1,47 +1,98 @@
+<a href="https://fabrickit.org"><img src="https://fabrickit.org/opengraph-image" alt="Fabric Kit: components that move like real material" /></a>
+
 # Fabric Kit
 
-Components made of cloth, goo and dither, distributed like shadcn/ui: people copy
-them into their project with the shadcn CLI and own the code from then on.
+**Components that move like real material.** A free React library built on three effects: fabric, dither and goo.
+A dropdown hangs like cloth, a slider pulls up a drop of goo, a loading orb is drawn in 1-bit dots.
 
-## How it fits together
+You copy each component into your project with the [shadcn CLI](https://ui.shadcn.com/docs/cli), so the code is yours to
+read and change. No package to install, no lock-in.
 
-| Where | What |
-| --- | --- |
-| `components/fabricui/*` | The components (React, TSX) and their CSS (`fui-` classes). This is what gets installed. |
-| `lib/fabricui/*` | The engines: `goo.js`, `dither.js` (shared), and each effect's motion (`goo-slider-engine.js`, `veil.js`). Framework-free. |
-| `styles/fabric.css` | The theme: every token as a `--fabric-*` variable. Installed as the `theme` registry item. |
-| `lib/docs.ts` | One entry per component: title, description, its files, the shared engines it uses, usage, props. Drives the docs pages **and** the registry. |
-| `demos/*` | The live preview shown on each docs page. |
-| `scripts/build-registry.mjs` | Writes `registry.json` from `lib/docs.ts`, then `shadcn build` → `public/r/<name>.json`. |
+**[fabrickit.org](https://fabrickit.org)** · [Docs](https://fabrickit.org/docs/installation) · [Components](https://fabrickit.org/docs/button)
 
-## Commands
+## Install
+
+Fabric Kit needs React 19. It works with the Next.js App Router, Vite, or any setup that lets a component import its own
+`.css` file.
 
 ```bash
-npm run dev        # the docs site at http://localhost:3000
-npm run registry   # rebuild public/r/*.json
+# 1. set up shadcn, if your project doesn't have a components.json yet
+npx shadcn@latest init
+
+# 2. add the theme (once): every colour, radius and curve as --fabric-* variables
+npx shadcn@latest add https://fabrickit.org/r/theme.json
+
+# 3. add components
+npx shadcn@latest add https://fabrickit.org/r/goo-slider.json
+```
+
+Each component's page has its own command. To use short names instead, add the registry to your `components.json`:
+
+```json
+{
+  "registries": {
+    "@fabrickit": "https://fabrickit.org/r/{name}.json"
+  }
+}
+```
+
+```bash
+npx shadcn@latest add @fabrickit/goo-slider
+```
+
+### Light and dark
+
+Components are dark by default. Put `data-theme="light"` on `<html>`, or on any element, for light. Everything inside
+follows, canvas effects included.
+
+## Components
+
+| Group | Components |
+| --- | --- |
+| Inputs | Button, Calendar, Checkbox, Combobox, Date picker, Dropzone, Goo Slider, Hold to delete, Input, Radio group, Select, Signature, Switch, Textarea |
+| Overlays | Dialog, Drawer, Popover, Sheet, Toast, Tooltip |
+| Navigation | Accordion, Command menu, Context menu, Dropdown menu, Scrubber, Tabs |
+| Display | Avatar, Badge, Chart, Data table, Map, Progress, Secret Reveal, Skeleton, Sortable list |
+| Orbs | Drape, Moon, Ripple |
+| Backgrounds | Gradient |
+
+39 components, 91 with their variants. See them all moving at [fabrickit.org](https://fabrickit.org).
+
+## Running the site locally
+
+```bash
+npm install
+npm run dev        # the site and docs at http://localhost:3000
+npm run registry   # rebuild the installable files in public/r
 npm run build      # registry + production build
 ```
 
-`NEXT_PUBLIC_SITE_URL` sets the address the registry and install commands point at
-(default `https://fabrickit.org`; set it to `http://localhost:3000` to test installs locally).
+Set `NEXT_PUBLIC_SITE_URL=http://localhost:3000` to test installs against your local copy.
 
-## Adding a component
+### How it fits together
 
-1. Put the component in `components/fabricui/` (and its engine, if any, in `lib/fabricui/`).
-2. Add an entry to `lib/docs.ts`.
+| Where | What |
+| --- | --- |
+| `components/fabricui/` | The components (React and their CSS, with `fui-` classes). This is what gets installed. |
+| `lib/fabricui/` | The engines behind the effects (`goo.js`, `dither.js` and each component's motion). Plain JS, no framework. |
+| `styles/fabric.css` | The theme: every token as a `--fabric-*` variable. |
+| `lib/docs/entries/` | One entry per component: title, description, files, usage and props. Drives the docs pages and the registry. |
+| `demos/` | The live preview on each docs page. |
+| `scripts/build-registry.mjs` | Writes `registry.json` from the entries, then runs `shadcn build` into `public/r/`. |
+| `app/`, `components/landing/`, `components/docs/` | The website itself. |
+
+### Adding a component
+
+1. Put the component in `components/fabricui/`, and its engine, if it has one, in `lib/fabricui/`.
+2. Add an entry in `lib/docs/entries/`.
 3. Add a demo in `demos/` and register it in `demos/index.ts`.
-4. `npm run registry`.
+4. Run `npm run registry`.
 
-## Installing (what users do)
+## Feedback
 
-```bash
-npx shadcn@latest add <site>/r/theme.json        # once
-npx shadcn@latest add <site>/r/goo-slider.json
-```
-
-Or, with `"registries": { "@fabrickit": "<site>/r/{name}.json" }` in their
-`components.json`: `npx shadcn@latest add @fabrickit/goo-slider`.
+Found a bug or want a component? [Open an issue](https://github.com/inkspireadi/fabric-ui/issues), email
+[hello@fabrickit.org](mailto:hello@fabrickit.org), or find me on X at [@AdityaSur11](https://x.com/AdityaSur11).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+[MIT](LICENSE). Free for personal and commercial use.
