@@ -6,6 +6,7 @@ import { FabricField } from "./fabric-field";
 import "@/components/fabricui/button.css";
 import { Badge } from "@/components/fabricui/badge";
 import { COUNT } from "@/lib/seo";
+import { BrandMark } from "@/components/brand-mark";
 
 // the library's own small buttons, on links (same classes the Button component uses)
 // the code (the repo is private for now: make it public before launch, or this link will 404 for visitors)
@@ -26,8 +27,8 @@ export function Nav() {
   return (
     <header data-reveal="down" className="relative z-10 flex h-14 w-full items-center justify-between px-5 md:px-6">
       <div className="flex items-center gap-10">
-        <Link href="/" className="flex items-center gap-2.5 text-[14.5px] font-medium text-[var(--fabric-text)]">
-          <span className="size-[22px] rounded-[7px] bg-[var(--fabric-text)]" aria-hidden="true" />
+        <Link href="/" className="flex items-center gap-[5px] text-[15px] font-medium text-[var(--fabric-text)]">
+          <BrandMark size={20} />
           Fabric Kit
         </Link>
         <nav aria-label="Main" className="flex items-center gap-7 text-[14px] text-[var(--fabric-text-mid)] max-md:hidden">

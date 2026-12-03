@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { NAME } from "./seo";
+import { MARK_PATH } from "@/components/brand-mark";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -33,8 +34,8 @@ export async function ogImage({ kicker, title, line, path }: { kicker: string; t
           backgroundImage: "radial-gradient(rgba(255,255,255,0.07) 1.2px, transparent 1.4px)", backgroundSize: "12px 12px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div style={{ width: 40, height: 40, borderRadius: 12, background: "#ececec" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <svg width="44" height="44" viewBox="0 0 26 26"><path d={MARK_PATH} fill="#ececec" /></svg>
           <div style={{ fontSize: 34, fontWeight: 500, letterSpacing: "-0.01em" }}>{NAME}</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>

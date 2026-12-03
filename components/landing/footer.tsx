@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/brand-mark";
 
 const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Library", links: [["Components", "/docs/button"], ["Installation", "/docs/installation"], ["Docs", "/docs/installation"]] },
@@ -13,8 +14,8 @@ export function Footer() {
     <footer>
       <div data-reveal="up" className="mx-auto flex max-w-[1400px] justify-between gap-12 px-6 pb-10 pt-16 max-md:flex-col">
         <div className="max-w-[280px]">
-          <Link href="/" className="flex items-center gap-2.5 text-[14.5px] font-medium text-[var(--fabric-text)]">
-            <span className="size-[22px] rounded-[7px] bg-[var(--fabric-text)]" aria-hidden="true" />
+          <Link href="/" className="flex items-center gap-[5px] text-[15px] font-medium text-[var(--fabric-text)]">
+            <BrandMark size={20} />
             Fabric Kit
           </Link>
           <p className="mb-0 mt-4 text-[13.5px] leading-[1.55] text-[var(--fabric-text-dim)]">
