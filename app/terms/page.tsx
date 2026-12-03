@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Legal, Part } from "@/components/landing/legal";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Terms",
   description: "The terms for using the Fabric Kit site and its components.",
-};
+  path: "/terms",
+});
 
 export default function Terms() {
   return (

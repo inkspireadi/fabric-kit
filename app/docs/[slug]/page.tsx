@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { docs, docBySlug, SITE_URL } from "@/lib/docs";
+import { pageMeta, jsonLd, SITE, NAME } from "@/lib/seo";
 import { demos } from "@/demos";
 import { Preview, LIGHT_READY } from "@/components/docs/preview";
 import { CodeBlock } from "@/components/docs/code-block";
@@ -18,7 +19,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const doc = docBySlug((await params).slug);
-  return doc ? { title: doc.title, description: doc.description } : {};
+  return doc ? pageMeta({ title: `${doc.title} React Component`, description: `${doc.description} Free and open in ${NAME}, a React library: install it with one command.`, path: `/docs/${doc.slug}` }) : {};
 }
 
 // pages are prerendered at build time, so reading the sources here is fine
@@ -34,6 +35,15 @@ export default async function DocPage({ params }: Props) {
 
   return (
     <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: NAME, item: SITE },
+          { "@type": "ListItem", position: 2, name: "Components", item: `${SITE}/docs/button` },
+          { "@type": "ListItem", position: 3, name: doc.title, item: `${SITE}/docs/${doc.slug}` },
+        ],
+      })} />
       <header className="mb-8">
         <h1 className="m-0 text-[22px] font-medium tracking-[-0.01em] text-[var(--fabric-text)]">{doc.title}</h1>
         <p className="doc-p mt-2">{doc.description}</p>

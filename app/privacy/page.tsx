@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Legal, Part } from "@/components/landing/legal";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Privacy",
   description: "What Fabric Kit collects when you visit or install a component, and what it doesn't.",
-};
+  path: "/privacy",
+});
 
 export default function Privacy() {
   return (

@@ -1,8 +1,13 @@
+import { pageMeta } from "@/lib/seo";
 import { CodeBlock } from "@/components/docs/code-block";
 import { AddCommand } from "@/components/docs/install";
 import { SITE_URL } from "@/lib/docs";
 
-export const metadata = { title: "Installation" };
+export const metadata = pageMeta({
+  title: "Installation",
+  description: "Add Fabric Kit components to a React project with the shadcn CLI: one command per component, and the code is yours to change.",
+  path: "/docs/installation",
+});
 
 export default function Installation() {
   return (

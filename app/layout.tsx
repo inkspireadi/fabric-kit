@@ -5,14 +5,18 @@ import { themeScript } from "@/lib/theme";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { SITE, NAME, X_HANDLE } from "@/lib/seo";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://fabrickit.org"),
-  title: { default: "Fabric Kit", template: "%s · Fabric Kit" },
+  metadataBase: new URL(SITE),
+  applicationName: NAME,
+  title: { default: NAME, template: `%s · ${NAME}` },
   description: "Components made of cloth, goo and dither. Copy them into your project.",
+  openGraph: { type: "website", siteName: NAME, locale: "en_US" },
+  twitter: { card: "summary_large_image", creator: X_HANDLE },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
