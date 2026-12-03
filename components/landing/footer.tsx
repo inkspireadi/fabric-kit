@@ -4,7 +4,7 @@ import { BrandMark } from "@/components/brand-mark";
 const COLS: { title: string; links: [string, string][] }[] = [
   { title: "Library", links: [["Components", "/docs/button"], ["Installation", "/docs/installation"], ["Docs", "/docs/installation"]] },
   { title: "Company", links: [["Privacy", "/privacy"], ["Terms", "/terms"]] },
-  { title: "Follow", links: [["X", "https://x.com/AdityaSur11"]] },
+  { title: "Contact", links: [["Email", "mailto:hello@fabrickit.org"], ["X", "https://x.com/AdityaSur11"]] },
 ];
 
 /** The end of the page: the mark and a line, the links, and the small print. */
@@ -31,6 +31,8 @@ export function Footer() {
                   <li key={label}>
                     {href.startsWith("http")
                       ? <a className={link} href={href} target="_blank" rel="noreferrer">{label}</a>
+                      : href.startsWith("mailto:")
+                      ? <a className={link} href={href}>{label}</a>
                       : <Link className={link} href={href}>{label}</Link>}
                   </li>
                 ))}

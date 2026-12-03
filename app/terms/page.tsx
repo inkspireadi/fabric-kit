@@ -31,7 +31,8 @@ export default function Terms() {
       </Part>
       <Part title="Questions">
         <p>
-          Ask <a href="https://x.com/AdityaSur11" target="_blank" rel="noreferrer">@AdityaSur11 on X</a>.
+          Email <a href="mailto:hello@fabrickit.org">hello@fabrickit.org</a>, or ask{" "}
+          <a href="https://x.com/AdityaSur11" target="_blank" rel="noreferrer">@AdityaSur11 on X</a>.
         </p>
       </Part>
     </Legal>

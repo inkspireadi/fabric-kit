@@ -46,8 +46,8 @@ export default function Privacy() {
       </Part>
       <Part title="Changes and questions">
         <p>
-          If this changes, this page will say so, with a new date at the top. Questions:{" "}
-          <a href="https://x.com/AdityaSur11" target="_blank" rel="noreferrer">@AdityaSur11 on X</a>.
+          If this changes, this page will say so, with a new date at the top. Questions, or to have your email address
+          removed: <a href="mailto:hello@fabrickit.org">hello@fabrickit.org</a>.
         </p>
       </Part>
     </Legal>
