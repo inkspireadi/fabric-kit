@@ -167,17 +167,27 @@ function Map() {
   const el = React.useRef<HTMLElement>(null);
   const stage = React.useRef<HTMLDivElement>(null);
   const map = React.useRef<FoldMapHandle>(null);
+  const home = React.useRef<string | null>(null);   // the pin's label at home, where every round starts
   usePlay(el, async ({ wait, zoom, q, undo }) => {
+    const root = q(".fmap"), pin = q(".fmap__drop");
+    if (!root || !pin) return wait(300);   // not built yet
+    const key = (k: string) => pin.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
+    const label = () => pin.getAttribute("aria-label");
+    home.current ??= label();
+    const goHome = () => { for (let i = 0; i < 12 && label() !== home.current; i++) key("ArrowLeft"); };
+    // cut short (scrolled away, resized): fold it up and put the pin home, so the next round
+    // starts as this one did, folded, and unfolds again
+    undo(() => { key("Escape"); goHome(); void map.current?.close(); });
     await wait(1400);
     await map.current?.open();
-    const root = q(".fmap");
-    if (!root) return;
     for (let i = 0; i < 40 && !root.hasAttribute("data-open"); i++) await wait(100);   // lying flat, ready to hold
     await wait(800);
-    const r0 = root.getBoundingClientRect();
-    const at = (mx: number, my: number) => ({ x: r0.left + (mx / 600) * r0.width, y: r0.top + (my / 400) * r0.height });   // a point on the sheet (600 × 400)
-    // a light tug on the lower right corner, seen whole (no camera): the cloth lifts a touch, ripples, eases flat
-    const ev = (fx: number, fy: number, buttons = 1) => ({ clientX: r0.left + r0.width * fx, clientY: r0.top + r0.height * fy, pointerId: 1, pointerType: "mouse", button: 0, buttons });
+    // a light tug on the lower right corner, seen whole (no camera): the cloth lifts a touch, ripples,
+    // eases flat. Measured afresh every move: the page may scroll under the hand mid-tug
+    const ev = (fx: number, fy: number, buttons = 1) => {
+      const r = root.getBoundingClientRect();
+      return { clientX: r.left + r.width * fx, clientY: r.top + r.height * fy, pointerId: 1, pointerType: "mouse", button: 0, buttons };
+    };
     // a gentler hand than the map's own, for this tug only (it barely lifts the corner), put back after
     const F = ClothDrop.FOLD as { liftBase: number; lift: number };
     const hand = { liftBase: F.liftBase, lift: F.lift };
@@ -199,23 +209,19 @@ function Map() {
     window.dispatchEvent(new PointerEvent("pointerup", ev(0.884, 0.84, 0)));
     await wait(1600);
     putBack();
-    // the pin hops to Dolores Park, its card popping out as cloth (at rest: the card's cloth measures
-    //    the page as it starts); once it has settled the camera comes in on pin and card; out again,
-    //    the card folds away and the pin hops back
-    const pin = q(".fmap__drop");
-    if (pin) {
-      const key = (k: string) => pin.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true }));
-      undo(() => key("Escape"));
-      key("ArrowRight");
-      await wait(1100);
-      zoom(at(330, 190), 1.45);
-      await wait(2600);
-      zoom(null);
-      await wait(1300);
-      key("Escape"); await wait(700);
-      key("ArrowLeft"); await wait(1500);
-      key("Escape"); await wait(600);
-    }
+    // the pin hops to the next place, its card popping out as cloth; once it has settled the camera
+    //    comes in on pin and card, wherever they are; out again, the card folds away and the pin hops home
+    key("ArrowRight");
+    await wait(1100);
+    const card = q(".fmap-card");
+    const p = pin.getBoundingClientRect(), c = card?.hasAttribute("data-visible") ? card.getBoundingClientRect() : p;
+    zoom({ x: (Math.min(p.left, c.left) + Math.max(p.right, c.right)) / 2, y: (Math.min(p.top, c.top) + Math.max(p.bottom, c.bottom)) / 2 }, 1.45);
+    await wait(2600);
+    zoom(null);
+    await wait(1300);
+    key("Escape"); await wait(700);
+    goHome(); await wait(1500);
+    key("Escape"); await wait(600);
     await map.current?.close();
     await wait(2400);
   });
