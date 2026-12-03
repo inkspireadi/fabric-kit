@@ -13,8 +13,8 @@ export default function Terms() {
     <Legal title="Terms" updated="3 December 2026">
       <Part title="Using the components">
         <p>
-          The components are free to use. Copy them into your projects, personal or commercial, and change them however
-          you like: once installed, the code is yours.
+          The components are free to use under the MIT License. Copy them into your projects, personal or commercial, and
+          change them however you like: once installed, the code is yours.
         </p>
       </Part>
       <Part title="As they are">

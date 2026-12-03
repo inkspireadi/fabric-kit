@@ -41,3 +41,7 @@ npx shadcn@latest add <site>/r/goo-slider.json
 
 Or, with `"registries": { "@fabrickit": "<site>/r/{name}.json" }` in their
 `components.json`: `npx shadcn@latest add @fabrickit/goo-slider`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
