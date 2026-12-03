@@ -20,6 +20,7 @@ export const demos = {
   "dropzone": dynamic(() => import("./dropzone-demo")),
   "goo-slider": dynamic(() => import("./goo-slider-demo")),
   "hold-to-delete": dynamic(() => import("./hold-to-delete-demo")),
+  "id-card": dynamic(() => import("./id-card-demo")),
   "input": dynamic(() => import("./input-demo")),
   "map": dynamic(() => import("./map-demo")),
   "popover": dynamic(() => import("./popover-demo")),

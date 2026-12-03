@@ -72,7 +72,7 @@ export function Hero() {
           Copy any component into your project with one command. It&apos;s yours from there.
         </p>
         <div data-reveal="up" style={{ "--d": "560ms" } as React.CSSProperties} className="mt-6 flex items-center gap-2">
-          <Link href="/docs" className={btn("primary")}>Browse components</Link>
+          <Link href="/docs" className="fui-btn fui-btn--primary">Browse components</Link>
         </div>
       </div>
     </section>

@@ -17,7 +17,7 @@ async function geist(weight: number) {
 
 /**
  * A link preview in the site's look: the dark page with a faint dither of dots,
- * the mark and name, and the page's title and line.
+ * the mark and name, and the page's title and line. (⌘ is written "Cmd+": the image's font has no glyph for it.)
  */
 export async function ogImage({ kicker, title, line, path }: { kicker: string; title: string; line: string; path: string }) {
   const [regular, medium] = await Promise.all([geist(400), geist(500)]);
@@ -41,7 +41,7 @@ export async function ogImage({ kicker, title, line, path }: { kicker: string; t
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 26, color: "rgba(236,236,236,0.5)", marginBottom: 18 }}>{kicker}</div>
           <div style={{ fontSize: title.length > 24 ? 72 : 96, fontWeight: 500, letterSpacing: "-0.035em", lineHeight: 1.02, maxWidth: 980 }}>{title}</div>
-          <div style={{ fontSize: 30, color: "rgba(236,236,236,0.62)", marginTop: 26, lineHeight: 1.4, maxWidth: 940 }}>{line}</div>
+          <div style={{ fontSize: 30, color: "rgba(236,236,236,0.62)", marginTop: 26, lineHeight: 1.4, maxWidth: 940 }}>{line.replace(/⌘\s?/g, "Cmd+")}</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "rgba(236,236,236,0.42)" }}>
           <div>Fabric, dither and goo</div>

@@ -51,7 +51,7 @@ export default async function DocPage({ params }: Props) {
 
       <Preview dark={!LIGHT_READY.has(slug)}>{Demo ? <Demo /> : null}</Preview>
 
-      <h2 className="doc-h2">Installation</h2>
+      <h2 className="doc-h2 scroll-mt-8" id="installation">Installation</h2>
       <Tabs tabs={["Command", "Manual"]}>
         <div>
           <AddCommand target={`${SITE_URL}/r/${slug}.json`} />

@@ -8,7 +8,7 @@ A dropdown hangs like cloth, a slider pulls up a drop of goo, a loading orb is d
 You copy each component into your project with the [shadcn CLI](https://ui.shadcn.com/docs/cli), so the code is yours to
 read and change. No package to install, no lock-in.
 
-**[fabrickit.org](https://fabrickit.org)** · [Docs](https://fabrickit.org/docs/installation) · [Components](https://fabrickit.org/docs/button)
+**[fabrickit.org](https://fabrickit.org)** · [Docs](https://fabrickit.org/docs/installation) · [Components](https://fabrickit.org/docs)
 
 ## Install
 
@@ -52,11 +52,11 @@ follows, canvas effects included.
 | Inputs | Button, Calendar, Checkbox, Combobox, Date picker, Dropzone, Goo Slider, Hold to delete, Input, Radio group, Select, Signature, Switch, Textarea |
 | Overlays | Dialog, Drawer, Popover, Sheet, Toast, Tooltip |
 | Navigation | Accordion, Command menu, Context menu, Dropdown menu, Scrubber, Tabs |
-| Display | Avatar, Badge, Chart, Data table, Map, Progress, Secret Reveal, Skeleton, Sortable list |
+| Display | Avatar, Badge, Chart, Data table, ID card, Map, Progress, Secret Reveal, Skeleton, Sortable list |
 | Orbs | Drape, Moon, Ripple |
 | Backgrounds | Gradient |
 
-39 components, 91 with their variants. See them all moving at [fabrickit.org](https://fabrickit.org).
+40 components, 92 with their variants. See them all moving at [fabrickit.org](https://fabrickit.org).
 
 ## Running the site locally
 

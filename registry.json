@@ -906,6 +906,46 @@
       ]
     },
     {
+      "name": "id-card",
+      "type": "registry:ui",
+      "title": "ID card",
+      "description": "A woven fabric ID card on a stitched lanyard. Take hold of it and it swings and creases like cloth.",
+      "registryDependencies": [
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json"
+      ],
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/id-card.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/id-card.tsx"
+        },
+        {
+          "path": "components/fabricui/id-card.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/id-card.css"
+        },
+        {
+          "path": "lib/fabricui/id-card-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/id-card-engine.js"
+        },
+        {
+          "path": "lib/fabricui/id-card-cloth.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/id-card-cloth.js"
+        },
+        {
+          "path": "lib/fabricui/id-card-textures.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/id-card-textures.js"
+        }
+      ]
+    },
+    {
       "name": "input",
       "type": "registry:ui",
       "title": "Input",

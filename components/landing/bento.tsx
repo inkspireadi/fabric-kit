@@ -10,6 +10,7 @@ import { Avatar, AvatarSpeaker } from "@/components/fabricui/avatar";
 import { ProgressRing } from "@/components/fabricui/progress";
 import { Gradient, GRADIENT_COLORS, type GradientColorName } from "@/components/fabricui/gradient";
 import { FoldMap, type FoldMapHandle } from "@/components/fabricui/map";
+import { IdCard } from "@/components/fabricui/id-card";
 import { ClothDrop } from "@/lib/fabricui/cloth-drop";
 import { Dropzone, type DropzoneHandle } from "@/components/fabricui/dropzone";
 import { Scrubber } from "@/components/fabricui/scrubber";
@@ -21,8 +22,6 @@ import { Textarea } from "@/components/fabricui/textarea";
 import { FILES } from "@/demos/hold-to-delete-demo";
 import { MB, fakeUpload, CLIP, Svg } from "@/demos/dropzone-demo";
 import { TALK } from "@/demos/scrubber-demo";
-import { WORDS } from "@/demos/secret-reveal-demo";
-import { SecretReveal } from "@/components/fabricui/secret-reveal";
 import "@/demos/map-demo.css";
 import "@/demos/dropzone-demo.css";
 import "@/demos/scrubber-demo.css";
@@ -204,6 +203,18 @@ const WIDE = "col-span-2 max-md:col-span-1";
 /** Where a tile sits and what it opens: on the landing page it keeps its own place; Highlights links it. */
 type Place = { href?: string; className?: string; style?: React.CSSProperties };
 const TALL = "row-span-2 max-md:row-span-1";
+
+/**
+ * The ID card, already hanging on its strap: it plays on its own, like the other tiles (a light
+ * breeze, a slow turn now and then, the camera pushing in on the weave). It doesn't take the pointer.
+ */
+function Lanyard() {
+  return (
+    <Tile title="ID card" meta="A woven fabric ID card on a stitched strap" className={`bento-id ${WIDE} ${TALL}`}>
+      <IdCard entrance={false} autoplay zoom={false} className="bento-id-card" />
+    </Tile>
+  );
+}
 
 /**
  * The folded map: it unfolds a fold at a time; its corner gets a light tug
@@ -664,110 +675,25 @@ export function Bento() {
     <section aria-labelledby="bento-title" className="mx-auto max-w-[1400px] px-6 pb-28 pt-16">
       {/* for screen readers and the page's outline (tiles are h3s under it) */}
       <h2 id="bento-title" className="sr-only">Components</h2>
-      {/* 4 across: Map (2×2) | Goo Slider (2) / Goo Liquid · Gradient; Orbs (2) | Textarea (2) / Scrubber (2) | Avatar · Progress; Hold to delete (2) | Dropzone (2) */}
+      {/* 4 across: Map (2×2) | Goo Slider (2) / Goo Liquid · Gradient; Orbs (2) / Scrubber (2) | ID card (2×2); Textarea (2) | Avatar · Progress; Hold to delete (2) | Dropzone (2) */}
       <div className="bento-grid grid auto-rows-[380px] grid-cols-4 gap-3 max-lg:grid-cols-2 max-md:grid-cols-1">
         <Map />
         <Goo />
         <Liquid />
         <Heat />
         <Orbs />
-        <Comment />
+        <Lanyard />
         <Scrub />
+        <Comment />
         <Speakers />
         <Ring />
         <Files />
         <Upload />
       </div>
       <div data-reveal="up" className="mt-10 flex justify-center">
-        <Link href="/docs" className="fui-btn fui-btn--ghost fui-btn--sm">See all components</Link>
+        <Link href="/docs" className="fui-btn fui-btn--ghost">See all components</Link>
       </div>
     </section>
   );
 }
 
-/** One orb on its own, thinking. */
-const ORB_META: Record<string, string> = {
-  Moon: "An eclipse slides across a moon of dots",
-  Ripple: "Creases chase across a ball of dots",
-  Drape: "A cloth of dots lifts and settles",
-};
-function OneOrb({ name, href, className, style }: Place & { name: "Moon" | "Ripple" | "Drape" }) {
-  const Orb = ORBS.find(o => o.name === name)!.Orb;
-  return (
-    <Tile href={href} style={style} title={name} meta={ORB_META[name]} className={className}>
-      <Orb state="thinking" size={132} />
-    </Tile>
-  );
-}
-
-/** The recovery phrase from the Secret Reveal page: the knit veil is pulled off and drawn back over, on its own. */
-function Secret({ href, className, style }: Place) {
-  const el = React.useRef<HTMLElement>(null);
-  const [open, setOpen] = React.useState(false);
-  useLoop(el, 3200, () => setOpen(o => !o));
-  return (
-    <Tile ref={el} href={href} style={style} title="Secret Reveal" meta="A knit veil over what's secret" className={className}>
-      <div className="w-[min(340px,100%)] rounded-[var(--fabric-radius)] bg-[var(--fabric-card)] px-4 pb-4 pt-4 shadow-[var(--fabric-edge)]">
-        <p className="m-0 mb-3 text-[14px] font-medium text-[var(--fabric-text)]">Recovery phrase</p>
-        <SecretReveal revealed={open} onRevealedChange={setOpen} label="Reveal recovery phrase">
-          <div className="grid grid-cols-3 gap-2">
-            {WORDS.slice(0, 9).map((w, i) => (
-              <div key={w} className="flex h-[32px] items-center gap-2 rounded-[calc(32px*var(--fabric-roundness))] bg-[var(--fabric-surface)] px-2.5 text-[13px] text-[var(--fabric-text)] shadow-[var(--fabric-edge)]">
-                <span className="w-3 text-right text-[11.5px] tabular-nums text-[var(--fabric-text-faint)]">{i + 1}</span>
-                <span data-veil-cell>{w}</span>
-              </div>
-            ))}
-          </div>
-        </SecretReveal>
-      </div>
-    </Tile>
-  );
-}
-
-/**
- * Highlights: the components that show off fabric, dither and goo, each playing on its own in a
- * bento whose tiles take the size their component needs (one or two columns wide, as tall as it
- * wants). A tile opens its component's page.
- */
-// h: height in three columns; h2 (and full2: across both) in two, where one-column tiles pair up side by side
-const HL: { key: string; w: 1 | 2; h: number; h2?: number; full2?: boolean; render: (p: Place) => React.ReactNode }[] = [
-  // (heights chosen so each block closes flush: Map beside Moon over Ripple; Goo Slider over Hold to delete
-  // beside Gradient over Drape; Scrubber over Textarea beside Secret Reveal over Avatar; Dropzone beside Progress)
-  { key: "map", w: 2, h: 572, render: p => <Map {...p} /> },
-  { key: "moon", w: 1, h: 280, render: p => <OneOrb name="Moon" {...p} /> },
-  { key: "ripple", w: 1, h: 280, render: p => <OneOrb name="Ripple" {...p} /> },
-  { key: "goo-slider", w: 2, h: 300, render: p => <Goo {...p} /> },
-  { key: "gradient", w: 1, h: 380, h2: 420, render: p => <Heat {...p} /> },
-  { key: "hold-to-delete", w: 2, h: 360, render: p => <Files {...p} /> },
-  { key: "drape", w: 1, h: 280, h2: 420, render: p => <OneOrb name="Drape" {...p} /> },
-  { key: "scrubber", w: 2, h: 400, render: p => <Scrub {...p} /> },
-  { key: "secret-reveal", w: 1, h: 400, h2: 400, render: p => <Secret {...p} /> },
-  { key: "textarea", w: 2, h: 340, render: p => <Comment {...p} /> },
-  { key: "avatar", w: 1, h: 340, h2: 400, render: p => <Speakers {...p} /> },
-  { key: "dropzone", w: 2, h: 420, render: p => <Upload {...p} /> },
-  { key: "progress", w: 1, h: 420, h2: 340, full2: true, render: p => <Ring {...p} /> },
-];
-export function Highlights() {
-  // more cloth canvases than the browser keeps contexts for: hide one it drops (see Bento)
-  React.useEffect(() => {
-    const lost = (e: Event) => {
-      const cv = e.target as HTMLCanvasElement;
-      if (cv.closest(".fui")) cv.style.visibility = "hidden";
-    };
-    document.addEventListener("webglcontextlost", lost, true);
-    return () => document.removeEventListener("webglcontextlost", lost, true);
-  }, []);
-  return (
-    <div className="hl-grid">
-      {HL.map(t => (
-        <React.Fragment key={t.key}>
-          {t.render({
-            href: `/docs/${t.key}`,
-            className: `${t.w === 2 ? "hl-wide" : ""} ${t.full2 ? "hl-full2" : ""}`,
-            style: { "--h3": `${t.h}px`, "--r3": `span ${(t.h + 12) / 2}`, "--h2": `${t.h2 ?? t.h}px`, "--r2": `span ${((t.h2 ?? t.h) + 12) / 2}` } as React.CSSProperties,
-          })}
-        </React.Fragment>
-      ))}
-    </div>
-  );
-}

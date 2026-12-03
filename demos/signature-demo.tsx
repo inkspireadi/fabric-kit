@@ -39,7 +39,7 @@ function curve(pts: [number, number][], per = 12): SignatureStroke {
 
 // (drawn for a 548px pad: moved over to sit in the middle of it)
 const at = (s: SignatureStroke): SignatureStroke => s.map(p => ({ ...p, x: p.x + 82, y: p.y + 40 }));
-const SAMPLE: SignatureStroke[] = [curve(LETTERS), curve(UNDERLINE, 18), [{ x: 140, y: 80, w: 2.6 }]].map(at);
+export const SAMPLE: SignatureStroke[] = [curve(LETTERS), curve(UNDERLINE, 18), [{ x: 140, y: 80, w: 2.6 }]].map(at);
 
 export default function SignatureDemo() {
   const sig = React.useRef<SignatureHandle>(null);

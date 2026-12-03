@@ -39,7 +39,7 @@
 /* one component per tile, shown large */
 /* the gradient: filling the whole tile, edge to edge, behind its caption; the caption's ink
    follows the look: dark on a light base, white on a deep one, or the theme's own (on silk) */
-.bento-back { position: absolute; inset: 0; background: #f2a24a; }   /* (the warm base, until it draws) */
+.bento-back { position: absolute; inset: 0; }   /* no colour of its own: the tile's surface shows until the effect draws */
 .bento-back > .grad { position: absolute; inset: 0; border-radius: 0; }
 .bento-cap { position: relative; }
 .bento-grad .bento-cap h3, .bento-grad .bento-cap p { transition: color 600ms ease; }
@@ -52,6 +52,11 @@
 .bento-tile .demo-map { width: 100%; height: 100%; }
 /* the map is a fixed 600 wide, nearly the tile's width: no side padding, and centred
    even when the tile is narrower than it (it spills evenly both sides, not to the right) */
+/* the ID card: its strap runs from the tile's top edge, the card hanging over the whole tile (caption included) */
+.bento-id .bento-stage { position: absolute; inset: 0; mask-image: none; }
+.bento-id .bento-zoom { display: block; padding: 0; }
+.bento-id-card.bento-id-card { width: 100%; height: 100%; }
+.bento-id .bento-cap { margin-top: auto; }
 .bento-map .bento-zoom { padding: 24px 0; grid-template-columns: 100%; }
 .bento-map .demo-map { width: 600px; justify-self: center; }
 /* the orbs: three in a row, spaced out across the wide tile */
@@ -134,9 +139,9 @@
 .land-signup-row .fui-btn { --h: 36px; padding: 0 16px; }
 
 /* the maker's credit: floats in the bottom right corner, above everything, a touch of shadow to lift it off the page */
-.land-credit { position: fixed; right: 20px; bottom: 20px; z-index: 50; --h: 32px; padding: 0 12px; background: var(--fabric-surface); box-shadow: var(--fabric-edge), 0 8px 24px rgb(0 0 0 / 0.45); color: var(--fabric-text-mid); transition: color 150ms ease-out, background-color 150ms ease-out, transform 150ms var(--fabric-ease-out); }
-.land-credit:hover { color: var(--fabric-text); background: var(--fabric-raised); }
-.land-credit { --h: 36px; padding: 0 14px 0 6px; gap: 8px; }
+.fui-btn.land-credit { position: fixed; right: 20px; bottom: 20px; z-index: 50; --h: 32px; padding: 0 12px; background: var(--fabric-surface); box-shadow: var(--fabric-edge), 0 8px 24px rgb(0 0 0 / 0.45); color: var(--fabric-text-mid); transition: color 150ms ease-out, background-color 150ms ease-out, transform 150ms var(--fabric-ease-out); }
+.fui-btn.land-credit:hover { color: var(--fabric-text); background: var(--fabric-raised); }
+.fui-btn.land-credit { --h: 36px; padding: 0 14px 0 6px; gap: 8px; }
 /* the picture fills the Avatar's circle */
 .land-credit__face { overflow: hidden; }
 .land-credit__face img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -186,7 +191,7 @@
 }
 
 /* light: the credit chip is flat (the 1px edge, no drop shadow) */
-[data-theme="light"] .land-credit { box-shadow: var(--fabric-edge); }
+[data-theme="light"] .fui-btn.land-credit { box-shadow: var(--fabric-edge); }
 
 /* Highlights (the docs' first page): the tiles as a masonry bento, each as tall as its component wants
    (rows of 2px, so a tile spans its own height plus the gap) and one or two columns wide; packed dense */
@@ -200,9 +205,19 @@
   .hl-grid > .hl-full2 { grid-column: span 2; }
 }
 @media (max-width: 820px) { .hl-grid { grid-template-columns: minmax(0, 1fr); } .hl-grid > .hl-wide, .hl-grid > .hl-full2 { grid-column: auto; } }
-/* a tile that opens its component: the whole tile is the link */
-.bento-open { position: absolute; inset: 0; z-index: 4; border-radius: inherit; }
-.bento-open:focus-visible { outline: 2px solid var(--fabric-focus); outline-offset: -2px; }
-.bento-tile[data-link] { transition: box-shadow 200ms ease; }
-.bento-tile[data-link]:hover { box-shadow: var(--fabric-edge), inset 0 0 0 1px rgb(255 255 255 / 0.14); }
-[data-theme="light"] .bento-tile[data-link]:hover { box-shadow: var(--fabric-edge), inset 0 0 0 1px rgb(0 0 0 / 0.14); }
+/* a Highlights card: the component live and usable in the middle, its name under it, and a button in
+   the corner (on hover or focus; always on touch screens) to its page's install command */
+.hl-stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; padding: 52px 24px 16px; }   /* (room at the top for the Install button) */
+.hl-stage .fui-sortable { width: min(380px, 100%); }   /* (a narrow card: the list fits it) */
+/* a card whose component fills it edge to edge (the ID card): the scene takes the pointer, the
+   caption floats over it */
+.hl-back-card .hl-stage, .hl-back-card .bento-cap { pointer-events: none; }
+.hl-id-card.hl-id-card { width: 100%; height: 100%; border-radius: 0; }
+.hl-stage .demo-switch { width: min(360px, 100%); }
+.bento-map .hl-stage { padding: 24px 0; grid-template-columns: 100%; overflow: hidden; }
+/* (.hl-card .hl-open, not .hl-open: it beats .fui-btn's `all: unset` whichever stylesheet loads last) */
+.hl-card .hl-open { position: absolute; top: 14px; right: 14px; z-index: 5; gap: 5px; opacity: 0; transform: translateY(-4px); transition: opacity 180ms ease, transform 180ms ease; }
+.hl-card .hl-open .icon { width: 14px; height: 14px; }
+.hl-card:hover .hl-open, .hl-card:focus-within .hl-open { opacity: 1; transform: none; }
+@media (hover: none) { .hl-card .hl-open { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hl-card .hl-open { transition: none; } }
