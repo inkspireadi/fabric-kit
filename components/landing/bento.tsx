@@ -374,10 +374,11 @@ function Heat() {
   const [i, setI] = React.useState(0);
   const [near, setNear] = React.useState(false);
   useLoop(el, 3200, () => setI(x => (x + 1) % LOOKS.length));
-  // only while it's on screen (or about to be): the page holds more drawing contexts than the
-  // browser keeps, and it drops the oldest; mounted as it comes into view, this one is the newest
+  // mounted once, as it first comes near, and kept (it pauses itself off screen): the browser keeps
+  // only so many drawing contexts and drops the oldest, so one made afresh on every pass would
+  // knock out the map's cloth
   React.useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: "200px 0px" });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); io.disconnect(); } }, { rootMargin: "200px 0px" });
     io.observe(el.current!);
     return () => io.disconnect();
   }, []);
