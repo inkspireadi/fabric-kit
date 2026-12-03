@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMeta({
   absoluteTitle: true,
   description: `A free React component library built on three effects: fabric, dither and goo. ${COUNT} components and variants, each copied into your project with one command.`,
   path: "/",
+  ownImage: true,
 });
 
 /** The landing page: the hero, then the components, playing. */

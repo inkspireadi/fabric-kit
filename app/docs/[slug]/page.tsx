@@ -19,7 +19,7 @@ type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const doc = docBySlug((await params).slug);
-  return doc ? pageMeta({ title: `${doc.title} React Component`, description: `${doc.description} Free and open in ${NAME}, a React library: install it with one command.`, path: `/docs/${doc.slug}` }) : {};
+  return doc ? pageMeta({ title: `${doc.title} React Component`, description: `${doc.description} Free and open in ${NAME}, a React library: install it with one command.`, path: `/docs/${doc.slug}`, ownImage: true }) : {};
 }
 
 // pages are prerendered at build time, so reading the sources here is fine

@@ -13,14 +13,21 @@ export const COUNT = 92;
  * same for link previews (Open Graph, and X). Next fills in the preview image
  * from the nearest opengraph-image file.
  */
-export function pageMeta({ title, description, path, absoluteTitle = false }: { title: string; description: string; path: string; absoluteTitle?: boolean }): Metadata {
+const SHARE_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: `${NAME}: ${TAGLINE}` };
+
+export function pageMeta({ title, description, path, absoluteTitle = false, ownImage = false }: { title: string; description: string; path: string; absoluteTitle?: boolean; ownImage?: boolean }): Metadata {
+  // ownImage: the page has its own opengraph-image file (the home page, each component's page)
+  const og = ownImage ? {} : { images: [SHARE_IMAGE] };
+  const tw = ownImage ? {} : { images: [SHARE_IMAGE.url] };
   const full = absoluteTitle ? title : `${title} · ${NAME}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: NAME, locale: "en_US", url: path, title: full, description },
-    twitter: { card: "summary_large_image", creator: X_HANDLE, title: full, description },
+    // the site's preview image, for pages without their own: setting openGraph here would
+    // otherwise drop the one they inherit (and given here, it would beat a page's own file)
+    openGraph: { type: "website", siteName: NAME, locale: "en_US", url: path, title: full, description, ...og },
+    twitter: { card: "summary_large_image", creator: X_HANDLE, title: full, description, ...tw },
   };
 }
 

@@ -167,8 +167,9 @@ function letGo(tile: HTMLElement | null) {
  * and its name and what it does under it (`back`: something filling the whole tile behind them). A showcase, like a product video:
  * the component plays itself and isn't for clicking (it's inert).
  */
-const Tile = React.forwardRef<HTMLElement, { title?: string; meta?: string; className?: string; back?: React.ReactNode; href?: string; style?: React.CSSProperties; children: React.ReactNode }>(
-  function Tile({ title, meta, className = "", back, href, style, children }, ref) {
+const Tile = React.forwardRef<HTMLElement, { title?: string; meta?: string; className?: string; back?: React.ReactNode; href?: string; style?: React.CSSProperties; early?: boolean; children: React.ReactNode }>(
+  // early: built as soon as the page has loaded, wherever it is (for one that takes a moment to get ready)
+  function Tile({ title, meta, className = "", back, href, style, early = false, children }, ref) {
     // the live component only as the tile comes near the screen (once): until then nothing is built,
     // drawn or simulated for it, so the page loads (and a slow phone starts) with just what's in view
     const [live, setLive] = React.useState(false);
@@ -178,7 +179,7 @@ const Tile = React.forwardRef<HTMLElement, { title?: string; meta?: string; clas
       if (typeof ref === "function") ref(el); else if (ref) ref.current = el;
     }, [ref]);
     React.useEffect(() => {
-      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setLive(true); io.disconnect(); } }, { rootMargin: "300px 0px" });
+      const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setLive(true); io.disconnect(); } }, { rootMargin: early ? "4000px 0px" : "300px 0px" });
       io.observe(own.current!);
       return () => io.disconnect();
     }, []);
@@ -210,7 +211,7 @@ const TALL = "row-span-2 max-md:row-span-1";
  */
 function Lanyard() {
   return (
-    <Tile title="ID card" meta="A woven fabric ID card on a stitched strap" className={`bento-id ${WIDE} ${TALL}`}>
+    <Tile early title="ID card" meta="A woven fabric ID card on a stitched strap" className={`bento-id ${WIDE} ${TALL}`}>
       <IdCard entrance={false} autoplay zoom={false} className="bento-id-card" />
     </Tile>
   );
