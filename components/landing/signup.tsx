@@ -5,8 +5,8 @@ import { Words } from "./reveal";
 import { Field, FieldError, FieldSuccess, Input } from "@/components/fabricui/input";
 import { Button } from "@/components/fabricui/button";
 
-// where sign-ups go: an email provider's form endpoint (Buttondown, Loops, Resend…), set once one is chosen.
-// Until then nothing is sent anywhere, and the form says so.
+// where sign-ups go: the Loops form endpoint (https://app.loops.so/api/newsletter-form/<form id>), public by
+// design, so it needs no key. Until it's set nothing is sent anywhere, and the form says so.
 const ENDPOINT = process.env.NEXT_PUBLIC_SUBSCRIBE_URL;
 
 type State = { kind: "idle" | "sending" | "done" | "error"; text?: string };
@@ -24,7 +24,10 @@ export function Signup() {
     if (!ENDPOINT) return setState({ kind: "error", text: "Sign-ups open at launch. Check back soon." });
     setState({ kind: "sending" });
     try {
-      const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
+      // a form post (what Loops' form endpoint takes), tagged with where it came from
+      const body = new URLSearchParams({ email, source: "fabrickit.org", userGroup: "Component updates" });
+      const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body });
+      if (res.status === 429) return setState({ kind: "error", text: "Too many tries just now. Wait a minute and try again." });
       if (!res.ok) throw new Error(String(res.status));
       setState({ kind: "done", text: "You're on the list. We'll write when something new lands." });
     } catch {

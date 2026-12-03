@@ -10,7 +10,7 @@ import { BrandMark } from "@/components/brand-mark";
 
 // the library's own small buttons, on links (same classes the Button component uses)
 // the code (the repo is private for now: make it public before launch, or this link will 404 for visitors)
-const GITHUB = "https://github.com/inkspireadi/fabric-ui";
+const GITHUB = "https://github.com/inkspireadi/fabric-kit";
 
 const btn = (look: "primary" | "ghost") => `fui-btn fui-btn--${look} fui-btn--sm`;
 

@@ -90,7 +90,7 @@ Set `NEXT_PUBLIC_SITE_URL=http://localhost:3000` to test installs against your l
 
 ## Feedback
 
-Found a bug or want a component? [Open an issue](https://github.com/inkspireadi/fabric-ui/issues), email
+Found a bug or want a component? [Open an issue](https://github.com/inkspireadi/fabric-kit/issues), email
 [hello@fabrickit.org](mailto:hello@fabrickit.org), or find me on X at [@AdityaSur11](https://x.com/AdityaSur11).
 
 ## License
