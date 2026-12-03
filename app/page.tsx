@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { pageMeta, jsonLd, SITE, NAME, TAGLINE } from "@/lib/seo";
-import { docs } from "@/lib/docs";
+import { pageMeta, jsonLd, SITE, NAME, TAGLINE, COUNT } from "@/lib/seo";
 import { Hero } from "@/components/landing/hero";
 import { Bento } from "@/components/landing/bento";
 import { Testimonials } from "@/components/landing/testimonials";
@@ -13,7 +12,7 @@ import { Reveal } from "@/components/landing/reveal";
 export const metadata: Metadata = pageMeta({
   title: `${NAME} · ${TAGLINE}`,
   absoluteTitle: true,
-  description: `A free React component library built on three effects: fabric, dither and goo. Copy any of ${docs.length} components into your project with one command.`,
+  description: `A free React component library built on three effects: fabric, dither and goo. ${COUNT} components and variants, each copied into your project with one command.`,
   path: "/",
 });
 
@@ -26,7 +25,7 @@ export default function Home() {
         "@graph": [
           { "@type": "WebSite", "@id": `${SITE}/#site`, url: SITE, name: NAME, description: TAGLINE, inLanguage: "en" },
           {
-            "@type": "SoftwareSourceCode", name: NAME, url: SITE, description: `A free React component library built on fabric, dither and goo: ${docs.length} components, copied into your project with one command.`,
+            "@type": "SoftwareSourceCode", name: NAME, url: SITE, description: `A free React component library built on fabric, dither and goo: ${COUNT} components and variants, copied into your project with one command.`,
             programmingLanguage: ["TypeScript", "React"], runtimePlatform: "Web browser", isAccessibleForFree: true,
           },
         ],
