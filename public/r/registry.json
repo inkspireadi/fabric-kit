@@ -427,6 +427,35 @@
       ]
     },
     {
+      "name": "card-stack",
+      "type": "registry:ui",
+      "title": "Card stack",
+      "description": "A deck of cards made of cloth. Take hold of the top one and it lifts where you hold it; flick it and it's thrown off, flapping, to the back.",
+      "registryDependencies": [
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/card-stack.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/card-stack.tsx"
+        },
+        {
+          "path": "components/fabricui/card-stack.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/card-stack.css"
+        },
+        {
+          "path": "lib/fabricui/card-stack-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/card-stack-engine.js"
+        }
+      ]
+    },
+    {
       "name": "chart",
       "type": "registry:ui",
       "title": "Chart",
@@ -1468,6 +1497,35 @@
           "path": "lib/fabricui/tooltip-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/tooltip-engine.js"
+        }
+      ]
+    },
+    {
+      "name": "zipper",
+      "type": "registry:ui",
+      "title": "Zipper",
+      "description": "Cloth zipped shut over something. Pull the tab: the teeth part one by one and the flaps peel away.",
+      "registryDependencies": [
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/cloth-sheet.json",
+        "https://fabrickit.org/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/zipper.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/zipper.tsx"
+        },
+        {
+          "path": "components/fabricui/zipper.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/zipper.css"
+        },
+        {
+          "path": "lib/fabricui/zipper-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/zipper-engine.js"
         }
       ]
     }

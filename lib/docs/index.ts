@@ -39,5 +39,7 @@ import toast from "./entries/toast";
 import tooltip from "./entries/tooltip";
 import moon from "./entries/moon";
 import gradient from "./entries/gradient";
+import zipper from "./entries/zipper";
+import cardStack from "./entries/card-stack";
 
-export const entries = [button, input, textarea, calendar, datePicker, select, combobox, checkbox, radio, switchEntry, gooSlider, dropzone, holdToDelete, signature, dialog, sheet, drawer, popover, tooltip, toast, dropdown, contextMenu, command, tabs, scrubber, accordion, avatar, badge, skeleton, progress, dataTable, chart, sortable, map, idCard, secretReveal, moon, gradient, ripple, drape];
+export const entries = [button, input, textarea, calendar, datePicker, select, combobox, checkbox, radio, switchEntry, gooSlider, dropzone, holdToDelete, zipper, signature, dialog, sheet, drawer, popover, tooltip, toast, dropdown, contextMenu, command, tabs, scrubber, accordion, avatar, badge, skeleton, progress, dataTable, chart, sortable, cardStack, map, idCard, secretReveal, moon, gradient, ripple, drape];
