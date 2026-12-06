@@ -40,7 +40,7 @@ export type PullToRefreshProps = {
 
 /**
  * Pull to refresh, in cloth. At the top of the list, pull it down (drag it,
- * or scroll up past the top) and the list is a sheet of cloth in your hand:
+ * or with a finger; scrolling only scrolls) and the list is a sheet of cloth in your hand:
  * its top edge dips to your finger and folds fan out from it. Let go past the
  * line and it springs back, hangs open over a spinner while onRefresh runs,
  * then slides shut.

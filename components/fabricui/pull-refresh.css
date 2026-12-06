@@ -69,8 +69,10 @@
   z-index: 1;
   overflow-y: auto;
   overscroll-behavior-y: contain;
-  scrollbar-width: thin;
+  /* scrolls, with no scrollbar showing */
+  scrollbar-width: none;
 }
+.ptr-scroll:where(.fui-pull-refresh, .fui-pull-refresh *)::-webkit-scrollbar { display: none; }
 .ptr-content:where(.fui-pull-refresh, .fui-pull-refresh *) {
   min-height: 100%;
   background: var(--fabric-card);
