@@ -20,6 +20,8 @@ export type DocEntry = {
   dependencies?: string[];
   usage: string;
   props: PropDoc[];
+  /** just added: a "New" badge beside it in the sidebar (take it off after a few weeks) */
+  isNew?: boolean;
 };
 
 import { entries } from "./docs/index";

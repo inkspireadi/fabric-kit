@@ -6,8 +6,10 @@ import { usePathname } from "next/navigation";
 import { BrandMark } from "@/components/brand-mark";
 import { DOCS_CLOSED_KEY, groupToken } from "@/lib/theme";
 import { ThemeToggle } from "@/components/docs/theme-toggle";
+import { Badge } from "@/components/fabricui/badge";
 
-export type NavGroup = { label: string; items: { slug: string; title: string }[] };
+export type NavGroup = { label: string; items: { slug: string; title: string; isNew?: boolean }[] };
+type NavItem = { href: string; title: string; isNew?: boolean };
 
 const KEY = DOCS_CLOSED_KEY;   // the groups someone closed, remembered between visits
 
@@ -32,9 +34,9 @@ const parse = (s: string): string[] => { try { const v = JSON.parse(s); return A
  */
 export function Sidebar({ groups }: { groups: NavGroup[] }) {
   const path = usePathname();
-  const all: { label: string; items: { href: string; title: string }[] }[] = [
+  const all: { label: string; items: NavItem[] }[] = [
     { label: "Get started", items: [{ href: "/docs", title: "Highlights" }, { href: "/docs/installation", title: "Installation" }] },
-    ...groups.map(g => ({ label: g.label, items: g.items.map(it => ({ href: `/docs/${it.slug}`, title: it.title })) })),
+    ...groups.map(g => ({ label: g.label, items: g.items.map(it => ({ href: `/docs/${it.slug}`, title: it.title, isNew: it.isNew })) })),
   ];
   // (on the server, and in the first paint, every group is open)
   const closed = parse(React.useSyncExternalStore(store.subscribe, store.get, () => "[]"));
@@ -110,7 +112,7 @@ export function Sidebar({ groups }: { groups: NavGroup[] }) {
   );
 }
 
-function Group({ label, items, path, open, onToggle }: { label: string; items: { href: string; title: string }[]; path: string; open: boolean; onToggle: () => void }) {
+function Group({ label, items, path, open, onToggle }: { label: string; items: NavItem[]; path: string; open: boolean; onToggle: () => void }) {
   const id = React.useId();
   return (
     <div data-group={groupToken(label)}>
@@ -149,6 +151,7 @@ function Group({ label, items, path, open, onToggle }: { label: string; items: {
                     className={`flex h-[30px] items-center rounded-[9px] px-2.5 text-[13.5px] transition-colors ${on ? "bg-[var(--docs-raised)] text-[var(--fabric-text)]" : "text-[var(--fabric-text-mid)] hover:bg-white/[0.03] light:hover:bg-black/[0.03] hover:text-[var(--fabric-text)]"}`}
                   >
                     {it.title}
+                    {it.isNew && <Badge size="sm" variant="danger" className="ml-auto">New</Badge>}
                   </Link>
                 </li>
               );

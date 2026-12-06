@@ -4,6 +4,7 @@ const entry: DocEntry = {
   slug: "zipper",
   title: "Zipper",
   group: "Inputs",
+  isNew: true,
   description: "Cloth zipped shut over something. Pull the tab: the teeth part one by one and the flaps peel away.",
   files: ["components/fabricui/zipper.tsx", "components/fabricui/zipper.css", "lib/fabricui/zipper-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-sheet.js", "lib/fabricui/dither.js"],

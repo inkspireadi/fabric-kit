@@ -1,0 +1,84 @@
+/*
+ * Pull to refresh (lib/fabricui/pull-refresh-engine.js): pull the list down
+ * from the top and it's cloth in your hand; past the line, it refreshes.
+ *
+ *   <div class="ptr">
+ *     <div class="ptr-status"> spinner, <span class="ptr-label"> </div>
+ *     <div class="ptr-scroll"> <div class="ptr-content"> the list </div> </div>
+ *     <canvas class="ptr-canvas">
+ */
+.ptr:where(.fui-pull-refresh, .fui-pull-refresh *) {
+  position: relative;
+  width: 380px;
+  max-width: 100%;
+  height: 336px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--fabric-card);
+  border-radius: var(--fabric-radius);
+}
+/* its edge, over the list (which would cover an edge drawn on the box itself) */
+.ptr:where(.fui-pull-refresh, .fui-pull-refresh *)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow: var(--fabric-edge);
+  pointer-events: none;
+}
+
+/* behind the list, uncovered as it's pulled down */
+.ptr-status:where(.fui-pull-refresh, .fui-pull-refresh *) {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--fabric-text-dim);
+  opacity: 0;
+  transform: translateY(calc(min(var(--ptr-pull, 0px), 56px) * 0.5 - 28px));
+  pointer-events: none;
+}
+.ptr[data-state] .ptr-status:where(.fui-pull-refresh, .fui-pull-refresh *) { opacity: min(1, calc(var(--ptr-p, 0) * 1.4)); }
+.ptr[data-state="ready"] .ptr-status:where(.fui-pull-refresh, .fui-pull-refresh *),
+.ptr[data-state="refreshing"] .ptr-status:where(.fui-pull-refresh, .fui-pull-refresh *) { color: var(--fabric-text); }
+
+.ptr-ring:where(.fui-pull-refresh, .fui-pull-refresh *) { width: 18px; height: 18px; flex: none; transform: rotate(calc(-90deg + var(--ptr-p, 0) * 180deg)); }
+.ptr-ring circle:where(.fui-pull-refresh, .fui-pull-refresh *) { fill: none; stroke: currentColor; stroke-width: 1.8; }
+.ptr-track:where(.fui-pull-refresh, .fui-pull-refresh *) { opacity: 0.18; }
+/* fills as it's pulled to the line; spins while it refreshes */
+.ptr-arc:where(.fui-pull-refresh, .fui-pull-refresh *) {
+  stroke-linecap: round;
+  stroke-dasharray: 43.98;
+  stroke-dashoffset: calc(43.98 * (1 - var(--ptr-p, 0)));
+}
+.ptr[data-state="refreshing"] .ptr-ring:where(.fui-pull-refresh, .fui-pull-refresh *) { animation: fui-ptr-spin 700ms linear infinite; }
+.ptr[data-state="refreshing"] .ptr-arc:where(.fui-pull-refresh, .fui-pull-refresh *) { stroke-dashoffset: 30; }
+@keyframes fui-ptr-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.ptr-tick:where(.fui-pull-refresh, .fui-pull-refresh *) { display: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ptr[data-state="done"] .ptr-ring:where(.fui-pull-refresh, .fui-pull-refresh *) { display: none; }
+.ptr[data-state="done"] .ptr-tick:where(.fui-pull-refresh, .fui-pull-refresh *) { display: block; }
+
+.ptr-scroll:where(.fui-pull-refresh, .fui-pull-refresh *) {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+}
+.ptr-content:where(.fui-pull-refresh, .fui-pull-refresh *) {
+  min-height: 100%;
+  background: var(--fabric-card);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ptr[data-state="pull"] .ptr-content:where(.fui-pull-refresh, .fui-pull-refresh *),
+.ptr[data-state="ready"] .ptr-content:where(.fui-pull-refresh, .fui-pull-refresh *) { cursor: grabbing; }
+
+.ptr-canvas:where(.fui-pull-refresh, .fui-pull-refresh *) { position: absolute; left: 0; top: 0; z-index: 2; display: none; pointer-events: none; }

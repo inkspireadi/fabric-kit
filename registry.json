@@ -293,6 +293,22 @@
       ]
     },
     {
+      "name": "snapshot",
+      "type": "registry:lib",
+      "title": "snapshot",
+      "description": "Fabric Kit's shared snapshot engine.",
+      "registryDependencies": [
+        "https://fabrickit.org/r/cloth-drop.json"
+      ],
+      "files": [
+        {
+          "path": "lib/fabricui/snapshot.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/snapshot.js"
+        }
+      ]
+    },
+    {
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
@@ -1106,6 +1122,36 @@
           "path": "lib/fabricui/progress-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/progress-engine.js"
+        }
+      ]
+    },
+    {
+      "name": "pull-refresh",
+      "type": "registry:ui",
+      "title": "Pull to refresh",
+      "description": "Pull a list down from the top and it's cloth in your hand: the edge dips to your finger and folds fan out from it. Let go past the line and it refreshes.",
+      "registryDependencies": [
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/snapshot.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/pull-refresh.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/pull-refresh.tsx"
+        },
+        {
+          "path": "components/fabricui/pull-refresh.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/pull-refresh.css"
+        },
+        {
+          "path": "lib/fabricui/pull-refresh-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/pull-refresh-engine.js"
         }
       ]
     },

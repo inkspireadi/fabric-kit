@@ -5,7 +5,7 @@ import { ThemeToggle } from "@/components/docs/theme-toggle";
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
   const order = ["Inputs", "Overlays", "Navigation", "Display", "Backgrounds", "Orbs"];
   const groups: NavGroup[] = order
-    .map(label => ({ label, items: docs.filter(d => d.group === label).map(d => ({ slug: d.slug, title: d.title })) }))
+    .map(label => ({ label, items: docs.filter(d => d.group === label).map(d => ({ slug: d.slug, title: d.title, isNew: d.isNew })) }))
     .filter(g => g.items.length);
   return (
     <>

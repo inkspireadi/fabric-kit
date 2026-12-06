@@ -44,4 +44,5 @@ export const demos = {
   "drape": dynamic(() => import("./drape-demo")),
   "zipper": dynamic(() => import("./zipper-demo")),
   "card-stack": dynamic(() => import("./card-stack-demo")),
+  "pull-refresh": dynamic(() => import("./pull-refresh-demo")),
 } as const;

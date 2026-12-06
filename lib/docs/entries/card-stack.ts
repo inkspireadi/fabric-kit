@@ -4,6 +4,7 @@ const entry: DocEntry = {
   slug: "card-stack",
   title: "Card stack",
   group: "Display",
+  isNew: true,
   description: "A deck of cards made of cloth. Take hold of the top one and it lifts where you hold it; flick it and it's thrown off, flapping, to the back.",
   files: ["components/fabricui/card-stack.tsx", "components/fabricui/card-stack.css", "lib/fabricui/card-stack-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
