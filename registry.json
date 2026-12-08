@@ -264,6 +264,22 @@
       ]
     },
     {
+      "name": "snapshot",
+      "type": "registry:lib",
+      "title": "snapshot",
+      "description": "Fabric Kit's shared snapshot engine.",
+      "registryDependencies": [
+        "https://fabrickit.org/r/cloth-drop.json"
+      ],
+      "files": [
+        {
+          "path": "lib/fabricui/snapshot.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/snapshot.js"
+        }
+      ]
+    },
+    {
       "name": "goo",
       "type": "registry:lib",
       "title": "goo",
@@ -289,22 +305,6 @@
           "path": "lib/fabricui/cloth-sheet.js",
           "type": "registry:lib",
           "target": "lib/fabricui/cloth-sheet.js"
-        }
-      ]
-    },
-    {
-      "name": "snapshot",
-      "type": "registry:lib",
-      "title": "snapshot",
-      "description": "Fabric Kit's shared snapshot engine.",
-      "registryDependencies": [
-        "https://fabrickit.org/r/cloth-drop.json"
-      ],
-      "files": [
-        {
-          "path": "lib/fabricui/snapshot.js",
-          "type": "registry:lib",
-          "target": "lib/fabricui/snapshot.js"
         }
       ]
     },
@@ -812,6 +812,36 @@
           "path": "lib/fabricui/dropzone-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/dropzone-engine.js"
+        }
+      ]
+    },
+    {
+      "name": "folder",
+      "type": "registry:ui",
+      "title": "Folder",
+      "description": "A folder made of black fabric, woven and stitched, with papers in it. Point at it and they peek up; click it, or pull the front down, and it tips open as the papers rise and fan out. The front gives like cloth under your hand.",
+      "registryDependencies": [
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json",
+        "https://fabrickit.org/r/snapshot.json",
+        "https://fabrickit.org/r/cloth-drop.json",
+        "https://fabrickit.org/r/dither.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/folder.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/folder.tsx"
+        },
+        {
+          "path": "components/fabricui/folder.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/folder.css"
+        },
+        {
+          "path": "lib/fabricui/folder-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/folder-engine.js"
         }
       ]
     },

@@ -42,5 +42,6 @@ import gradient from "./entries/gradient";
 import zipper from "./entries/zipper";
 import cardStack from "./entries/card-stack";
 import pullRefresh from "./entries/pull-refresh";
+import folder from "./entries/folder";
 
-export const entries = [button, input, textarea, calendar, datePicker, select, combobox, checkbox, radio, switchEntry, gooSlider, dropzone, holdToDelete, zipper, signature, dialog, sheet, drawer, popover, tooltip, toast, dropdown, contextMenu, command, tabs, scrubber, accordion, avatar, badge, skeleton, progress, dataTable, chart, sortable, pullRefresh, cardStack, map, idCard, secretReveal, moon, gradient, ripple, drape];
+export const entries = [button, input, textarea, calendar, datePicker, select, combobox, checkbox, radio, switchEntry, gooSlider, dropzone, holdToDelete, zipper, signature, dialog, sheet, drawer, popover, tooltip, toast, dropdown, contextMenu, command, tabs, scrubber, accordion, avatar, badge, skeleton, progress, dataTable, chart, sortable, pullRefresh, folder, cardStack, map, idCard, secretReveal, moon, gradient, ripple, drape];
