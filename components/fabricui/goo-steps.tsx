@@ -71,7 +71,7 @@ export function GooSteps({ steps, value, defaultValue = 0, onValueChange, label 
       <div className="gst__track"></div>
       <div className="gst__fill"></div>
       <div className="gst__goo">
-        {init.steps.map((s, i) => (
+        {init.steps.map((_, i) => (
           <div key={i} className="gst__dot" data-on={i <= init.value ? "" : undefined} style={{ "--x": f(i) } as React.CSSProperties}></div>
         ))}
         <div className="gst__knob"></div>

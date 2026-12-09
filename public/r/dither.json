@@ -9,6 +9,12 @@
       "content": "/*\n * dither.js — Fabric Kit's dither, in one place. Every dithered thing (cloth\n * fold shade, shimmer, weaves, chart fills) uses this 4×4 ordered (Bayer)\n * pattern, so dots line up and read as one texture across components.\n *\n *   Dither.B4          the 4×4 matrix, 0–15\n *   Dither.T4          its thresholds, centred: (v + 0.5) / 16\n *   Dither.at(x, y)    the threshold for cell (x, y)\n *   Dither.GLSL        the same pattern for shaders: bayer4(cell) → 0–1\n */\nconst B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];\nconst T4 = B4.map(v => v / 16 + 1 / 32);\n\nexport const Dither = {\n  B4,\n  T4,\n  at: (x, y) => T4[(y & 3) * 4 + (x & 3)],\n  GLSL: `\n      float bayer2(vec2 a) { a = floor(a); return fract(dot(a, vec2(0.5, a.y * 0.75))); }\n      float bayer4(vec2 a) { return bayer2(0.5 * a) * 0.25 + bayer2(a); }`,\n};\n",
       "type": "registry:lib",
       "target": "lib/fabricui/dither.js"
+    },
+    {
+      "path": "lib/fabricui/dither.d.ts",
+      "content": "// Types for dither.js, made from its JSDoc by Fabric Kit's registry build.\n/* eslint-disable */\nexport namespace Dither {\n    export { B4 };\n    export { T4 };\n    export function at(x: any, y: any): number;\n    export let GLSL: string;\n}\ndeclare const B4: number[];\ndeclare const T4: number[];\nexport {};\n",
+      "type": "registry:lib",
+      "target": "lib/fabricui/dither.d.ts"
     }
   ],
   "type": "registry:lib"

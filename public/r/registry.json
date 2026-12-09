@@ -185,6 +185,11 @@
           "path": "lib/fabricui/mount.js",
           "type": "registry:lib",
           "target": "lib/fabricui/mount.js"
+        },
+        {
+          "path": "lib/fabricui/mount.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/mount.d.ts"
         }
       ]
     },
@@ -201,6 +206,11 @@
           "path": "lib/fabricui/cloth-drop.js",
           "type": "registry:lib",
           "target": "lib/fabricui/cloth-drop.js"
+        },
+        {
+          "path": "lib/fabricui/cloth-drop.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/cloth-drop.d.ts"
         }
       ]
     },
@@ -214,6 +224,11 @@
           "path": "lib/fabricui/dither.js",
           "type": "registry:lib",
           "target": "lib/fabricui/dither.js"
+        },
+        {
+          "path": "lib/fabricui/dither.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/dither.d.ts"
         }
       ]
     },
@@ -227,6 +242,11 @@
           "path": "lib/fabricui/goo-slide.js",
           "type": "registry:lib",
           "target": "lib/fabricui/goo-slide.js"
+        },
+        {
+          "path": "lib/fabricui/goo-slide.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/goo-slide.d.ts"
         }
       ]
     },
@@ -243,6 +263,11 @@
           "path": "lib/fabricui/skeleton-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/skeleton-engine.js"
+        },
+        {
+          "path": "lib/fabricui/skeleton-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/skeleton-engine.d.ts"
         }
       ]
     },
@@ -260,6 +285,11 @@
           "path": "lib/fabricui/avatar-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/avatar-engine.js"
+        },
+        {
+          "path": "lib/fabricui/avatar-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/avatar-engine.d.ts"
         }
       ]
     },
@@ -276,6 +306,11 @@
           "path": "lib/fabricui/snapshot.js",
           "type": "registry:lib",
           "target": "lib/fabricui/snapshot.js"
+        },
+        {
+          "path": "lib/fabricui/snapshot.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/snapshot.d.ts"
         }
       ]
     },
@@ -289,6 +324,11 @@
           "path": "lib/fabricui/goo.js",
           "type": "registry:lib",
           "target": "lib/fabricui/goo.js"
+        },
+        {
+          "path": "lib/fabricui/goo.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/goo.d.ts"
         }
       ]
     },
@@ -305,6 +345,11 @@
           "path": "lib/fabricui/cloth-sheet.js",
           "type": "registry:lib",
           "target": "lib/fabricui/cloth-sheet.js"
+        },
+        {
+          "path": "lib/fabricui/cloth-sheet.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/cloth-sheet.d.ts"
         }
       ]
     },
@@ -334,6 +379,11 @@
           "path": "lib/fabricui/accordion-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/accordion-engine.js"
+        },
+        {
+          "path": "lib/fabricui/accordion-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/accordion-engine.d.ts"
         }
       ]
     },
@@ -363,6 +413,11 @@
           "path": "lib/fabricui/avatar-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/avatar-engine.js"
+        },
+        {
+          "path": "lib/fabricui/avatar-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/avatar-engine.d.ts"
         }
       ]
     },
@@ -389,6 +444,11 @@
           "path": "lib/fabricui/badge-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/badge-engine.js"
+        },
+        {
+          "path": "lib/fabricui/badge-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/badge-engine.d.ts"
         }
       ]
     },
@@ -439,6 +499,11 @@
           "path": "lib/fabricui/calendar-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/calendar-engine.js"
+        },
+        {
+          "path": "lib/fabricui/calendar-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/calendar-engine.d.ts"
         }
       ]
     },
@@ -468,6 +533,11 @@
           "path": "lib/fabricui/card-stack-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/card-stack-engine.js"
+        },
+        {
+          "path": "lib/fabricui/card-stack-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/card-stack-engine.d.ts"
         }
       ]
     },
@@ -497,6 +567,11 @@
           "path": "lib/fabricui/chart-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/chart-engine.js"
+        },
+        {
+          "path": "lib/fabricui/chart-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/chart-engine.d.ts"
         }
       ]
     },
@@ -550,6 +625,11 @@
           "path": "lib/fabricui/combobox-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/combobox-engine.js"
+        },
+        {
+          "path": "lib/fabricui/combobox-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/combobox-engine.d.ts"
         }
       ]
     },
@@ -579,6 +659,11 @@
           "path": "lib/fabricui/command-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/command-engine.js"
+        },
+        {
+          "path": "lib/fabricui/command-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/command-engine.d.ts"
         }
       ]
     },
@@ -608,6 +693,11 @@
           "path": "lib/fabricui/context-menu-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/context-menu-engine.js"
+        },
+        {
+          "path": "lib/fabricui/context-menu-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/context-menu-engine.d.ts"
         }
       ]
     },
@@ -645,6 +735,11 @@
           "path": "lib/fabricui/data-table-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/data-table-engine.js"
+        },
+        {
+          "path": "lib/fabricui/data-table-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/data-table-engine.d.ts"
         }
       ]
     },
@@ -695,6 +790,11 @@
           "path": "lib/fabricui/dialog-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/dialog-engine.js"
+        },
+        {
+          "path": "lib/fabricui/dialog-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/dialog-engine.d.ts"
         }
       ]
     },
@@ -722,6 +822,11 @@
           "path": "lib/fabricui/drape-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/drape-engine.js"
+        },
+        {
+          "path": "lib/fabricui/drape-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/drape-engine.d.ts"
         }
       ]
     },
@@ -751,6 +856,11 @@
           "path": "lib/fabricui/drawer-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/drawer-engine.js"
+        },
+        {
+          "path": "lib/fabricui/drawer-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/drawer-engine.d.ts"
         }
       ]
     },
@@ -781,6 +891,11 @@
           "path": "lib/fabricui/dropdown-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/dropdown-engine.js"
+        },
+        {
+          "path": "lib/fabricui/dropdown-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/dropdown-engine.d.ts"
         }
       ]
     },
@@ -812,6 +927,11 @@
           "path": "lib/fabricui/dropzone-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/dropzone-engine.js"
+        },
+        {
+          "path": "lib/fabricui/dropzone-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/dropzone-engine.d.ts"
         }
       ]
     },
@@ -842,6 +962,11 @@
           "path": "lib/fabricui/folder-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/folder-engine.js"
+        },
+        {
+          "path": "lib/fabricui/folder-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/folder-engine.d.ts"
         }
       ]
     },
@@ -872,6 +997,11 @@
           "target": "lib/fabricui/goo-slider-engine.js"
         },
         {
+          "path": "lib/fabricui/goo-slider-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/goo-slider-engine.d.ts"
+        },
+        {
           "path": "components/fabricui/goo-range.tsx",
           "type": "registry:ui",
           "target": "components/fabricui/goo-range.tsx"
@@ -885,6 +1015,11 @@
           "path": "lib/fabricui/goo-range-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/goo-range-engine.js"
+        },
+        {
+          "path": "lib/fabricui/goo-range-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/goo-range-engine.d.ts"
         },
         {
           "path": "components/fabricui/goo-steps.tsx",
@@ -902,6 +1037,11 @@
           "target": "lib/fabricui/goo-steps-engine.js"
         },
         {
+          "path": "lib/fabricui/goo-steps-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/goo-steps-engine.d.ts"
+        },
+        {
           "path": "components/fabricui/goo-liquid.tsx",
           "type": "registry:ui",
           "target": "components/fabricui/goo-liquid.tsx"
@@ -915,6 +1055,11 @@
           "path": "lib/fabricui/goo-liquid-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/goo-liquid-engine.js"
+        },
+        {
+          "path": "lib/fabricui/goo-liquid-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/goo-liquid-engine.d.ts"
         }
       ]
     },
@@ -943,6 +1088,11 @@
           "path": "lib/fabricui/gradient-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/gradient-engine.js"
+        },
+        {
+          "path": "lib/fabricui/gradient-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/gradient-engine.d.ts"
         }
       ]
     },
@@ -974,9 +1124,19 @@
           "target": "lib/fabricui/holddelete.js"
         },
         {
+          "path": "lib/fabricui/holddelete.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/holddelete.d.ts"
+        },
+        {
           "path": "lib/fabricui/holdbutton.js",
           "type": "registry:lib",
           "target": "lib/fabricui/holdbutton.js"
+        },
+        {
+          "path": "lib/fabricui/holdbutton.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/holdbutton.d.ts"
         }
       ]
     },
@@ -1009,14 +1169,29 @@
           "target": "lib/fabricui/id-card-engine.js"
         },
         {
+          "path": "lib/fabricui/id-card-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/id-card-engine.d.ts"
+        },
+        {
           "path": "lib/fabricui/id-card-cloth.js",
           "type": "registry:lib",
           "target": "lib/fabricui/id-card-cloth.js"
         },
         {
+          "path": "lib/fabricui/id-card-cloth.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/id-card-cloth.d.ts"
+        },
+        {
           "path": "lib/fabricui/id-card-textures.js",
           "type": "registry:lib",
           "target": "lib/fabricui/id-card-textures.js"
+        },
+        {
+          "path": "lib/fabricui/id-card-textures.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/id-card-textures.d.ts"
         }
       ]
     },
@@ -1067,6 +1242,11 @@
           "path": "lib/fabricui/map-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/map-engine.js"
+        },
+        {
+          "path": "lib/fabricui/map-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/map-engine.d.ts"
         }
       ]
     },
@@ -1094,6 +1274,11 @@
           "path": "lib/fabricui/moon-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/moon-engine.js"
+        },
+        {
+          "path": "lib/fabricui/moon-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/moon-engine.d.ts"
         }
       ]
     },
@@ -1124,6 +1309,11 @@
           "path": "lib/fabricui/popover-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/popover-engine.js"
+        },
+        {
+          "path": "lib/fabricui/popover-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/popover-engine.d.ts"
         }
       ]
     },
@@ -1152,6 +1342,11 @@
           "path": "lib/fabricui/progress-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/progress-engine.js"
+        },
+        {
+          "path": "lib/fabricui/progress-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/progress-engine.d.ts"
         }
       ]
     },
@@ -1182,6 +1377,11 @@
           "path": "lib/fabricui/pull-refresh-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/pull-refresh-engine.js"
+        },
+        {
+          "path": "lib/fabricui/pull-refresh-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/pull-refresh-engine.d.ts"
         }
       ]
     },
@@ -1231,6 +1431,11 @@
           "path": "lib/fabricui/ripple-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/ripple-engine.js"
+        },
+        {
+          "path": "lib/fabricui/ripple-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/ripple-engine.d.ts"
         }
       ]
     },
@@ -1260,6 +1465,11 @@
           "path": "lib/fabricui/scrubber-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/scrubber-engine.js"
+        },
+        {
+          "path": "lib/fabricui/scrubber-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/scrubber-engine.d.ts"
         }
       ]
     },
@@ -1287,6 +1497,11 @@
           "path": "lib/fabricui/veil.js",
           "type": "registry:lib",
           "target": "lib/fabricui/veil.js"
+        },
+        {
+          "path": "lib/fabricui/veil.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/veil.d.ts"
         }
       ]
     },
@@ -1316,6 +1531,11 @@
           "path": "lib/fabricui/select-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/select-engine.js"
+        },
+        {
+          "path": "lib/fabricui/select-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/select-engine.d.ts"
         }
       ]
     },
@@ -1346,6 +1566,11 @@
           "path": "lib/fabricui/sheet-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/sheet-engine.js"
+        },
+        {
+          "path": "lib/fabricui/sheet-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/sheet-engine.d.ts"
         }
       ]
     },
@@ -1378,6 +1603,11 @@
           "path": "lib/fabricui/signature-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/signature-engine.js"
+        },
+        {
+          "path": "lib/fabricui/signature-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/signature-engine.d.ts"
         }
       ]
     },
@@ -1407,6 +1637,11 @@
           "path": "lib/fabricui/skeleton-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/skeleton-engine.js"
+        },
+        {
+          "path": "lib/fabricui/skeleton-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/skeleton-engine.d.ts"
         }
       ]
     },
@@ -1436,6 +1671,11 @@
           "path": "lib/fabricui/sortable-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/sortable-engine.js"
+        },
+        {
+          "path": "lib/fabricui/sortable-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/sortable-engine.d.ts"
         }
       ]
     },
@@ -1463,6 +1703,11 @@
           "path": "lib/fabricui/switch-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/switch-engine.js"
+        },
+        {
+          "path": "lib/fabricui/switch-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/switch-engine.d.ts"
         }
       ]
     },
@@ -1493,6 +1738,11 @@
           "path": "lib/fabricui/tabs-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/tabs-engine.js"
+        },
+        {
+          "path": "lib/fabricui/tabs-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/tabs-engine.d.ts"
         }
       ]
     },
@@ -1516,6 +1766,11 @@
           "path": "lib/fabricui/textarea-grip.js",
           "type": "registry:lib",
           "target": "lib/fabricui/textarea-grip.js"
+        },
+        {
+          "path": "lib/fabricui/textarea-grip.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/textarea-grip.d.ts"
         }
       ]
     },
@@ -1546,6 +1801,11 @@
           "path": "lib/fabricui/toast-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/toast-engine.js"
+        },
+        {
+          "path": "lib/fabricui/toast-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/toast-engine.d.ts"
         }
       ]
     },
@@ -1573,6 +1833,11 @@
           "path": "lib/fabricui/tooltip-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/tooltip-engine.js"
+        },
+        {
+          "path": "lib/fabricui/tooltip-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/tooltip-engine.d.ts"
         }
       ]
     },
@@ -1602,6 +1867,11 @@
           "path": "lib/fabricui/zipper-engine.js",
           "type": "registry:lib",
           "target": "lib/fabricui/zipper-engine.js"
+        },
+        {
+          "path": "lib/fabricui/zipper-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/zipper-engine.d.ts"
         }
       ]
     }
