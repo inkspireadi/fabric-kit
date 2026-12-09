@@ -35,12 +35,13 @@ const SOFTER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' wid
 // the body reaches 40px past the folder each side and 30px below it
 const BW = W + 80, BH = H + 70;
 
-/** A seam: stitches of thread, sunk into their holes. */
+/** A seam: stitches of thread, each going into the cloth at a hole at either end, lit along its round. */
 function Seam({ d }: { d: string }) {
   return (
     <svg className="fdr-seam" aria-hidden="true">
       <path className="fdr-hole" d={d} />
       <path className="fdr-thread" d={d} />
+      <path className="fdr-glint" d={d} />
     </svg>
   );
 }
