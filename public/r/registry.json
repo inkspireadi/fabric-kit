@@ -819,7 +819,7 @@
       "name": "folder",
       "type": "registry:ui",
       "title": "Folder",
-      "description": "A folder made of black fabric, woven and stitched, with papers in it. Point at it and they peek up; click it, or pull the front down, and it tips open as the papers rise and fan out. The front gives like cloth under your hand.",
+      "description": "A folder made of fabric, black in dark mode and white in light, woven and stitched, with papers in it. Point at it and they peek up; click it, or pull the front down, and it tips open as the papers rise and fan out. The front gives like cloth under your hand.",
       "registryDependencies": [
         "https://fabrickit.org/r/theme.json",
         "https://fabrickit.org/r/mount.json",

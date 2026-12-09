@@ -5,7 +5,7 @@ const entry: DocEntry = {
   title: "Folder",
   group: "Display",
   isNew: true,
-  description: "A folder made of black fabric, woven and stitched, with papers in it. Point at it and they peek up; click it, or pull the front down, and it tips open as the papers rise and fan out. The front gives like cloth under your hand.",
+  description: "A folder made of fabric, black in dark mode and white in light, woven and stitched, with papers in it. Point at it and they peek up; click it, or pull the front down, and it tips open as the papers rise and fan out. The front gives like cloth under your hand.",
   files: ["components/fabricui/folder.tsx", "components/fabricui/folder.css", "lib/fabricui/folder-engine.js"],
   shared: ["lib/fabricui/mount.js", "lib/fabricui/snapshot.js", "lib/fabricui/cloth-drop.js", "lib/fabricui/dither.js"],
   usage: `"use client";

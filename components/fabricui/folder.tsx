@@ -58,7 +58,7 @@ function Blank({ i }: { i: number }) {
 }
 
 /**
- * Folder. A folder made of black fabric (woven, stitched, a rolled hem),
+ * Folder. A folder made of fabric (black, or white in light mode: woven, stitched, a rolled hem),
  * with papers in it. Point at it and the papers peek up; click it, or pull
  * the front down, and the front tips open and the papers rise and fan. The
  * front is cloth to the touch: it dents under the pointer, and pressed and
