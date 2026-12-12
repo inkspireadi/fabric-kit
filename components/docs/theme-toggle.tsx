@@ -20,7 +20,7 @@ const store = {
  * own schedule (no element lagging behind the rest). Canvases redraw in the
  * new colours as they see <html data-theme> change.
  */
-function switchTo(t: "light" | "dark") {
+function switchTo(t: "light" | "dark", instant = false) {
   if (t === store.get()) return;
   const html = document.documentElement;
   const apply = () => {
@@ -31,8 +31,14 @@ function switchTo(t: "light" | "dark") {
   // transitions back on once the new colours have been painted
   const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => html.removeAttribute("data-theme-switching")));
   const doc = document as Document & { startViewTransition?: (cb: () => void) => { finished: Promise<void> } };
-  if (!doc.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); settle(); return; }
+  if (instant || !doc.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) { apply(); settle(); return; }
   doc.startViewTransition(apply).finished.finally(settle);
+}
+
+/** The site's theme, and a way to set it: at once, with no cross-fade, as a light switch would (the Pull Cord's demo). */
+export function useSiteTheme() {
+  const theme = React.useSyncExternalStore(store.subscribe, store.get, () => "dark");
+  return [theme, (t: "light" | "dark") => switchTo(t, true)] as const;
 }
 
 /** Light / dark, for the whole site (the docs and the landing page). */

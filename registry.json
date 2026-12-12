@@ -1351,6 +1351,38 @@
       ]
     },
     {
+      "name": "pull-cord",
+      "type": "registry:ui",
+      "title": "Pull Cord",
+      "description": "A switch on a cord. Pull the bead down until it clicks, audibly, and it flips; let go and the cord's reeled back in, bobbing and swaying until it settles. Tap it and it's pulled for you, brush past it and it swings. Made for a theme toggle.",
+      "registryDependencies": [
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/pull-cord.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/pull-cord.tsx"
+        },
+        {
+          "path": "components/fabricui/pull-cord.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/pull-cord.css"
+        },
+        {
+          "path": "lib/fabricui/pull-cord-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/pull-cord-engine.js"
+        },
+        {
+          "path": "lib/fabricui/pull-cord-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/pull-cord-engine.d.ts"
+        }
+      ]
+    },
+    {
       "name": "pull-refresh",
       "type": "registry:ui",
       "title": "Pull to refresh",

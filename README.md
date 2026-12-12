@@ -49,14 +49,14 @@ follows, canvas effects included.
 
 | Group | Components |
 | --- | --- |
-| Inputs | Button, Calendar, Checkbox, Combobox, Date picker, Dropzone, Goo Slider, Hold to delete, Input, Radio group, Select, Signature, Switch, Textarea, Zipper |
+| Inputs | Button, Calendar, Checkbox, Combobox, Date picker, Dropzone, Goo Slider, Hold to delete, Input, Pull cord, Radio group, Select, Signature, Switch, Textarea, Zipper |
 | Overlays | Dialog, Drawer, Popover, Sheet, Toast, Tooltip |
 | Navigation | Accordion, Command menu, Context menu, Dropdown menu, Scrubber, Tabs |
 | Display | Avatar, Badge, Card stack, Chart, Data table, Folder, ID card, Map, Progress, Pull to refresh, Secret Reveal, Skeleton, Sortable list |
 | Orbs | Drape, Moon, Ripple |
 | Backgrounds | Gradient |
 
-44 components, 100 with their variants. See them all moving at [fabrickit.org](https://fabrickit.org).
+45 components, 101 with their variants. See them all moving at [fabrickit.org](https://fabrickit.org).
 
 ## Running the site locally
 
