@@ -52,11 +52,11 @@ follows, canvas effects included.
 | Inputs | Button, Calendar, Checkbox, Combobox, Date picker, Dropzone, Globe, Goo Slider, Hold to delete, Input, Pull cord, Radio group, Select, Signature, Switch, Textarea, Zipper |
 | Overlays | Dialog, Drawer, Popover, Sheet, Toast, Tooltip |
 | Navigation | Accordion, Command menu, Context menu, Dropdown menu, Scrubber, Tabs |
-| Display | Avatar, Badge, Card stack, Chart, Data table, Folder, ID card, Map, Progress, Route map, Pull to refresh, Secret Reveal, Skeleton, Sortable list |
+| Display | Avatar, Badge, Card stack, Chart, Data table, Folder, ID card, Map, Marble, Progress, Route map, Pull to refresh, Secret Reveal, Skeleton, Sortable list |
 | Orbs | Drape, Moon, Ripple |
 | Backgrounds | Gradient |
 
-47 components, 105 with their variants. See them all moving at [fabrickit.org](https://fabrickit.org).
+48 components, 106 with their variants. See them all moving at [fabrickit.org](https://fabrickit.org).
 
 ## Running the site locally
 

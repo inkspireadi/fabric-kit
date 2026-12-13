@@ -1293,6 +1293,38 @@
       ]
     },
     {
+      "name": "marble",
+      "type": "registry:ui",
+      "title": "Marble",
+      "description": "A glass marble lying on a page of text. Drag it and let go to roll it: it rumbles across and clicks off the edges. The words under it come up magnified, bent round the glass and in white, while the rest of the page stays grey.",
+      "registryDependencies": [
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/marble.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/marble.tsx"
+        },
+        {
+          "path": "components/fabricui/marble.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/marble.css"
+        },
+        {
+          "path": "lib/fabricui/marble-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/marble-engine.js"
+        },
+        {
+          "path": "lib/fabricui/marble-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/marble-engine.d.ts"
+        }
+      ]
+    },
+    {
       "name": "moon",
       "type": "registry:ui",
       "title": "Moon",

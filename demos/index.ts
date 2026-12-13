@@ -49,4 +49,5 @@ export const demos = {
   "pull-cord": dynamic(() => import("./pull-cord-demo")),
   "globe": dynamic(() => import("./globe-demo")),
   "route-map": dynamic(() => import("./route-map-demo")),
+  "marble": dynamic(() => import("./marble-demo")),
 } as const;
