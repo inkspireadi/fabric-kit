@@ -1,0 +1,162 @@
+/*
+ * Globe — a country switcher: a globe of 1-bit dots, the countries on a dial
+ * around it. The dial's words fan out from the globe's centre; the one
+ * pointing straight out to the right, held in brackets, is chosen. When it
+ * comes to rest, a marker drops onto the country at the globe's centre.
+ * In the dome layout only the globe's top half shows, as wide as the box, and the
+ * dial curves over it; put it at the bottom of whatever holds it.
+ * The globe is drawn in the text colour, the chosen country and the marker in
+ * --glb-accent. globe-engine.js turns it all; components/fabricui/globe.tsx renders it.
+ */
+.glb:where(.fui-globe, .fui-globe *) {
+  --glb-accent: #ff6b2c;
+  --glb-word: var(--fabric-text);
+  --glb-ring: var(--fabric-page);
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 600 / 420;
+  color: var(--fabric-text);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+  overflow: hidden;
+}
+[data-theme="light"] .glb:where(.fui-globe, .fui-globe *) {
+  --glb-accent: #e8470b;   /* deeper, to hold its own on white */
+  color: #2c2c2c;
+}
+.glb[data-dragging]:where(.fui-globe, .fui-globe *) { cursor: grabbing; }
+
+.glb-canvas:where(.fui-globe, .fui-globe *) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* the dial: each word turned about the globe's centre, starting --glb-r out */
+.glb-dial:where(.fui-globe, .fui-globe *) {
+  position: absolute;
+  inset: 0;
+  outline: none;
+  /* the dial's ends fade out before the edge */
+  -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent);
+  mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent);
+}
+.glb-opt:where(.fui-globe, .fui-globe *) {
+  position: absolute;
+  left: var(--glb-x, 50%);
+  top: var(--glb-y, 50%);
+  transform-origin: 0 0;
+  font-size: var(--glb-fs, 15px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  color: var(--glb-word);
+  opacity: 0;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+.glb-bracket:where(.fui-globe, .fui-globe *) {
+  position: absolute;
+  left: var(--glb-x, 50%);
+  top: var(--glb-y, 50%);
+  font-size: var(--glb-fs, 15px);
+  line-height: 1.25;
+  color: var(--fabric-text-dim);
+  pointer-events: none;
+  transition: color 0.2s var(--fabric-ease-out);
+}
+.glb-bracket--open:where(.fui-globe, .fui-globe *) { transform: translate3d(calc(var(--glb-r, 180px) - 1em), -50%, 0); }
+.glb[data-settled]:where(.fui-globe, .fui-globe *) .glb-bracket { color: var(--fabric-text-mid); }
+/* the dome: the globe's top half, the dial curving over it. Each word and bracket is turned about the
+   globe's centre (below the box), so they run along the curve; their ends fade as they turn away. */
+.glb[data-layout="dome"]:where(.fui-globe, .fui-globe *) { max-width: 960px; aspect-ratio: 2 / 1; }
+.glb[data-layout="dome"]:where(.fui-globe, .fui-globe *) .glb-dial { -webkit-mask-image: none; mask-image: none; }
+.glb[data-layout="dome"]:where(.fui-globe, .fui-globe *) .glb-bracket { transform-origin: 0 0; }
+
+/* keyboard focus: the brackets take the accent */
+.glb-dial:where(.fui-globe, .fui-globe *):focus-visible ~ .glb-bracket { color: var(--glb-accent); }
+
+/* the marker, when the dial comes to rest: a pin, an open ring on a straight stem that tapers to a point on
+   the country (at the globe's centre). It stands above the country, never on it, so even a small country
+   stays in view; a ring pulses out from the point. */
+.glb-pin:where(.fui-globe, .fui-globe *) {
+  position: absolute;
+  left: var(--glb-px, 50%);
+  top: var(--glb-py, 50%);
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s var(--fabric-ease-out);
+  /* a hairline of page colour round it, so it reads over the dots */
+  filter: drop-shadow(0 0 0.75px var(--glb-ring)) drop-shadow(0 0 0.75px var(--glb-ring));
+}
+/* the stem, sharp at the bottom */
+.glb-pin:where(.fui-globe, .fui-globe *)::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  bottom: 0;
+  width: 2px;
+  height: 17px;
+  background: var(--glb-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+  transform-origin: 50% 100%;
+}
+/* the ring at the point */
+.glb-pin:where(.fui-globe, .fui-globe *)::after {
+  content: "";
+  position: absolute;
+  left: -11px;
+  top: -11px;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid var(--glb-accent);
+  opacity: 0;
+}
+/* the open ring on top */
+.glb-pin__head:where(.fui-globe, .fui-globe *) {
+  position: absolute;
+  left: -6.5px;
+  bottom: 16px;
+  width: 13px;
+  height: 13px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--glb-accent);
+  background: var(--glb-ring);
+  transform-origin: 50% 100%;
+}
+.glb[data-settled]:where(.fui-globe, .fui-globe *) .glb-pin { opacity: 1; transition: none; }
+.glb[data-settled]:where(.fui-globe, .fui-globe *) .glb-pin::before { animation: fui-glb-stem 0.32s var(--fabric-ease-out) both; }
+.glb[data-settled]:where(.fui-globe, .fui-globe *) .glb-pin__head { animation: fui-glb-head 0.5s var(--fabric-ease-out) 0.12s both; }
+.glb[data-settled]:where(.fui-globe, .fui-globe *) .glb-pin::after { animation: fui-glb-halo 2.4s var(--fabric-ease-out) 0.3s infinite; }
+/* the stem rises out of the point, then the ring pops on top of it */
+@keyframes fui-glb-stem {
+  from { transform: scaleY(0); }
+  to { transform: none; }
+}
+@keyframes fui-glb-head {
+  0% { opacity: 0; transform: translateY(6px) scale(0.3); }
+  50% { opacity: 1; transform: translateY(-1px) scale(1.1); }
+  75% { transform: scale(0.97); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes fui-glb-halo {
+  0% { opacity: 0.8; transform: scale(0.3); }
+  75%, 100% { opacity: 0; transform: scale(1.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glb[data-settled]:where(.fui-globe, .fui-globe *) .glb-pin__head { animation: none; }
+  .glb[data-settled]:where(.fui-globe, .fui-globe *) .glb-pin::before { animation: none; }
+  .glb[data-settled]:where(.fui-globe, .fui-globe *) .glb-pin::after { animation: none; opacity: 0.5; }
+}

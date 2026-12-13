@@ -5,7 +5,7 @@ import path from "node:path";
 import { docs, docBySlug, SITE_URL } from "@/lib/docs";
 import { pageMeta, jsonLd, SITE, NAME } from "@/lib/seo";
 import { demos } from "@/demos";
-import { Preview, LIGHT_READY } from "@/components/docs/preview";
+import { Preview, LIGHT_READY, TALL } from "@/components/docs/preview";
 import { CodeBlock } from "@/components/docs/code-block";
 import { Tabs } from "@/components/docs/tabs";
 import { AddCommand } from "@/components/docs/install";
@@ -49,7 +49,7 @@ export default async function DocPage({ params }: Props) {
         <p className="doc-p mt-2">{doc.description}</p>
       </header>
 
-      <Preview dark={!LIGHT_READY.has(slug)}>{Demo ? <Demo /> : null}</Preview>
+      <Preview dark={!LIGHT_READY.has(slug)} tall={TALL.has(slug)}>{Demo ? <Demo /> : null}</Preview>
 
       <h2 className="doc-h2 scroll-mt-8" id="installation">Installation</h2>
       <Tabs tabs={["Command", "Manual"]}>

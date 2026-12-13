@@ -22,6 +22,7 @@
   gap: 2px;
   transform: translateX(-50%);
 }
+.docs-dots--top { top: 28px; bottom: auto; }
 .docs-dot {
   all: unset;
   width: 24px;          /* a comfortable hit area around a small mark */

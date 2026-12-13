@@ -5,9 +5,9 @@ import { Carousel } from "./carousel-engine";
 
 /**
  * A component's variations, one per screen, switched by the dot tabs under
- * them (← → too, or a sideways drag). Each child is one variation.
+ * them (or over them, `tabs="top"`; ← → too, or a sideways drag). Each child is one variation.
  */
-export function Slides({ labels, children, onChange }: { labels: string[]; children: React.ReactNode[]; onChange?: (i: number) => void }) {
+export function Slides({ labels, children, onChange, tabs = "bottom" }: { labels: string[]; children: React.ReactNode[]; onChange?: (i: number) => void; tabs?: "top" | "bottom" }) {
   const slides = React.useRef<HTMLDivElement>(null);
   const dots = React.useRef<HTMLDivElement>(null);
   // called when another variation shows (and as a drag begins)
@@ -28,7 +28,7 @@ export function Slides({ labels, children, onChange }: { labels: string[]; child
           ))}
         </div>
       </div>
-      <div ref={dots} className="docs-dots" role="tablist">
+      <div ref={dots} className={tabs === "top" ? "docs-dots docs-dots--top" : "docs-dots"} role="tablist">
         {labels.map((l, i) => (
           <button key={l} className="docs-dot" type="button" role="tab" aria-selected={i === 0} aria-label={l} tabIndex={i === 0 ? 0 : -1} />
         ))}

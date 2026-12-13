@@ -971,6 +971,48 @@
       ]
     },
     {
+      "name": "globe",
+      "type": "registry:ui",
+      "title": "Globe",
+      "description": "A country switcher. A globe of 1-bit dots with every country on a dial around it, down its side or curving over a half globe: scroll, drag or type to turn the dial, and the globe turns to each country as it comes round, spinning faster the faster you go. When it comes to rest, a marker drops onto the country and a ripple runs out across the globe.",
+      "registryDependencies": [
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/globe.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/globe.tsx"
+        },
+        {
+          "path": "components/fabricui/globe.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/globe.css"
+        },
+        {
+          "path": "lib/fabricui/globe-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/globe-engine.js"
+        },
+        {
+          "path": "lib/fabricui/globe-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/globe-engine.d.ts"
+        },
+        {
+          "path": "lib/fabricui/globe-countries.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/globe-countries.js"
+        },
+        {
+          "path": "lib/fabricui/globe-countries.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/globe-countries.d.ts"
+        }
+      ]
+    },
+    {
       "name": "goo-slider",
       "type": "registry:ui",
       "title": "Goo Slider",
