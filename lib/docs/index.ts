@@ -45,5 +45,6 @@ import pullRefresh from "./entries/pull-refresh";
 import folder from "./entries/folder";
 import pullCord from "./entries/pull-cord";
 import globe from "./entries/globe";
+import routeMap from "./entries/route-map";
 
-export const entries = [button, input, textarea, calendar, datePicker, select, combobox, checkbox, radio, switchEntry, pullCord, gooSlider, dropzone, holdToDelete, zipper, signature, globe, dialog, sheet, drawer, popover, tooltip, toast, dropdown, contextMenu, command, tabs, scrubber, accordion, avatar, badge, skeleton, progress, dataTable, chart, sortable, pullRefresh, folder, cardStack, map, idCard, secretReveal, moon, gradient, ripple, drape];
+export const entries = [button, input, textarea, calendar, datePicker, select, combobox, checkbox, radio, switchEntry, pullCord, gooSlider, dropzone, holdToDelete, zipper, signature, globe, dialog, sheet, drawer, popover, tooltip, toast, dropdown, contextMenu, command, tabs, scrubber, accordion, avatar, badge, skeleton, progress, dataTable, chart, sortable, pullRefresh, folder, cardStack, map, routeMap, idCard, secretReveal, moon, gradient, ripple, drape];

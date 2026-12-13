@@ -1514,6 +1514,48 @@
       ]
     },
     {
+      "name": "route-map",
+      "type": "registry:ui",
+      "title": "Route map",
+      "description": "Midtown Manhattan's real buildings in x-ray style, with a route drawn along the streets. Track a delivery, list nearby places to walk to, or let people pick a building and ride there at street level. Drag sideways to turn it.",
+      "registryDependencies": [
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/route-map.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/route-map.tsx"
+        },
+        {
+          "path": "components/fabricui/route-map.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/route-map.css"
+        },
+        {
+          "path": "lib/fabricui/route-map-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/route-map-engine.js"
+        },
+        {
+          "path": "lib/fabricui/route-map-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/route-map-engine.d.ts"
+        },
+        {
+          "path": "lib/fabricui/route-map-city.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/route-map-city.js"
+        },
+        {
+          "path": "lib/fabricui/route-map-city.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/route-map-city.d.ts"
+        }
+      ]
+    },
+    {
       "name": "scrubber",
       "type": "registry:ui",
       "title": "Scrubber",
