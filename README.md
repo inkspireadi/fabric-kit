@@ -88,6 +88,11 @@ Set `NEXT_PUBLIC_SITE_URL=http://localhost:3000` to test installs against your l
 3. Add a demo in `demos/` and register it in `demos/index.ts`.
 4. Run `npm run registry`.
 
+## Contributing
+
+Bug fixes, docs fixes and component ideas are all welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before you open a
+pull request.
+
 ## Feedback
 
 Found a bug or want a component? [Open an issue](https://github.com/inkspireadi/fabric-kit/issues), email

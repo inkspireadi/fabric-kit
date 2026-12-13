@@ -1,0 +1,35 @@
+name: Bug report
+description: Something looks, moves or behaves wrong
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: Component
+      placeholder: Goo Slider
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: Steps to reproduce help. For motion bugs, a screen recording helps the most.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser and device
+      placeholder: Safari 19, iPhone 15
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme
+      options: [Dark, Light, Both]
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [On fabrickit.org, Installed in my project, Both]

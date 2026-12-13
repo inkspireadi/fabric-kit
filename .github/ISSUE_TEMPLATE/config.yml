@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/inkspireadi/fabric-kit/blob/main/CONTRIBUTING.md#ways-to-help
+    about: Please email hello@fabrickit.org about security issues instead of opening a public issue.
