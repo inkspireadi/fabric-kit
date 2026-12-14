@@ -5,3 +5,7 @@
   Content-Type: image/png
 /apple-icon
   Content-Type: image/png
+
+# Build files have a unique name per version, so browsers can keep them for good
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
