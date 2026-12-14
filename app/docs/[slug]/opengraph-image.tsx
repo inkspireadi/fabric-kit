@@ -12,5 +12,5 @@ export function generateStaticParams() {
 /** A component page's link preview: its name and what it does. */
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const doc = docBySlug((await params).slug);
-  return ogImage({ kicker: "React component", title: doc?.title ?? "Fabric Kit", line: doc?.description ?? "", path: `/docs/${doc?.slug ?? ""}` });
+  return ogImage({ title: doc?.title ?? "Fabric Kit", line: doc?.description ?? "" });
 }
