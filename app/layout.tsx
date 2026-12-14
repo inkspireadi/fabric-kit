@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { themeScript } from "@/lib/theme";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { SITE, NAME, X_HANDLE } from "@/lib/seo";
 
@@ -28,9 +26,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full font-sans">
         <SmoothScroll />
         {children}
-        {/* visits and real visitors' speed, both cookieless; they only report from the deployed site */}
-        <Analytics />
-        <SpeedInsights />
+        {/* Cloudflare Web Analytics: visits and real visitors' speed, cookieless. The token is public. */}
+        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "bed1749020c14618b0b59c1d5d1ccfdc"}' />
       </body>
     </html>
   );

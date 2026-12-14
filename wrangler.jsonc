@@ -1,0 +1,17 @@
+// Cloudflare: the site is plain files (next build writes them to out/), served from the edge.
+// Deploy with `npm run deploy`.
+{
+  "name": "fabric-kit",
+  "compatibility_date": "2026-12-01",
+  // the site's addresses: their DNS records are proxied through Cloudflare and these routes
+  // hand the requests to the site. www is sent on to fabrickit.org by a redirect rule first.
+  "routes": [
+    { "pattern": "fabrickit.org/*", "zone_name": "fabrickit.org" },
+    { "pattern": "www.fabrickit.org/*", "zone_name": "fabrickit.org" }
+  ],
+  "assets": {
+    "directory": "./out",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

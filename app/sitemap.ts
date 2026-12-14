@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/seo";
 import { docs } from "@/lib/docs";
 
+// built once, with the rest of the site
+export const dynamic = "force-static";
+
 /** Every page: the landing, installation, each component, and the small print. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

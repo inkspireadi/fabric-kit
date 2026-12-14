@@ -1,0 +1,7 @@
+# Files the build writes without an extension, so Cloudflare can't guess their type
+/opengraph-image
+  Content-Type: image/png
+/docs/*/opengraph-image
+  Content-Type: image/png
+/apple-icon
+  Content-Type: image/png

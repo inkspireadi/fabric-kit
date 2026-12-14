@@ -1,6 +1,9 @@
 import { ogImage, OG_SIZE } from "@/lib/og";
 import { docs, docBySlug } from "@/lib/docs";
 
+// built once, with the rest of the site
+export const dynamic = "force-static";
+
 export const alt = "A Fabric Kit component";
 export const size = OG_SIZE;
 export const contentType = "image/png";
