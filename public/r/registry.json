@@ -1259,6 +1259,38 @@
       ]
     },
     {
+      "name": "iso-room",
+      "type": "registry:ui",
+      "title": "Iso Room",
+      "description": "An isometric room in hairlines, cut open toward you, for laying out furniture. Drag a piece and it lifts off the floor, leans into the move, lines up with the pieces around it, and settles onto the grid when you let go. Turn it with the handle beside its name, a double-click or R.",
+      "registryDependencies": [
+        "https://fabrickit.org/r/theme.json",
+        "https://fabrickit.org/r/mount.json"
+      ],
+      "files": [
+        {
+          "path": "components/fabricui/iso-room.tsx",
+          "type": "registry:ui",
+          "target": "components/fabricui/iso-room.tsx"
+        },
+        {
+          "path": "components/fabricui/iso-room.css",
+          "type": "registry:ui",
+          "target": "components/fabricui/iso-room.css"
+        },
+        {
+          "path": "lib/fabricui/iso-room-engine.js",
+          "type": "registry:lib",
+          "target": "lib/fabricui/iso-room-engine.js"
+        },
+        {
+          "path": "lib/fabricui/iso-room-engine.d.ts",
+          "type": "registry:lib",
+          "target": "lib/fabricui/iso-room-engine.d.ts"
+        }
+      ]
+    },
+    {
       "name": "map",
       "type": "registry:ui",
       "title": "Map",

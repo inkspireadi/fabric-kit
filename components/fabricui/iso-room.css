@@ -1,0 +1,103 @@
+/*
+ * Iso Room — an isometric room in hairlines with furniture you can move.
+ * lib/fabricui/iso-room-engine.js draws it; components/fabricui/iso-room.tsx
+ * renders it.
+ *
+ * Every line is one pixel. --iso-wall is the room (walls and floor slab),
+ * --iso-line the furniture, --iso-hi a piece you're on, --iso-fill the
+ * furniture's faces (the page, so pieces hide what's behind them).
+ */
+.iso:where(.fui-iso-room, .fui-iso-room *) {
+  --iso-fill: var(--fabric-page);
+  --iso-wall: color-mix(in srgb, var(--fabric-text) 27%, var(--fabric-page));
+  --iso-line: color-mix(in srgb, var(--fabric-text) 38%, var(--fabric-page));
+  --iso-hi: color-mix(in srgb, var(--fabric-text) 80%, var(--fabric-page));
+  --iso-dot: color-mix(in srgb, var(--fabric-text) 40%, var(--fabric-page));
+  /* the faces' tones: lit from above, so the tops are lightest */
+  --iso-cap: var(--fabric-page);
+  --iso-stroke: 0.75px;
+  position: relative;
+  display: block;
+  width: 100%;
+  color: var(--fabric-text);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+[data-theme="light"] .iso:where(.fui-iso-room, .fui-iso-room *) {
+  --iso-wall: color-mix(in srgb, var(--fabric-text) 30%, var(--fabric-page));
+  --iso-line: color-mix(in srgb, var(--fabric-text) 42%, var(--fabric-page));
+}
+/* on sharp screens, a finer hairline */
+@media (min-resolution: 2dppx) {
+  .iso:where(.fui-iso-room, .fui-iso-room *) { --iso-stroke: 0.55px; }
+}
+
+.iso-svg:where(.fui-iso-room, .fui-iso-room *) {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  touch-action: none;
+  outline: none;     /* clicking the floor focuses the drawing: no ring round it */
+}
+
+.iso-walls:where(.fui-iso-room, .fui-iso-room *) line {
+  stroke: var(--iso-wall);
+  stroke-width: var(--iso-stroke);
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+.iso-walls:where(.fui-iso-room, .fui-iso-room *) polygon { stroke: none; }
+.iso-walls:where(.fui-iso-room, .fui-iso-room *) .iso-cap { fill: var(--iso-cap); }
+
+
+.iso-grid:where(.fui-iso-room, .fui-iso-room *) { opacity: 0; pointer-events: none; }
+.iso-grid:where(.fui-iso-room, .fui-iso-room *) circle { fill: var(--iso-dot); }
+
+.iso-item:where(.fui-iso-room, .fui-iso-room *) {
+  cursor: grab;
+  outline: none;
+}
+.iso[data-dragging]:where(.fui-iso-room, .fui-iso-room *),
+.iso[data-dragging]:where(.fui-iso-room, .fui-iso-room *) .iso-item { cursor: grabbing; }
+
+.iso-item:where(.fui-iso-room, .fui-iso-room *) :is(polygon, path, ellipse, circle) {
+  fill: var(--iso-fill);
+  stroke: var(--iso-line);
+  stroke-width: var(--iso-stroke);
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+  transition: stroke 160ms ease;
+}
+.iso-item:where(.fui-iso-room, .fui-iso-room *):hover :is(polygon, path, ellipse, circle),
+.iso-item[data-selected]:where(.fui-iso-room, .fui-iso-room *) :is(polygon, path, ellipse, circle) { stroke: var(--iso-hi); }
+
+
+/* the rug: an outline on the floor, under everything */
+.iso-item:where(.fui-iso-room, .fui-iso-room *) .iso-plane { fill: none; }
+
+/* the shadow a carried piece leaves on the floor: dots, not a blur */
+.iso-item:where(.fui-iso-room, .fui-iso-room *) .iso-shadow.iso-shadow.iso-shadow { stroke: none; }
+.iso-dot:where(.fui-iso-room, .fui-iso-room *) { fill: var(--iso-dot); }
+
+/* a piece's name and size, over it while you're on it */
+.iso-tags:where(.fui-iso-room, .fui-iso-room *) { pointer-events: none; }
+.iso-tag:where(.fui-iso-room, .fui-iso-room *) { opacity: 0; }
+.iso-tag:where(.fui-iso-room, .fui-iso-room *) rect { fill: var(--fabric-page); stroke: var(--iso-wall); stroke-width: var(--iso-stroke); vector-effect: non-scaling-stroke; }
+.iso-tag:where(.fui-iso-room, .fui-iso-room *) text {
+  font-family: var(--font-geist-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  fill: var(--fabric-text);
+  white-space: pre;
+}
+.iso-tag__dim:where(.fui-iso-room, .fui-iso-room *) { fill: var(--fabric-text-dim); }
+
+/* the turn handle, beside a selected piece's tag */
+.iso-turn:where(.fui-iso-room, .fui-iso-room *) { cursor: pointer; opacity: 0; }
+.iso-turn:where(.fui-iso-room, .fui-iso-room *) circle { fill: var(--fabric-page); stroke: var(--iso-wall); stroke-width: var(--iso-stroke); vector-effect: non-scaling-stroke; transition: stroke 160ms ease; }
+.iso-turn:where(.fui-iso-room, .fui-iso-room *) path { fill: none; stroke: var(--fabric-text-mid); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; transition: stroke 160ms ease; }
+.iso-turn:where(.fui-iso-room, .fui-iso-room *):hover circle { stroke: var(--iso-hi); }
+.iso-turn:where(.fui-iso-room, .fui-iso-room *):hover path { stroke: var(--fabric-text); }
+
+
+.iso-item:where(.fui-iso-room, .fui-iso-room *):focus-visible :is(polygon, path, ellipse, circle) { stroke: var(--iso-hi); }
